@@ -29,7 +29,7 @@
 
 ---
 
-## Рабочий инкремент (MVP 1.0)
-- **Стек:** FastAPI, SQLAlchemy 2.0 (SQLite/PostgreSQL 16), Jinja2 + Bootstrap 5 (KZ/RU), `python-docx`, SlowAPI, Docker Compose.
-- **Качество:** **54/54 автотеста Pytest пройдены**, покрытие кода **91%**, `ruff check .` = **0 ошибок**.
+## Рабочий инкремент (MVP 1.0 + UI v4.2)
+- **Стек:** FastAPI, SQLAlchemy 2.0 (SQLite WAL / PostgreSQL 16), Jinja2 + Swiss Academic Registry UI (`DESIGN.md`, `Golos Text` + `IBM Plex Mono`, Lucide SVG, 100% RU/KZ), `python-docx`, SlowAPI, AI Practice Triage (`ADR-002`), Docker Compose.
+- **Качество:** **64/64 автотеста Pytest пройдены**, покрытие кода **87.12%** (CI-порог ≥ 80%), `ruff check .` = **0 ошибок**.
 - **Быстрый запуск:** `python run.py` (портал `http://127.0.0.1:8000`) и `streamlit run scripts/dashboard.py` (дашборд руководителя).
