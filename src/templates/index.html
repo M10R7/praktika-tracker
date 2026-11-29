@@ -1,444 +1,392 @@
 {% extends "base.html" %}
 
-{% block title %}Главная | Практика-Трекер — ФИТ ЕНУ им. Л.Н. Гумилева{% endblock %}
+{% block title %}Главная | SMART.ENU · Практика ФИТ{% endblock %}
 
 {% block content %}
-<!-- ==================== ARCHITECTURAL HERO SECTION ==================== -->
-<section class="hero-premium">
-  <div class="container position-relative" style="z-index: 2;">
-    <div class="row align-items-center g-5">
-      <!-- Left Pitch & CTAs -->
-      <div class="col-lg-7 animate-fade-up">
-        <div class="hero-eyebrow mb-3">
-          <span class="live-dot"></span>
-          <span>ФИТ ЕНУ им. Л.Н. Гумилева · г. Астана · Цифровой кампус 2026</span>
-        </div>
-
-        <h1 class="display-5 fw-bold mb-3 lh-sm">
-          <span data-i18n="hero_title_lead">Автоматизация производственной практики </span><span class="hero-gradient-text" data-i18n="hero_title_accent">ФИТ ЕНУ им. Л.Н. Гумилева</span>
-        </h1>
-
-        <p class="lead mb-4" style="color: rgba(226, 232, 240, 0.84); max-width: 600px;" data-i18n="hero_sub">
-          Единая платформа подачи заявлений, верификации предприятий по БИН КГД МФ РК, автоматической генерации договоров Формы № 107 и сводных приказов деканата.
-        </p>
-
-        <div class="d-flex flex-wrap gap-3 mb-4">
-          <a href="/apply" class="btn btn-gradient-primary btn-lg px-4 py-3 d-inline-flex align-items-center gap-2">
-            <i class="bi bi-file-earmark-plus-fill"></i>
-            <span>Подать заявление онлайн</span>
-            <i class="bi bi-arrow-right-short fs-5"></i>
-          </a>
-          <a href="/coordinator" class="btn btn-glass-light btn-lg px-4 py-3 d-inline-flex align-items-center gap-2">
-            <i class="bi bi-kanban-fill"></i>
-            <span>Панель координатора</span>
-          </a>
-        </div>
-
-        <!-- Trust & Compliance Strip -->
-        <div class="d-flex flex-wrap align-items-center gap-4 pt-3 border-top border-white border-opacity-10 small" style="color: rgba(203, 213, 225, 0.85);">
-          <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-shield-fill-check text-info"></i>
-            <span>Закон РК № 94-V · Маскирование ИИН</span>
-          </div>
-          <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-file-earmark-word-fill text-warning"></i>
-            <span>Приказ МОН РК № 107 (DOCX)</span>
-          </div>
-          <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-stars text-info"></i>
-            <span>AI Practice Triage (RU/KZ)</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Frosted Glass Quick IIN Tracker -->
-      <div class="col-lg-5 animate-fade-up delay-1">
-        <div class="glass-panel p-4 p-md-4">
-          <div class="d-flex align-items-center justify-content-between mb-3">
-            <div class="d-flex align-items-center gap-2">
-              <div class="stat-icon bg-primary bg-opacity-10 text-primary" style="width: 40px; height: 40px; font-size: 1.15rem;">
-                <i class="bi bi-radar"></i>
-              </div>
-              <div>
-                <h5 class="fw-bold mb-0 text-dark">Мгновенный трекер статуса</h5>
-                <div class="text-muted" style="font-size: 0.76rem;">Проверка без авторизации по ИИН · SEC-01</div>
-              </div>
-            </div>
-            <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-2 py-1" style="font-size: 0.7rem;">
-              LIVE API
-            </span>
-          </div>
-
-          <form action="/tracker" method="GET" class="mb-3">
-            <label for="quick-iin" class="form-label small fw-semibold text-secondary mb-1">
-              Индивидуальный идентификационный номер (12 цифр)
-            </label>
-            <div class="input-group input-group-lg">
-              <span class="input-group-text bg-light border-end-0 text-muted">
-                <i class="bi bi-person-vcard"></i>
-              </span>
-              <input
-                type="text"
-                id="quick-iin"
-                name="iin"
-                class="form-control border-start-0 font-mono"
-                placeholder="030514500012"
-                maxlength="12"
-                pattern="\d{12}"
-                required
-              >
-              <button class="btn btn-gradient-primary px-3" type="submit" aria-label="Найти статус">
-                <i class="bi bi-arrow-right fs-5"></i>
-              </button>
-            </div>
-          </form>
-
-          <!-- 1-Click Demo Student Chips -->
-          <div class="pt-2 border-top">
-            <div class="d-flex align-items-center justify-content-between mb-2">
-              <span class="text-muted fw-semibold" style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;">
-                Быстрый демо-просмотр (1 клик):
-              </span>
-              <a href="/tracker" class="text-decoration-none small fw-semibold">Все инструменты &rarr;</a>
-            </div>
-            <div class="d-flex flex-wrap gap-2">
-              <button type="button" class="demo-chip" onclick="quickTrack('031110500039')">
-                <span class="rounded-circle bg-info" style="width: 7px; height: 7px;"></span>
-                В приказе
-              </button>
-              <button type="button" class="demo-chip" onclick="quickTrack('030514500012')">
-                <span class="rounded-circle bg-success" style="width: 7px; height: 7px;"></span>
-                Договор DOCX
-              </button>
-              <button type="button" class="demo-chip" onclick="quickTrack('030915500062')">
-                <span class="rounded-circle bg-warning" style="width: 7px; height: 7px;"></span>
-                На проверке
-              </button>
-              <button type="button" class="demo-chip" onclick="quickTrack('030412500088')">
-                <span class="rounded-circle bg-danger" style="width: 7px; height: 7px;"></span>
-                Отклонено
-              </button>
-            </div>
-          </div>
-
-          <div class="mt-3 p-2.5 rounded-3 bg-light border d-flex align-items-center justify-content-between px-3 py-2">
-            <span class="small text-secondary">
-              <i class="bi bi-keyboard me-1 text-primary"></i> Быстрая навигация по порталу
-            </span>
-            <button type="button" class="btn btn-sm btn-white border shadow-sm px-2 py-0 font-mono" style="font-size: 0.74rem;" onclick="openCommandPalette()">
-              Ctrl + K
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+<!-- ==================== GREETING & ROLE BAR (SMART.ENU) ==================== -->
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <h1 class="h4 fw-semibold mb-1 text-enu-primary" data-i18n="greeting_title">Добрый день, Азамат</h1>
+    <div class="text-enu-muted" id="current-date-label" style="font-size: 13px;">Факультет информационных технологий · ЕНУ им. Л.Н. Гумилева</div>
   </div>
-</section>
 
-<!-- ==================== LIVE TELEMETRY BENTO KPI STRIP ==================== -->
-<section class="container page-banner-overlap mb-5">
-  <div class="row g-3 g-lg-4">
-    <!-- KPI 1: Cohort Target -->
-    <div class="col-sm-6 col-xl-3 animate-fade-up">
-      <div class="stat-card p-4 h-100">
-        <div class="d-flex justify-content-between align-items-start mb-3">
-          <div class="stat-icon bg-primary bg-opacity-10 text-primary">
-            <i class="bi bi-people-fill"></i>
-          </div>
-          <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-2 py-1" style="font-size: 0.7rem;">Поток ФИТ</span>
-        </div>
-        <div class="text-muted small fw-semibold mb-1">Контингент практики</div>
-        <div class="d-flex align-items-baseline gap-2 mb-2">
-          <h2 class="fw-bold mb-0 font-display" id="stat-target">250</h2>
-          <span class="small text-muted">студентов</span>
-        </div>
-        <div class="progress-modern mb-1">
-          <div class="progress-bar" id="stat-coverage-bar" style="width: 12%;"></div>
-        </div>
-        <div class="small text-success fw-semibold" id="stat-coverage-label">Загрузка охвата...</div>
-      </div>
+  <!-- Role Context Card (exact SMART.ENU top-right pattern) -->
+  <div class="enu-role-card">
+    <div class="enu-role-icon">
+      <i class="bi bi-person-vcard"></i>
     </div>
-
-    <!-- KPI 2: Applications Submitted -->
-    <div class="col-sm-6 col-xl-3 animate-fade-up delay-1">
-      <div class="stat-card p-4 h-100">
-        <div class="d-flex justify-content-between align-items-start mb-3">
-          <div class="stat-icon bg-info bg-opacity-10 text-info">
-            <i class="bi bi-file-earmark-text-fill"></i>
-          </div>
-          <span class="badge tone-amber rounded-pill px-2 py-1" style="font-size: 0.7rem;">Очередь</span>
-        </div>
-        <div class="text-muted small fw-semibold mb-1">Подано заявлений</div>
-        <div class="d-flex align-items-baseline gap-2 mb-2">
-          <h2 class="fw-bold mb-0 font-display" id="stat-total">--</h2>
-          <span class="small text-muted">в реестре</span>
-        </div>
-        <div class="small text-muted" id="stat-pending-label">На проверке: --</div>
-      </div>
+    <div style="line-height: 1.25;">
+      <div class="text-enu-muted" style="font-size: 11px;">Вы вошли как</div>
+      <div class="fw-semibold text-enu-primary" style="font-size: 13px;">Бакалавр, 6B06101 · АЖ-47</div>
     </div>
-
-    <!-- KPI 3: Approved + In Order -->
-    <div class="col-sm-6 col-xl-3 animate-fade-up delay-2">
-      <div class="stat-card p-4 h-100">
-        <div class="d-flex justify-content-between align-items-start mb-3">
-          <div class="stat-icon bg-success bg-opacity-10 text-success">
-            <i class="bi bi-patch-check-fill"></i>
-          </div>
-          <span class="badge bg-success bg-opacity-10 text-success rounded-pill px-2 py-1" style="font-size: 0.7rem;">DOCX Ready</span>
-        </div>
-        <div class="text-muted small fw-semibold mb-1">Согласовано и в приказе</div>
-        <div class="d-flex align-items-baseline gap-2 mb-2">
-          <h2 class="fw-bold mb-0 font-display text-success" id="stat-approved">--</h2>
-          <span class="small text-muted">договоров</span>
-        </div>
-        <div class="small text-muted">Договор Формы № 107 генерируется за 1.2 сек</div>
-      </div>
-    </div>
-
-    <!-- KPI 4: Accredited Employers -->
-    <div class="col-sm-6 col-xl-3 animate-fade-up delay-3">
-      <div class="stat-card p-4 h-100">
-        <div class="d-flex justify-content-between align-items-start mb-3">
-          <div class="stat-icon tone-amber">
-            <i class="bi bi-buildings-fill"></i>
-          </div>
-          <span class="badge bg-light text-dark border rounded-pill px-2 py-1" style="font-size: 0.7rem;">КГД МФ РК</span>
-        </div>
-        <div class="text-muted small fw-semibold mb-1">Аккредитованных баз</div>
-        <div class="d-flex align-items-baseline gap-2 mb-2">
-          <h2 class="fw-bold mb-0 font-display" id="stat-companies">--</h2>
-          <span class="small text-muted">компаний</span>
-        </div>
-        <div class="small text-muted">100% БИН прошли проверку контрольного разряда</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== 5-STAGE DIGITAL PIPELINE ==================== -->
-<section class="container py-4">
-  <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-    <div>
-      <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 mb-2 fw-semibold">
-        Сквозной процесс без очередей
-      </span>
-      <h2 class="fw-bold mb-1">От онлайн-заявки до приказа деканата за 5 шагов</h2>
-      <p class="text-muted mb-0">Заменяем бумажные папки и Excel-таблицы единым аудируемым цифровым конвейером.</p>
-    </div>
-    <a href="/companies" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
-      Каталог партнеров <i class="bi bi-arrow-right ms-1"></i>
+    <a href="/coordinator" class="d-inline-flex align-items-center gap-1 ms-2 fw-medium" style="font-size: 12.5px; white-space: nowrap;">
+      <i class="bi bi-arrow-repeat"></i> Деканат
     </a>
   </div>
+</div>
 
-  <div class="row g-3">
-    <div class="col-md-6 col-lg">
-      <div class="step-tile">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-          <span class="step-num-badge">01</span>
-          <i class="bi bi-pencil-square text-primary fs-5"></i>
-        </div>
-        <h6 class="fw-bold mb-1">Онлайн-заявка</h6>
-        <p class="small text-muted mb-0">Выбор проверенного партнера ФИТ или ввод нового БИН за 2 минуты.</p>
-      </div>
-    </div>
-    <div class="col-md-6 col-lg">
-      <div class="step-tile">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-          <span class="step-num-badge">02</span>
-          <i class="bi bi-shield-check text-info fs-5"></i>
-        </div>
-        <h6 class="fw-bold mb-1">Валидация ИИН/БИН</h6>
-        <p class="small text-muted mb-0">Автопроверка 12-го контрольного разряда по алгоритму КГД МФ РК.</p>
-      </div>
-    </div>
-    <div class="col-md-6 col-lg">
-      <div class="step-tile">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-          <span class="step-num-badge">03</span>
-          <i class="bi bi-check2-circle text-success fs-5"></i>
-        </div>
-        <h6 class="fw-bold mb-1">Согласование</h6>
-        <p class="small text-muted mb-0">Координатор утверждает заявку в 1 клик с записью в SEC-02 Audit Log.</p>
-      </div>
-    </div>
-    <div class="col-md-6 col-lg">
-      <div class="step-tile">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-          <span class="step-num-badge">04</span>
-          <i class="bi bi-file-earmark-word text-primary fs-5"></i>
-        </div>
-        <h6 class="fw-bold mb-1">Договор DOCX</h6>
-        <p class="small text-muted mb-0">Моментальная сборка типового 3-стороннего договора Формы № 107.</p>
-      </div>
-    </div>
-    <div class="col-md-12 col-lg">
-      <div class="step-tile">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-          <span class="step-num-badge">05</span>
-          <i class="bi bi-award text-warning fs-5"></i>
-        </div>
-        <h6 class="fw-bold mb-1">Приказ декана</h6>
-        <p class="small text-muted mb-0">Сводный DOCX-приказ со списком всех студентов и отчетом по нераспределенным.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== ACCREDITED EMPLOYERS SHOWCASE ==================== -->
-<section class="container py-4">
-  <div class="bento-card-static p-4">
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-      <div class="small fw-bold text-uppercase text-muted" style="letter-spacing: 0.06em;">
-        Ведущие технологические партнеры ФИТ ЕНУ (Астана & Казахстан)
-      </div>
-      <span class="small text-success fw-semibold">
-        <i class="bi bi-patch-check-fill me-1"></i> БИН подтвержден
-      </span>
-    </div>
-    <div class="d-flex flex-wrap gap-2">
-      <a href="/companies" class="partner-pill text-decoration-none">
-        <span class="avatar-monogram bg-danger bg-opacity-10 text-danger" style="width: 28px; height: 28px; font-size: 0.72rem; border-radius: 8px;">KB</span>
-        АО «Kaspi Bank»
-      </a>
-      <a href="/companies" class="partner-pill text-decoration-none">
-        <span class="avatar-monogram bg-primary bg-opacity-10 text-primary" style="width: 28px; height: 28px; font-size: 0.72rem; border-radius: 8px;">BT</span>
-        ТОО «BTS Digital»
-      </a>
-      <a href="/companies" class="partner-pill text-decoration-none">
-        <span class="avatar-monogram bg-info bg-opacity-10 text-info" style="width: 28px; height: 28px; font-size: 0.72rem; border-radius: 8px;">КТ</span>
-        АО «Казахтелеком»
-      </a>
-      <a href="/companies" class="partner-pill text-decoration-none">
-        <span class="avatar-monogram bg-success bg-opacity-10 text-success" style="width: 28px; height: 28px; font-size: 0.72rem; border-radius: 8px;">HB</span>
-        АО «Народный Банк (Halyk)»
-      </a>
-      <a href="/companies" class="partner-pill text-decoration-none">
-        <span class="avatar-monogram tone-amber" style="width: 28px; height: 28px; font-size: 0.72rem; border-radius: 8px;">KG</span>
-        ТОО «Kolesa Group»
-      </a>
-      <a href="/companies" class="partner-pill text-decoration-none">
-        <span class="avatar-monogram bg-secondary bg-opacity-10 text-secondary" style="width: 28px; height: 28px; font-size: 0.72rem; border-radius: 8px;">НБ</span>
-        Национальный Банк РК
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== ROLE BENTO CARDS & AI TRIAGE CALLOUT ==================== -->
-<section class="container py-4 mb-5">
-  <div class="row g-4">
-    <!-- Student Card -->
-    <div class="col-lg-4">
-      <div class="bento-card p-4 h-100 d-flex flex-column">
-        <div class="d-flex align-items-center gap-3 mb-3">
-          <div class="stat-icon bg-primary bg-opacity-10 text-primary">
-            <i class="bi bi-mortarboard-fill"></i>
-          </div>
-          <div>
-            <span class="badge bg-primary bg-opacity-10 text-primary mb-1" style="font-size: 0.68rem;">ОБУЧАЮЩИМСЯ</span>
-            <h5 class="fw-bold mb-0">Кабинет студента</h5>
-          </div>
-        </div>
-        <p class="text-secondary small mb-3">
-          Подайте заявку без бумажной волокиты, отслеживайте статус по ИИН и скачивайте готовый договор Word в один клик.
-        </p>
-        <ul class="list-unstyled small text-secondary d-flex flex-column gap-2 mb-4">
-          <li><i class="bi bi-check-circle-fill text-success me-2"></i> Автопроверка ИИН и БИН в реальном времени</li>
-          <li><i class="bi bi-check-circle-fill text-success me-2"></i> Скачивание договора Формы № 107 (DOCX)</li>
-          <li><i class="bi bi-check-circle-fill text-success me-2"></i> Загрузка скана с подписью и печатью</li>
-        </ul>
-        <div class="mt-auto d-flex gap-2">
-          <a href="/apply" class="btn btn-gradient-primary btn-sm px-3 py-2 flex-fill text-center">Подать заявку</a>
-          <a href="/tracker" class="btn btn-outline-secondary btn-sm px-3 py-2 rounded-3">Трекер</a>
-        </div>
-      </div>
+<!-- ==================== REQUIRES ATTENTION BLOCK (SMART.ENU) ==================== -->
+<section class="enu-card mb-4">
+  <div class="enu-card-body">
+    <div class="mb-3">
+      <h2 class="enu-card-title" data-i18n="attention_title">Требует вашего внимания</h2>
+      <p class="enu-card-subtitle" data-i18n="attention_sub">Важные задачи и документы по производственной практике</p>
     </div>
 
-    <!-- Coordinator & Dean Card -->
-    <div class="col-lg-4">
-      <div class="bento-card p-4 h-100 d-flex flex-column">
-        <div class="d-flex align-items-center gap-3 mb-3">
-          <div class="stat-icon bg-success bg-opacity-10 text-success">
-            <i class="bi bi-shield-lock-fill"></i>
+    <div class="d-flex flex-column gap-2">
+      <a href="/coordinator" class="enu-action-row">
+        <div class="d-flex align-items-center gap-3 min-w-0">
+          <div class="enu-action-row-icon">
+            <i class="bi bi-file-earmark-check"></i>
           </div>
-          <div>
-            <span class="badge bg-success bg-opacity-10 text-success mb-1" style="font-size: 0.68rem;">КАФЕДРЕ И ДЕКАНАТУ</span>
-            <h5 class="fw-bold mb-0">Пульт координатора</h5>
+          <div class="min-w-0">
+            <div class="fw-semibold text-enu-primary" style="font-size: 13.5px;">Согласование заявлений на практику</div>
+            <div class="text-enu-muted text-truncate" style="font-size: 12.5px;" id="att-summary-text">
+              Проверка реквизитов БИН и утверждение договоров Формы № 107
+            </div>
           </div>
         </div>
-        <p class="text-secondary small mb-3">
-          Единая очередь заявлений, массовая генерация сводного приказа и неизменяемый журнал аудита (SEC-02).
-        </p>
-        <ul class="list-unstyled small text-secondary d-flex flex-column gap-2 mb-4">
-          <li><i class="bi bi-check-circle-fill text-success me-2"></i> Фильтрация по группам АЖ-47, ИС-41, ВТиПО-42, ИБ-43</li>
-          <li><i class="bi bi-check-circle-fill text-success me-2"></i> Автоотчет по нераспределенным студентам (US-11)</li>
-          <li><i class="bi bi-check-circle-fill text-success me-2"></i> Выгрузка сводной ведомости в CSV (Excel UTF-8)</li>
-        </ul>
-        <div class="mt-auto">
-          <a href="/coordinator" class="btn btn-outline-primary btn-sm px-3 py-2 w-100 rounded-3 fw-semibold">
-            Открыть панель управления &rarr;
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- AI Practice Triage Dark Bento Spotlight -->
-    <div class="col-lg-4">
-      <div class="bento-dark-card p-4 h-100 d-flex flex-column">
-        <div class="d-flex align-items-center justify-content-between mb-3">
-          <div class="stat-icon" style="background: rgba(56, 189, 248, 0.16); color: #38bdf8;">
-            <i class="bi bi-stars"></i>
-          </div>
-          <span class="badge rounded-pill px-2 py-1" style="background: rgba(234, 179, 8, 0.2); color: #fde047; font-size: 0.7rem;">
-            ADR-002 · NEW
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <span class="enu-pill" style="cursor: default;">
+            <span class="enu-pill-dot" style="background: var(--accent-blue);"></span>
+            <span id="att-pending-pill">На проверке: --</span>
           </span>
+          <i class="bi bi-chevron-right text-enu-muted"></i>
         </div>
-        <h5 class="fw-bold mb-2 text-white">AI Practice Triage (RU / KZ)</h5>
-        <p class="small mb-3" style="color: rgba(203, 213, 225, 0.85);">
-          Интеллектуальный помощник мгновенно классифицирует вопросы по договорам, ЭЦП, БИН и сканам, автоматически скрывая ИИН и телефоны до анализа.
-        </p>
-        <div class="p-2.5 px-3 py-2 rounded-3 mb-4 font-mono" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.75rem; color: #bae6fd;">
-          <div><span class="text-warning">IN:</span> «ИИН 030514500012, печать қоймай жатыр»</div>
-          <div class="mt-1"><span class="text-success">PII:</span> «ИИН &lt;IIN_BIN&gt;, печать...»</div>
+      </a>
+
+      <a href="/apply" class="enu-action-row">
+        <div class="d-flex align-items-center gap-3 min-w-0">
+          <div class="enu-action-row-icon">
+            <i class="bi bi-pencil-square"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="fw-semibold text-enu-primary" style="font-size: 13.5px;">Подача заявления на производственную практику</div>
+            <div class="text-enu-muted text-truncate" style="font-size: 12.5px;">
+              Выбор аккредитованного предприятия-партнера или регистрация нового БИН КГД МФ РК
+            </div>
+          </div>
         </div>
-        <div class="mt-auto">
-          <a href="/tracker#ai-triage-section" class="btn btn-gradient-primary btn-sm px-3 py-2 w-100">
-            <i class="bi bi-robot me-1"></i> Протестировать ИИ-триаж
-          </a>
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <span class="enu-pill" style="cursor: default;">Форма № 107</span>
+          <i class="bi bi-chevron-right text-enu-muted"></i>
         </div>
-      </div>
+      </a>
     </div>
   </div>
 </section>
+
+<!-- ==================== MAIN 2-COLUMN WORKSPACE (SMART.ENU 8/4) ==================== -->
+<div class="row g-4">
+  <!-- Left Column: Quick Tracker + Applications Feed -->
+  <div class="col-lg-8 d-flex flex-column gap-4">
+    <!-- Quick Status Lookup by IIN -->
+    <section class="enu-card">
+      <div class="enu-card-header">
+        <div>
+          <h2 class="enu-card-title">Быстрая проверка статуса по ИИН</h2>
+          <p class="enu-card-subtitle">Индивидуальная проверка этапа согласования и скачивание договора DOCX</p>
+        </div>
+        <a href="/tracker" style="font-size: 13px;">Открыть трекер</a>
+      </div>
+      <div class="enu-card-body">
+        <form action="/tracker" method="GET" class="d-flex flex-wrap flex-sm-nowrap gap-2 mb-3">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person-vcard"></i></span>
+            <input
+              type="text"
+              name="iin"
+              id="quick-iin"
+              class="form-control font-mono"
+              placeholder="Введите 12-значный ИИН (например: 030514500012)"
+              maxlength="12"
+              pattern="\d{12}"
+              required
+            >
+          </div>
+          <button type="submit" class="btn-enu-primary flex-shrink-0">
+            <i class="bi bi-search"></i> Проверить
+          </button>
+        </form>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="text-enu-muted" style="font-size: 12px;">Примеры записей:</span>
+          <button type="button" class="enu-pill" onclick="quickTrack('031110500039')">
+            <span class="enu-pill-dot" style="background: var(--status-info);"></span>
+            Касымов Б. (В приказе)
+          </button>
+          <button type="button" class="enu-pill" onclick="quickTrack('030514500012')">
+            <span class="enu-pill-dot" style="background: var(--status-success);"></span>
+            Сәбитов А. (DOCX)
+          </button>
+          <button type="button" class="enu-pill" onclick="quickTrack('030915500062')">
+            <span class="enu-pill-dot" style="background: var(--status-warning);"></span>
+            Жолдасов Н. (На проверке)
+          </button>
+          <button type="button" class="enu-pill" onclick="quickTrack('030412500088')">
+            <span class="enu-pill-dot" style="background: var(--status-danger);"></span>
+            Токтаров Р. (Отклонено)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Feed (exact SMART.ENU "Последние уведомления" structure) -->
+    <section class="enu-card overflow-hidden">
+      <div class="enu-card-header">
+        <div class="d-flex align-items-center gap-2">
+          <h2 class="enu-card-title" data-i18n="feed_title">Заявления и события потока</h2>
+          <span class="enu-pill-count" id="feed-total-badge">--</span>
+        </div>
+        <a href="/coordinator" style="font-size: 13px;">Все заявления</a>
+      </div>
+
+      <!-- Status Filter Pills -->
+      <div class="px-4 py-3 border-bottom d-flex flex-wrap gap-2" style="border-color: var(--border-subtle) !important;">
+        <button type="button" class="enu-pill active" data-feed-filter="" onclick="filterHomeFeed(this, '')">
+          <span class="enu-pill-dot" style="background: var(--text-primary);"></span>
+          Все <span class="enu-pill-count" id="cnt-all">0</span>
+        </button>
+        <button type="button" class="enu-pill" data-feed-filter="under_review" onclick="filterHomeFeed(this, 'under_review')">
+          <span class="enu-pill-dot" style="background: var(--status-warning);"></span>
+          На проверке <span class="enu-pill-count" id="cnt-review">0</span>
+        </button>
+        <button type="button" class="enu-pill" data-feed-filter="approved" onclick="filterHomeFeed(this, 'approved')">
+          <span class="enu-pill-dot" style="background: var(--status-success);"></span>
+          Согласовано <span class="enu-pill-count" id="cnt-approved">0</span>
+        </button>
+        <button type="button" class="enu-pill" data-feed-filter="in_order" onclick="filterHomeFeed(this, 'in_order')">
+          <span class="enu-pill-dot" style="background: var(--status-info);"></span>
+          В приказе <span class="enu-pill-count" id="cnt-order">0</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Application Feed -->
+      <div id="home-applications-feed">
+        <div class="p-4 text-center text-enu-muted">Загрузка заявлений потока...</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Right Column: Academic Schedule + Flow Telemetry -->
+  <div class="col-lg-4 d-flex flex-column gap-4">
+    <!-- Academic Schedule (exact SMART.ENU "Ближайшие мероприятия" card) -->
+    <section class="enu-card">
+      <div class="enu-card-header">
+        <h2 class="enu-card-title" data-i18n="calendar_title">График практики ФИТ</h2>
+        <a href="/companies" style="font-size: 13px;">Базы практики</a>
+      </div>
+      <div class="enu-card-body d-flex flex-column gap-3">
+        <div class="d-flex align-items-start gap-3">
+          <div class="enu-date-tile">
+            <span class="enu-date-tile-day">25</span>
+            <span class="enu-date-tile-mon">МАЙ</span>
+          </div>
+          <div>
+            <div class="fw-medium text-enu-primary" style="font-size: 13.5px;">Завершение приема заявлений и сверка БИН</div>
+            <div class="text-enu-muted" style="font-size: 12px;">Кафедра ИС · ФИТ ЕНУ · 18:00</div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-start gap-3">
+          <div class="enu-date-tile">
+            <span class="enu-date-tile-day">1</span>
+            <span class="enu-date-tile-mon">ИЮН</span>
+          </div>
+          <div>
+            <div class="fw-medium text-enu-primary" style="font-size: 13.5px;">Начало производственной практики (4 курс)</div>
+            <div class="text-enu-muted" style="font-size: 12px;">Аккредитованные предприятия · Форма № 107</div>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-start gap-3">
+          <div class="enu-date-tile">
+            <span class="enu-date-tile-day">15</span>
+            <span class="enu-date-tile-mon">ИЮЛ</span>
+          </div>
+          <div>
+            <div class="fw-medium text-enu-primary" style="font-size: 13.5px;">Окончание практики и сдача сканов договоров</div>
+            <div class="text-enu-muted" style="font-size: 12px;">Деканат ФИТ · Сводный приказ DOCX</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flow Telemetry Summary -->
+    <section class="enu-card">
+      <div class="enu-card-header">
+        <h2 class="enu-card-title">Показатели потока ФИТ</h2>
+        <span class="text-enu-muted font-mono" style="font-size: 11.5px;">2026–2027</span>
+      </div>
+      <div class="enu-card-body">
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+          <span class="text-enu-secondary">Контингент практики</span>
+          <span class="fw-semibold text-enu-primary font-mono" id="stat-target">250</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+          <span class="text-enu-secondary">Подано заявлений</span>
+          <span class="fw-semibold text-enu-primary font-mono" id="stat-total">--</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom" style="border-color: var(--border-subtle) !important;">
+          <span class="text-enu-secondary">Согласовано и в приказе</span>
+          <span class="fw-semibold font-mono" style="color: var(--status-success);" id="stat-approved">--</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center py-2 mb-3">
+          <span class="text-enu-secondary">Аккредитованных баз (БИН)</span>
+          <span class="fw-semibold text-enu-primary font-mono" id="stat-companies">--</span>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-1" style="font-size: 12px;">
+          <span class="text-enu-muted" id="stat-coverage-label">Охват потока: --%</span>
+          <span class="text-enu-muted" id="stat-pending-label">На проверке: --</span>
+        </div>
+        <div class="enu-progress">
+          <div class="enu-progress-bar" id="stat-coverage-bar" style="width: 4%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Compliance Info -->
+    <section class="enu-card">
+      <div class="enu-card-body">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <i class="bi bi-shield-check text-primary"></i>
+          <span class="fw-semibold text-enu-primary" style="font-size: 13.5px;">Нормативная база</span>
+        </div>
+        <ul class="list-unstyled mb-0 text-enu-secondary d-flex flex-column gap-1" style="font-size: 12.5px;">
+          <li>Типовой договор: Приказ МОН РК № 107</li>
+          <li>Защита ПДн: Закон РК № 94-V (маскирование ИИН)</li>
+          <li>Проверка предприятий: алгоритм БИН КГД МФ РК</li>
+          <li>Декан ФИТ: Шаяхметова А. К.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</div>
 {% endblock %}
 
 {% block scripts %}
 <script>
+let homeAppsCache = [];
+
 function quickTrack(iin) {
   window.location.href = `/tracker?iin=${encodeURIComponent(iin)}`;
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
+function formatCurrentAcademicDate() {
+  const el = document.getElementById("current-date-label");
+  if (!el) return;
   try {
-    const res = await fetch("/api/v1/stats");
-    if (res.ok) {
-      const data = await res.json();
+    const now = new Date();
+    const formatted = now.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
+    const capitalized = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+    el.textContent = `${capitalized} · Факультет информационных технологий ЕНУ`;
+  } catch (e) {
+    // Keep fallback text
+  }
+}
+
+function statusMeta(status) {
+  const map = {
+    draft: "Черновик",
+    under_review: "На проверке",
+    approved: "Согласовано",
+    in_order: "В приказе",
+    rejected: "Отклонено",
+    completed: "Завершено",
+  };
+  return map[status] || status;
+}
+
+function studentInitials(name) {
+  const parts = (name || "").trim().split(/\s+/);
+  return ((parts[0]?.[0] || "") + (parts[1]?.[0] || "")).toUpperCase() || "СТ";
+}
+
+function renderHomeFeed(apps) {
+  const box = document.getElementById("home-applications-feed");
+  if (!box) return;
+  if (!apps.length) {
+    box.innerHTML = `<div class="p-4 text-center text-enu-muted">Нет заявлений в выбранной категории</div>`;
+    return;
+  }
+
+  box.innerHTML = apps.slice(0, 6).map(app => {
+    const hasDoc = app.status === "approved" || app.status === "in_order";
+    const actionIcon = hasDoc
+      ? `<a href="/api/v1/applications/${app.id}/download-docx" class="enu-icon-btn" title="Скачать договор DOCX"><i class="bi bi-file-earmark-word"></i></a>`
+      : `<a href="/tracker?iin=${encodeURIComponent(app.student.iin)}" class="enu-icon-btn" title="Открыть в трекере"><i class="bi bi-box-arrow-up-right"></i></a>`;
+
+    return `
+      <div class="enu-feed-item">
+        <div class="d-flex align-items-start gap-3 min-w-0">
+          <div class="avatar-monogram">${studentInitials(app.student.full_name)}</div>
+          <div class="min-w-0">
+            <div class="fw-medium text-enu-primary" style="font-size: 13.5px;">
+              ${app.student.full_name} &mdash; <span class="text-enu-secondary">${app.company.name}</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-1" style="font-size: 12px;">
+              <span class="status-badge badge-status-${app.status}">${statusMeta(app.status)}</span>
+              <span class="text-enu-muted font-mono">${app.application_number}</span>
+              <span class="text-enu-muted">${app.student.group_code}</span>
+              <span class="text-enu-muted">${app.start_date} &ndash; ${app.end_date}</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex-shrink-0">${actionIcon}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function filterHomeFeed(btn, status) {
+  document.querySelectorAll("[data-feed-filter]").forEach(el => el.classList.remove("active"));
+  btn.classList.add("active");
+  const filtered = status ? homeAppsCache.filter(a => a.status === status) : homeAppsCache;
+  renderHomeFeed(filtered);
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  formatCurrentAcademicDate();
+
+  try {
+    const [statsRes, appsRes] = await Promise.all([
+      fetch("/api/v1/stats"),
+      fetch("/api/v1/applications"),
+    ]);
+
+    if (statsRes.ok) {
+      const data = await statsRes.json();
       const targetQuota = data.target_students ?? data.target_quota ?? 250;
       const coveragePct = data.coverage_percentage ?? 0;
+
       document.getElementById("stat-target").textContent = targetQuota;
       document.getElementById("stat-total").textContent = data.total_applications;
       document.getElementById("stat-approved").textContent = data.approved_count + data.in_order_count;
       document.getElementById("stat-companies").textContent = data.partner_companies ?? data.total_companies;
       document.getElementById("stat-coverage-label").textContent = `Охват потока: ${coveragePct}%`;
-      document.getElementById("stat-pending-label").textContent = `На проверке координатора: ${data.under_review_count}`;
+      document.getElementById("stat-pending-label").textContent = `На проверке: ${data.under_review_count}`;
+      document.getElementById("att-pending-pill").textContent = `${data.under_review_count} на проверке`;
+      document.getElementById("feed-total-badge").textContent = data.total_applications;
+
+      document.getElementById("cnt-all").textContent = data.total_applications;
+      document.getElementById("cnt-review").textContent = data.under_review_count;
+      document.getElementById("cnt-approved").textContent = data.approved_count;
+      document.getElementById("cnt-order").textContent = data.in_order_count;
+
       const bar = document.getElementById("stat-coverage-bar");
       if (bar) {
         const pct = Math.max(4, Math.min(100, Number(coveragePct) || 0));
         bar.style.width = `${pct}%`;
       }
     }
+
+    if (appsRes.ok) {
+      homeAppsCache = await appsRes.json();
+      renderHomeFeed(homeAppsCache);
+    }
   } catch (err) {
-    console.error("Failed to load telemetry stats:", err);
+    console.error("Dashboard load error:", err);
   }
 });
 </script>

@@ -1,295 +1,242 @@
 {% extends "base.html" %}
 
-{% block title %}Трекер статуса заявления | Практика-Трекер ФИТ ЕНУ{% endblock %}
+{% block title %}Статус и договоры | SMART.ENU · Практика ФИТ{% endblock %}
 
 {% block content %}
-<!-- Sub-page Architectural Banner -->
-<section class="page-banner">
-  <div class="container position-relative" style="z-index: 2;">
-    <nav aria-label="breadcrumb" class="mb-2">
-      <ol class="breadcrumb small mb-0">
-        <li class="breadcrumb-item"><a href="/" class="text-info text-decoration-none">Главная</a></li>
-        <li class="breadcrumb-item text-white-50 active" aria-current="page">Трекер статуса и AI-помощник</li>
-      </ol>
-    </nav>
-    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
-      <div>
-        <h2 class="fw-bold mb-1">Трекер статуса заявления по ИИН</h2>
-        <p class="mb-0" style="color: rgba(203, 213, 225, 0.85);">
-          Прозрачное отслеживание всех 5 этапов практики, скачивание DOCX-договора и ИИ-триаж обращений
-        </p>
+<!-- Page Header -->
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+  <div>
+    <div class="text-enu-muted mb-1" style="font-size: 12.5px;">
+      <a href="/">Главная</a> <span class="mx-1">/</span> Статус и договоры
+    </div>
+    <h1 class="h4 fw-semibold mb-1 text-enu-primary">Проверка статуса заявления по ИИН</h1>
+    <div class="text-enu-muted" style="font-size: 13px;">
+      Отслеживание этапов согласования, выгрузка договора Формы № 107 (DOCX) и загрузка скана с печатью
+    </div>
+  </div>
+  <span class="enu-pill" style="cursor: default;">
+    <i class="bi bi-shield-lock text-primary"></i> Маскирование ПДн · Закон РК № 94-V
+  </span>
+</div>
+
+<!-- Search Card -->
+<section class="enu-card mb-4">
+  <div class="enu-card-body">
+    <form id="tracker-form" onsubmit="handleSearch(event)" class="d-flex flex-wrap flex-sm-nowrap gap-2 mb-3">
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-person-vcard"></i></span>
+        <input
+          type="text"
+          id="tracker-iin"
+          class="form-control font-mono"
+          placeholder="Введите 12 цифр ИИН (например: 030514500012)"
+          maxlength="12"
+          pattern="\d{12}"
+          required
+        >
       </div>
-      <span class="badge bg-success bg-opacity-25 text-white border border-success border-opacity-50 rounded-pill px-3 py-2">
-        <i class="bi bi-shield-lock-fill me-1 text-info"></i> SEC-01 · Маскирование ПДн
-      </span>
+      <button class="btn-enu-primary flex-shrink-0 px-4" type="submit" id="search-btn">
+        <i class="bi bi-search"></i> Проверить
+      </button>
+    </form>
+
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <span class="text-enu-muted" style="font-size: 12px;">Примеры записей:</span>
+      <button type="button" class="enu-pill" onclick="selectDemoIin('031110500039')">
+        <span class="enu-pill-dot" style="background: var(--status-info);"></span>
+        031110500039 · В приказе
+      </button>
+      <button type="button" class="enu-pill" onclick="selectDemoIin('030514500012')">
+        <span class="enu-pill-dot" style="background: var(--status-success);"></span>
+        030514500012 · Согласовано (DOCX)
+      </button>
+      <button type="button" class="enu-pill" onclick="selectDemoIin('030915500062')">
+        <span class="enu-pill-dot" style="background: var(--status-warning);"></span>
+        030915500062 · На проверке
+      </button>
+      <button type="button" class="enu-pill" onclick="selectDemoIin('030412500088')">
+        <span class="enu-pill-dot" style="background: var(--status-danger);"></span>
+        030412500088 · Отклонено
+      </button>
     </div>
   </div>
 </section>
 
-<div class="container page-banner-overlap mb-5">
-  <div class="row justify-content-center">
-    <div class="col-lg-10">
-      <!-- Elevated Search Box Card -->
-      <div class="bento-card-static p-4 p-md-4 mb-4">
-        <form id="tracker-form" onsubmit="handleSearch(event)">
-          <label for="tracker-iin" class="form-label small fw-bold text-secondary mb-2">
-            Введите 12-значный ИИН студента
-          </label>
-          <div class="input-group input-group-lg">
-            <span class="input-group-text bg-light border-end-0 text-primary">
-              <i class="bi bi-person-vcard-fill"></i>
-            </span>
-            <input
-              type="text"
-              id="tracker-iin"
-              class="form-control border-start-0 font-mono"
-              placeholder="Например: 030514500012"
-              maxlength="12"
-              pattern="\d{12}"
-              required
-            >
-            <button class="btn btn-gradient-primary px-4 fw-semibold" type="submit" id="search-btn">
-              <i class="bi bi-search me-1"></i> Проверить статус
-            </button>
-          </div>
-        </form>
+<!-- Result Passport Card -->
+<div id="tracker-result" class="d-none mb-4">
+  <section class="enu-card">
+    <div class="enu-card-header">
+      <div>
+        <div class="text-enu-muted" style="font-size: 12px;">Номер заявления</div>
+        <div class="h5 fw-bold text-primary mb-0 font-mono" id="app-number">ПР-2026-FIT-0000</div>
+      </div>
+      <div class="text-sm-end">
+        <span id="status-badge" class="status-badge badge-status-under_review">На проверке</span>
+        <div class="text-enu-muted mt-1" style="font-size: 12px;" id="updated-at">Обновлено: --</div>
+      </div>
+    </div>
 
-        <!-- 1-Click Demo Student Chips -->
-        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-3 border-top">
-          <div class="d-flex flex-wrap align-items-center gap-2">
-            <span class="small text-muted fw-semibold me-1">Демо-ИИН:</span>
-            <button type="button" class="demo-chip" onclick="selectDemoIin('031110500039')">
-              <span class="rounded-circle bg-info" style="width: 7px; height: 7px;"></span>
-              031110500039 · В приказе
-            </button>
-            <button type="button" class="demo-chip" onclick="selectDemoIin('030514500012')">
-              <span class="rounded-circle bg-success" style="width: 7px; height: 7px;"></span>
-              030514500012 · Согласовано (DOCX)
-            </button>
-            <button type="button" class="demo-chip" onclick="selectDemoIin('030915500062')">
-              <span class="rounded-circle bg-warning" style="width: 7px; height: 7px;"></span>
-              030915500062 · На проверке
-            </button>
-            <button type="button" class="demo-chip" onclick="selectDemoIin('030412500088')">
-              <span class="rounded-circle bg-danger" style="width: 7px; height: 7px;"></span>
-              030412500088 · Отклонено
-            </button>
-          </div>
-          <span class="small text-muted">
-            <i class="bi bi-shield-check text-success me-1"></i> Закон РК № 94-V
-          </span>
+    <div class="enu-card-body">
+      <!-- 5-Stage Stepper -->
+      <div class="stepper-wrapper" id="stepper">
+        <div class="stepper-item completed" id="step-1">
+          <div class="stepper-circle"><i class="bi bi-check-lg"></i></div>
+          <div class="stepper-title">1. Подача заявки</div>
+        </div>
+        <div class="stepper-item" id="step-2">
+          <div class="stepper-circle">2</div>
+          <div class="stepper-title">2. Проверка БИН</div>
+        </div>
+        <div class="stepper-item" id="step-3">
+          <div class="stepper-circle">3</div>
+          <div class="stepper-title">3. Согласование</div>
+        </div>
+        <div class="stepper-item" id="step-4">
+          <div class="stepper-circle">4</div>
+          <div class="stepper-title">4. Договор DOCX</div>
+        </div>
+        <div class="stepper-item" id="step-5">
+          <div class="stepper-circle">5</div>
+          <div class="stepper-title">5. В приказе</div>
         </div>
       </div>
 
-      <!-- Result Passport Card -->
-      <div id="tracker-result" class="d-none animate-fade-up">
-        <div class="bento-card-static overflow-hidden mb-4">
-          <div class="p-4 border-bottom" style="background: linear-gradient(90deg, #f8fbff 0%, #ffffff 100%);">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
-              <div class="d-flex align-items-center gap-3">
-                <div class="stat-icon bg-primary bg-opacity-10 text-primary">
-                  <i class="bi bi-file-earmark-check-fill"></i>
-                </div>
-                <div>
-                  <span class="text-muted small d-block">Регистрационный номер заявления</span>
-                  <h4 class="fw-bold text-primary mb-0 font-mono" id="app-number">ПР-2026-FIT-0000</h4>
-                </div>
-              </div>
-              <div class="text-md-end">
-                <span id="status-badge" class="badge fs-6 py-2 px-3 rounded-pill">На проверке</span>
-                <div class="small text-muted mt-1" id="updated-at">Обновлено: --</div>
-              </div>
-            </div>
+      <!-- Rejection Reason Box (US-06) -->
+      <div id="rejection-box" class="enu-alert-danger d-none mb-4" role="alert">
+        <div class="fw-semibold mb-1" style="color: var(--status-danger);">
+          <i class="bi bi-exclamation-triangle me-1"></i> Заявление отклонено координатором
+        </div>
+        <div class="small text-enu-secondary" id="rejection-text"></div>
+      </div>
+
+      <!-- Masked Student Details -->
+      <div class="enu-subtle-box p-3 mb-4">
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="text-enu-muted" style="font-size: 11.5px;">Обучающийся (маскирован)</div>
+            <div class="fw-semibold text-enu-primary" id="masked-student-name">--</div>
           </div>
-
-          <div class="p-4 p-md-5">
-            <!-- Modern Animated 5-Stage Stepper -->
-            <div class="stepper-wrapper" id="stepper">
-              <div class="stepper-item completed" id="step-1">
-                <div class="stepper-circle"><i class="bi bi-check-lg"></i></div>
-                <div class="stepper-title">1. Подача заявки</div>
-              </div>
-              <div class="stepper-item" id="step-2">
-                <div class="stepper-circle">2</div>
-                <div class="stepper-title">2. Проверка БИН</div>
-              </div>
-              <div class="stepper-item" id="step-3">
-                <div class="stepper-circle">3</div>
-                <div class="stepper-title">3. Согласование</div>
-              </div>
-              <div class="stepper-item" id="step-4">
-                <div class="stepper-circle">4</div>
-                <div class="stepper-title">4. Договор DOCX</div>
-              </div>
-              <div class="stepper-item" id="step-5">
-                <div class="stepper-circle">5</div>
-                <div class="stepper-title">5. В приказе</div>
-              </div>
-            </div>
-
-            <!-- Rejection Alert (US-06) -->
-            <div id="rejection-box" class="alert alert-danger border-danger border-opacity-25 d-none my-4 rounded-4 p-3" role="alert">
-              <div class="d-flex align-items-start gap-2">
-                <i class="bi bi-exclamation-triangle-fill fs-5 mt-1"></i>
-                <div>
-                  <h6 class="alert-heading fw-bold mb-1">Заявление отклонено координатором</h6>
-                  <p class="mb-0 small" id="rejection-text"></p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Passport Metadata Grid -->
-            <div class="p-4 rounded-4 bg-light border mb-4">
-              <div class="row g-3">
-                <div class="col-sm-6">
-                  <small class="text-muted text-uppercase fw-semibold d-block" style="font-size: 0.7rem; letter-spacing: 0.05em;">Обучающийся (маскирован)</small>
-                  <strong class="text-dark fs-6" id="masked-student-name">--</strong>
-                </div>
-                <div class="col-sm-6">
-                  <small class="text-muted text-uppercase fw-semibold d-block" style="font-size: 0.7rem; letter-spacing: 0.05em;">ИИН (SEC-01 Privacy Shield)</small>
-                  <span class="font-mono fw-semibold text-dark" id="masked-iin">--</span>
-                </div>
-                <div class="col-sm-6">
-                  <small class="text-muted text-uppercase fw-semibold d-block" style="font-size: 0.7rem; letter-spacing: 0.05em;">База практики</small>
-                  <strong class="text-dark" id="company-name">--</strong>
-                </div>
-                <div class="col-sm-6">
-                  <small class="text-muted text-uppercase fw-semibold d-block" style="font-size: 0.7rem; letter-spacing: 0.05em;">Вид практики</small>
-                  <span class="text-dark" id="practice-type">--</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Action Buttons Container -->
-            <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center">
-              <div>
-                <a href="#" id="download-contract-btn" class="btn btn-success btn-lg px-4 rounded-3 d-none shadow-sm fw-semibold">
-                  <i class="bi bi-file-earmark-word-fill me-2"></i> Скачать договор (DOCX)
-                </a>
-              </div>
-              <div>
-                <button type="button" id="upload-scan-btn" class="btn btn-outline-primary btn-lg px-4 rounded-3 d-none fw-semibold" data-bs-toggle="modal" data-bs-target="#uploadScanModal">
-                  <i class="bi bi-cloud-arrow-up-fill me-1"></i> Загрузить скан с печатью
-                </button>
-              </div>
-            </div>
+          <div class="col-sm-6">
+            <div class="text-enu-muted" style="font-size: 11.5px;">ИИН (SEC-01)</div>
+            <div class="font-mono fw-semibold text-enu-primary" id="masked-iin">--</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="text-enu-muted" style="font-size: 11.5px;">База практики</div>
+            <div class="fw-semibold text-enu-primary" id="company-name">--</div>
+          </div>
+          <div class="col-sm-6">
+            <div class="text-enu-muted" style="font-size: 11.5px;">Вид практики</div>
+            <div class="text-enu-primary" id="practice-type">--</div>
           </div>
         </div>
       </div>
 
-      <!-- No Result / Error Card -->
-      <div id="tracker-error" class="alert alert-warning d-none rounded-4 p-4 shadow-sm border-warning border-opacity-50" role="alert">
-        <div class="d-flex align-items-center">
-          <i class="bi bi-info-circle-fill fs-3 me-3 text-warning"></i>
-          <div>
-            <h5 class="alert-heading fw-bold mb-1">Заявление не найдено</h5>
-            <p class="mb-0 small" id="error-message">Проверьте правильность введенного 12-значного ИИН или подайте новое заявление.</p>
-          </div>
+      <!-- Actions -->
+      <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+        <a href="#" id="download-contract-btn" class="btn-enu-primary d-none">
+          <i class="bi bi-file-earmark-word"></i> Скачать договор (DOCX)
+        </a>
+        <button type="button" id="upload-scan-btn" class="btn-enu-secondary d-none" data-bs-toggle="modal" data-bs-target="#uploadScanModal">
+          <i class="bi bi-upload"></i> Загрузить скан с печатью
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Error Box -->
+<div id="tracker-error" class="enu-alert-warning d-none mb-4" role="alert">
+  <div class="fw-semibold mb-1"><i class="bi bi-info-circle me-1"></i> Заявление не найдено</div>
+  <div class="small text-enu-secondary" id="error-message">Проверьте правильность введенного 12-значного ИИН или подайте новое заявление.</div>
+</div>
+
+<!-- ==================== ACADEMIC PRACTICE ASSISTANT (ADR-002) ==================== -->
+<section id="ai-triage-section" class="enu-card">
+  <div class="enu-card-header">
+    <div>
+      <h2 class="enu-card-title">Помощник по практике (RU / KZ)</h2>
+      <p class="enu-card-subtitle">Классификация обращений по договорам, БИН и сканам с автоматическим скрытием ИИН и телефонов</p>
+    </div>
+    <span class="enu-pill" style="cursor: default;">
+      <i class="bi bi-shield-check text-success"></i> PII-Redactor · ADR-002
+    </span>
+  </div>
+  <div class="enu-card-body">
+    <form id="ai-triage-form" onsubmit="handleAiTriage(event)" class="d-flex flex-wrap flex-sm-nowrap gap-2 mb-3">
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-chat-square-text"></i></span>
+        <input
+          type="text"
+          id="ai-question"
+          class="form-control"
+          placeholder="Опишите вопрос на русском или казахском языке..."
+          minlength="5"
+          required
+        >
+      </div>
+      <button class="btn-enu-primary flex-shrink-0 px-4" type="submit" id="ai-submit-btn">
+        Разобрать
+      </button>
+    </form>
+
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <span class="text-enu-muted" style="font-size: 12px;">Частые вопросы:</span>
+      <button type="button" class="enu-pill" onclick="runSampleAi('Kaspi печать қоймай жатыр, ИИН 030514500012, ЭЦҚ бола ма?')">
+        ЭЦП и печать (KZ + тест ИИН)
+      </button>
+      <button type="button" class="enu-pill" onclick="runSampleAi('PDF скан договора весит 14 МБ и не загружается на портал')">
+        Размер PDF скана (14 МБ)
+      </button>
+      <button type="button" class="enu-pill" onclick="runSampleAi('Не принимается БИН новой IT-компании при подаче заявки')">
+        Ошибка проверки БИН
+      </button>
+      <button type="button" class="enu-pill" onclick="runSampleAi('Академическая мобильность за границей, как оформить практику?')">
+        Академическая мобильность
+      </button>
+    </div>
+
+    <div id="ai-triage-result" class="d-none mt-4 enu-subtle-box p-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <span class="status-badge badge-status-in_order" id="ai-category-badge">CATEGORY</span>
+        <span class="text-enu-muted font-mono" style="font-size: 11.5px;" id="ai-engine-meta"></span>
+      </div>
+      <div class="fw-semibold text-enu-primary mb-1" id="ai-category-title"></div>
+      <p class="small text-enu-secondary mb-3" id="ai-reply-text"></p>
+
+      <div id="ai-pii-box" class="enu-alert-success small mb-3 d-none">
+        <div class="fw-semibold mb-1" style="color: var(--status-success);">
+          <i class="bi bi-shield-check me-1"></i> Персональные данные скрыты до анализа:
         </div>
+        <div class="font-mono text-enu-primary" id="ai-redacted-preview"></div>
       </div>
 
-      <!-- ==================== AI PRACTICE TRIAGE CARD (ADR-002 / LAB 12) ==================== -->
-      <div id="ai-triage-section" class="ai-glow-card p-4 p-md-5 mt-4">
-        <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
-          <div class="d-flex align-items-center gap-3">
-            <div class="stat-icon" style="background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); color: #ffffff;">
-              <i class="bi bi-stars"></i>
-            </div>
-            <div>
-              <h5 class="fw-bold mb-0">ИИ-помощник по практике (AI Practice Triage)</h5>
-              <div class="small text-muted">Архитектура ADR-002 · Локальный PII-Redactor + 3s Circuit Breaker</div>
-            </div>
-          </div>
-          <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3 py-2 fw-semibold">
-            <i class="bi bi-shield-fill-check me-1"></i> RU / KZ · Закон РК № 94-V
-          </span>
-        </div>
-
-        <p class="text-secondary small mb-3">
-          Опишите проблему на русском или казахском языке — система автоматически скроет ваш ИИН и номер телефона до анализа, классифицирует обращение и подскажет нужный шаг.
-        </p>
-
-        <form id="ai-triage-form" onsubmit="handleAiTriage(event)">
-          <div class="input-group input-group-lg">
-            <span class="input-group-text bg-white border-end-0 text-primary">
-              <i class="bi bi-chat-dots-fill"></i>
-            </span>
-            <input
-              type="text"
-              id="ai-question"
-              class="form-control border-start-0"
-              placeholder="Например: Kaspi печать қоймай жатыр, ИИН 030514500012, ЭЦҚ бола ма?"
-              minlength="5"
-              required
-            >
-            <button class="btn btn-gradient-primary fw-semibold px-4" type="submit" id="ai-submit-btn">
-              <i class="bi bi-stars me-1"></i> Разобрать
-            </button>
-          </div>
-        </form>
-
-        <!-- 1-Click AI Prompt Chips -->
-        <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
-          <span class="small text-muted fw-semibold">Примеры запросов:</span>
-          <button type="button" class="demo-chip" onclick="runSampleAi('Kaspi печать қоймай жатыр, ИИН 030514500012, ЭЦҚ бола ма?')">
-            🇰🇿 ЭЦП + тест PII-Redactor
-          </button>
-          <button type="button" class="demo-chip" onclick="runSampleAi('PDF скан договора весит 14 МБ и не загружается на портал')">
-            📎 Скан 14 МБ
-          </button>
-          <button type="button" class="demo-chip" onclick="runSampleAi('Не принимается БИН новой IT-компании при подаче заявки')">
-            🏢 Ошибка БИН
-          </button>
-          <button type="button" class="demo-chip" onclick="runSampleAi('Академическая мобильность за границей, как оформить практику?')">
-            🌍 Нестандартный кейс (эскалация)
-          </button>
-        </div>
-
-        <!-- AI Response Output -->
-        <div id="ai-triage-result" class="d-none mt-4 p-4 rounded-4 bg-white border shadow-sm animate-fade-up">
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-            <span class="badge rounded-pill px-3 py-2" id="ai-category-badge">CATEGORY</span>
-            <span class="badge bg-light text-secondary border font-mono" id="ai-engine-meta"></span>
-          </div>
-          <h6 class="fw-bold mb-2 text-dark" id="ai-category-title"></h6>
-          <p class="small text-secondary mb-3" id="ai-reply-text"></p>
-
-          <div id="ai-pii-box" class="p-3 rounded-3 bg-success bg-opacity-10 border border-success border-opacity-25 small text-success mb-3 d-none">
-            <div class="fw-bold mb-1">
-              <i class="bi bi-shield-check me-1"></i> PII-Redactor автоматически защитил персональные данные:
-            </div>
-            <div class="font-mono text-dark" id="ai-redacted-preview"></div>
-          </div>
-
-          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 border-top">
-            <a href="#" id="ai-action-link" class="btn btn-sm btn-gradient-primary px-3">Перейти</a>
-            <small class="text-muted fst-italic" id="ai-disclaimer"></small>
-          </div>
-        </div>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top" style="border-color: var(--border-subtle) !important;">
+        <a href="#" id="ai-action-link" class="btn-enu-primary" style="padding: 6px 12px; font-size: 12.5px;">Перейти</a>
+        <span class="text-enu-muted" style="font-size: 11.5px;" id="ai-disclaimer"></span>
       </div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- Upload Scan Modal (US-08) -->
 <div class="modal fade" id="uploadScanModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
-      <div class="modal-header border-0 pb-0 pt-4 px-4">
-        <h5 class="modal-title fw-bold">Загрузка скана подписанного договора</h5>
+      <div class="modal-header">
+        <h5 class="modal-title fw-semibold" style="font-size: 15px;">Загрузка скана подписанного договора</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body p-4">
-        <p class="small text-muted mb-3">
-          Прикрепите отсканированную копию или четкую фотографию договора с подписью и круглой печатью организации (PDF, PNG, JPG, до 10 МБ).
+        <p class="small text-enu-secondary mb-3">
+          Прикрепите скан или четкое фото договора с подписью и печатью организации (PDF, PNG, JPG, до 10 МБ).
         </p>
         <form id="upload-scan-form" onsubmit="handleScanUpload(event)">
           <div class="mb-3">
             <input type="file" id="scan-file" class="form-control" accept=".pdf,.png,.jpg,.jpeg" required>
           </div>
           <div class="d-grid">
-            <button type="submit" id="upload-submit-btn" class="btn btn-gradient-primary py-2">
-              <i class="bi bi-upload me-1"></i> Загрузить файл
+            <button type="submit" id="upload-submit-btn" class="btn-enu-primary">
+              <i class="bi bi-upload"></i> Загрузить файл
             </button>
           </div>
         </form>
@@ -332,7 +279,7 @@ function handleSearch(e) {
 async function executeTrackerLookup(iin) {
   const btn = document.getElementById("search-btn");
   btn.disabled = true;
-  btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Поиск...`;
+  btn.innerHTML = `<span class="spinner-border spinner-border-sm"></span> Поиск...`;
 
   const resultBox = document.getElementById("tracker-result");
   const errorBox = document.getElementById("tracker-error");
@@ -355,7 +302,7 @@ async function executeTrackerLookup(iin) {
     errorBox.classList.remove("d-none");
   } finally {
     btn.disabled = false;
-    btn.innerHTML = `<i class="bi bi-search me-1"></i> Проверить статус`;
+    btn.innerHTML = `<i class="bi bi-search"></i> Проверить`;
   }
 }
 
@@ -367,12 +314,10 @@ function renderTrackerData(data) {
   document.getElementById("practice-type").textContent = data.practice_type;
   document.getElementById("updated-at").textContent = `Обновлено: ${data.updated_at}`;
 
-  // Status badge
   const badge = document.getElementById("status-badge");
-  badge.className = `badge fs-6 py-2 px-3 rounded-pill badge-status-${data.status}`;
+  badge.className = `status-badge badge-status-${data.status}`;
   badge.textContent = data.status_label_ru;
 
-  // Stepper update
   const step = data.status_step;
   const isRejected = (data.status === "rejected");
 
@@ -394,7 +339,6 @@ function renderTrackerData(data) {
     }
   }
 
-  // Rejection box
   const rejBox = document.getElementById("rejection-box");
   if (isRejected) {
     rejBox.classList.remove("d-none");
@@ -403,7 +347,6 @@ function renderTrackerData(data) {
     rejBox.classList.add("d-none");
   }
 
-  // Contract download button
   const dlBtn = document.getElementById("download-contract-btn");
   const upBtn = document.getElementById("upload-scan-btn");
 
@@ -429,7 +372,7 @@ async function handleScanUpload(e) {
 
   const btn = document.getElementById("upload-submit-btn");
   btn.disabled = true;
-  btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Загрузка...`;
+  btn.innerHTML = `<span class="spinner-border spinner-border-sm"></span> Загрузка...`;
 
   const formData = new FormData();
   formData.append("file", fileInput.files[0]);
@@ -440,7 +383,7 @@ async function handleScanUpload(e) {
       body: formData,
     });
     if (res.ok) {
-      showToast("Скан подписанного договора успешно загружен!", "success");
+      showToast("Скан подписанного договора успешно загружен", "success");
       bootstrap.Modal.getInstance(document.getElementById("uploadScanModal")).hide();
       document.getElementById("upload-scan-form").reset();
     } else {
@@ -451,7 +394,7 @@ async function handleScanUpload(e) {
     showToast("Сбой сети при отправке файла", "error");
   } finally {
     btn.disabled = false;
-    btn.innerHTML = `<i class="bi bi-upload me-1"></i> Загрузить файл`;
+    btn.innerHTML = `<i class="bi bi-upload"></i> Загрузить файл`;
   }
 }
 
@@ -464,7 +407,7 @@ async function handleAiTriage(e) {
   if (msg.length < 5) return;
 
   btn.disabled = true;
-  btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Анализ...`;
+  btn.innerHTML = `<span class="spinner-border spinner-border-sm"></span> Анализ...`;
   try {
     const res = await fetch("/api/v1/support/triage", {
       method: "POST",
@@ -473,10 +416,11 @@ async function handleAiTriage(e) {
     });
     if (res.ok) {
       const data = await res.json();
-      document.getElementById("ai-category-badge").textContent = data.category;
-      document.getElementById("ai-category-badge").className = data.needs_human_coordinator
-        ? "badge rounded-pill px-3 py-2 bg-danger"
-        : "badge rounded-pill px-3 py-2 bg-primary";
+      const catBadge = document.getElementById("ai-category-badge");
+      catBadge.textContent = data.category;
+      catBadge.className = data.needs_human_coordinator
+        ? "status-badge badge-status-rejected"
+        : "status-badge badge-status-in_order";
       document.getElementById("ai-engine-meta").textContent = data.engine_used;
       document.getElementById("ai-category-title").textContent = data.category_title;
       document.getElementById("ai-reply-text").textContent = data.suggested_reply;
@@ -495,7 +439,7 @@ async function handleAiTriage(e) {
     }
   } finally {
     btn.disabled = false;
-    btn.innerHTML = `<i class="bi bi-stars me-1"></i> Разобрать`;
+    btn.innerHTML = `Разобрать`;
   }
 }
 </script>
