@@ -1,37 +1,42 @@
 /**
- * Client utilities for SMART.ENU Praktika-Tracker
+ * Client utilities for Praktika-Tracker (DESIGN.md v4.0)
  * Author: Сәбитов Азамат (гр. АЖ-47)
  */
+
+// --- Lucide Icons Refresh Helper ---
+function refreshIcons() {
+  if (window.lucide && typeof window.lucide.createIcons === "function") {
+    window.lucide.createIcons();
+  }
+}
 
 // --- Notification Toast Helper ---
 function showToast(message, type = "success") {
   const container = document.getElementById("toast-container");
   if (!container) return;
 
-  const bgClass = type === "error" ? "danger" : (type === "warning" ? "warning text-dark" : "success");
-  const iconClass = type === "error" ? "bi-exclamation-triangle-fill" : "bi-check-circle-fill";
+  const isErr = type === "error";
+  const isWarn = type === "warning";
+  const borderColor = isErr ? "var(--st-rejected-bd)" : (isWarn ? "var(--st-review-bd)" : "var(--st-approved-bd)");
+  const bg = isErr ? "var(--st-rejected-bg)" : (isWarn ? "var(--st-review-bg)" : "var(--st-approved-bg)");
+  const ink = isErr ? "var(--st-rejected-ink)" : (isWarn ? "var(--st-review-ink)" : "var(--st-approved-ink)");
 
   const toastEl = document.createElement("div");
-  toastEl.className = `toast align-items-center text-white bg-${bgClass} border-0 show shadow-lg mb-2`;
+  toastEl.className = "toast show mb-2";
+  toastEl.style.cssText = `background: ${bg}; color: ${ink}; border: 1px solid ${borderColor}; border-radius: 8px; box-shadow: var(--shadow-overlay);`;
   toastEl.setAttribute("role", "alert");
-  toastEl.setAttribute("aria-live", "assertive");
-  toastEl.setAttribute("aria-atomic", "true");
 
   toastEl.innerHTML = `
-    <div class="d-flex">
-      <div class="toast-body" style="font-size: 13.5px;">
-        <i class="bi ${iconClass} me-2"></i>
-        ${message}
-      </div>
-      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+    <div class="d-flex align-items-center justify-content-between px-3 py-2 gap-3" style="font-size: 13px; font-weight: 500;">
+      <span>${message}</span>
+      <button type="button" class="btn-close" style="font-size: 10px;" onclick="this.closest('.toast').remove()" aria-label="Close"></button>
     </div>
   `;
 
   container.appendChild(toastEl);
   setTimeout(() => {
-    toastEl.classList.remove("show");
-    setTimeout(() => toastEl.remove(), 350);
-  }, 4000);
+    toastEl.remove();
+  }, 3800);
 }
 
 // --- Client-side BIN Validation (KGD RK Algorithm) ---
@@ -59,7 +64,7 @@ function validateBinLocal(binStr) {
   if (control !== digits[11]) {
     return { valid: false, message: `Несовпадение контрольного разряда: ожидалось ${control}, указано ${digits[11]}` };
   }
-  return { valid: true, message: "БИН корректен и подтвержден (КГД МФ РК)" };
+  return { valid: true, message: "БИН подтвержден по алгоритму КГД МФ РК" };
 }
 
 // --- Client-side IIN Validation ---
@@ -90,29 +95,88 @@ function validateIinLocal(iinStr) {
   return { valid: true, message: "ИИН корректен" };
 }
 
-// --- Theme Switcher (Dark SMART.ENU <-> Light Academic) ---
-function applyThemeIcon(theme) {
-  const icon = document.getElementById("theme-toggle-icon");
-  if (!icon) return;
-  icon.className = theme === "dark" ? "bi bi-sun" : "bi bi-moon";
+// --- Shared Status Label Helper ---
+function getStatusLabelRu(status) {
+  const map = {
+    draft: "Черновик",
+    under_review: "На проверке",
+    approved: "Согласовано",
+    in_order: "В приказе",
+    rejected: "Отклонено",
+    completed: "Завершено",
+  };
+  return map[status] || status;
+}
+
+// --- Theme Switcher (Swiss Light <-> Linear 2026 Warm Dark) ---
+function syncThemeIcon(theme) {
+  const btn = document.getElementById("theme-toggle-btn");
+  if (!btn) return;
+  const iconName = theme === "dark" ? "sun" : "moon";
+  btn.innerHTML = `<i data-lucide="${iconName}" class="icon" id="theme-toggle-icon"></i>`;
+  refreshIcons();
 }
 
 function toggleTheme() {
-  const current = document.documentElement.getAttribute("data-theme") || "dark";
+  const current = document.documentElement.getAttribute("data-theme") || "light";
   const next = current === "dark" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", next);
   localStorage.setItem("praktika_theme", next);
-  applyThemeIcon(next);
+  syncThemeIcon(next);
 }
 
-// --- Mobile Sidebar Toggle ---
-function toggleSidebar(forceState) {
-  const sidebar = document.getElementById("enu-sidebar");
+// --- Sidebar Collapse (248px <-> 64px) & Mobile Drawer ---
+function toggleCollapseSidebar() {
+  const collapsed = document.body.classList.toggle("sidebar-collapsed");
+  localStorage.setItem("praktika_sidebar_collapsed", collapsed ? "1" : "0");
+  const expandBtn = document.getElementById("expand-sidebar-btn");
+  if (expandBtn) expandBtn.classList.toggle("d-none", !collapsed);
+}
+
+function toggleMobileSidebar(forceState) {
+  const sidebar = document.getElementById("app-sidebar");
   const backdrop = document.getElementById("sidebar-backdrop");
   if (!sidebar || !backdrop) return;
-  const open = typeof forceState === "boolean" ? forceState : !sidebar.classList.contains("open");
-  sidebar.classList.toggle("open", open);
-  backdrop.classList.toggle("open", open);
+  const open = typeof forceState === "boolean" ? forceState : !sidebar.classList.contains("mobile-open");
+  sidebar.classList.toggle("mobile-open", open);
+  backdrop.classList.toggle("mobile-open", open);
+}
+
+// --- ContextView Slide-Over Drawer (Attio / Stripe Pattern) ---
+function openContextDrawer({ eyebrow, title, bodyHtml, footHtml }) {
+  const drawer = document.getElementById("context-drawer");
+  const backdrop = document.getElementById("drawer-backdrop");
+  if (!drawer || !backdrop) return;
+
+  document.getElementById("drawer-eyebrow").textContent = eyebrow || "ContextView · Заявка";
+  document.getElementById("drawer-title").textContent = title || "";
+  document.getElementById("drawer-body").innerHTML = bodyHtml || "";
+  document.getElementById("drawer-foot").innerHTML = footHtml || "";
+
+  drawer.classList.add("open");
+  drawer.setAttribute("aria-hidden", "false");
+  backdrop.classList.add("open");
+  refreshIcons();
+}
+
+function closeContextDrawer() {
+  const drawer = document.getElementById("context-drawer");
+  const backdrop = document.getElementById("drawer-backdrop");
+  if (!drawer || !backdrop) return;
+  drawer.classList.remove("open");
+  drawer.setAttribute("aria-hidden", "true");
+  backdrop.classList.remove("open");
+}
+
+function copyMentorApprovalLink(appNumber, iin) {
+  const url = `${window.location.origin}/tracker?iin=${encodeURIComponent(iin)}&ref=${encodeURIComponent(appNumber)}`;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(url).then(() => {
+      showToast(`Ссылка для ментора (${appNumber}) скопирована`, "success");
+    });
+  } else {
+    showToast(`Ссылка: ${url}`, "success");
+  }
 }
 
 // --- Command Palette (Ctrl+K / Cmd+K) ---
@@ -140,50 +204,50 @@ document.addEventListener("keydown", (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
     e.preventDefault();
     openCommandPalette();
+  } else if (e.key === "Escape") {
+    closeContextDrawer();
   }
 });
 
 // --- Language Switcher (RU / KZ) ---
 const translations = {
   ru: {
-    search_placeholder: "Найти документ, ИИН или раздел...",
-    nav_group_practice: "Производственная практика",
-    nav_group_dean: "Деканат и кафедра",
-    nav_group_services: "Сервисы",
-    nav_home: "Главная",
+    search_placeholder: "Перейти к разделу или ИИН...",
+    nav_group_practice: "Практика",
+    nav_group_dean: "Режим куратора",
+    nav_group_services: "Справка",
+    nav_home: "Обзор",
     nav_apply: "Подать заявление",
-    nav_tracker: "Статус и договоры",
+    nav_tracker: "Статус и отчёт",
     nav_companies: "Базы практики",
     nav_coordinator: "Очередь заявок",
     nav_orders: "Приказы деканата",
     nav_audit: "Журнал аудита",
-    nav_assistant: "Помощник по практике",
+    nav_assistant: "Консультант",
     nav_api: "Swagger API",
-    greeting_title: "Добрый день, Азамат",
-    attention_title: "Требует вашего внимания",
-    attention_sub: "Важные задачи и документы по производственной практике",
-    feed_title: "Заявления и события потока",
-    calendar_title: "График практики ФИТ",
+    role_student: "Студент",
+    role_coordinator: "Куратор",
+    page_overview_title: "Обзор практики",
+    page_overview_sub: "Производственная практика · 10 недель · ФИТ ЕНУ им. Л.Н. Гумилева",
   },
   kz: {
-    search_placeholder: "Құжатты, ЖСН немесе бөлімді іздеу...",
-    nav_group_practice: "Өндірістік практика",
-    nav_group_dean: "Деканат және кафедра",
-    nav_group_services: "Сервистер",
-    nav_home: "Басты бет",
+    search_placeholder: "Бөлімге немесе ЖСН-ге өту...",
+    nav_group_practice: "Практика",
+    nav_group_dean: "Куратор режимі",
+    nav_group_services: "Анықтама",
+    nav_home: "Шолу",
     nav_apply: "Өтініш беру",
-    nav_tracker: "Мәртебе және шарттар",
+    nav_tracker: "Мәртебе және есеп",
     nav_companies: "Тәжірибе базалары",
     nav_coordinator: "Өтініштер кезегі",
     nav_orders: "Декан бұйрықтары",
     nav_audit: "Аудит журналы",
-    nav_assistant: "Практика көмекшісі",
+    nav_assistant: "Кеңесші",
     nav_api: "Swagger API",
-    greeting_title: "Қайырлы күн, Азамат",
-    attention_title: "Назарыңызды талап етеді",
-    attention_sub: "Өндірістік практика бойынша маңызды тапсырмалар мен құжаттар",
-    feed_title: "Ағымдағы өтініштер мен оқиғалар",
-    calendar_title: "АТФ практика кестесі",
+    role_student: "Студент",
+    role_coordinator: "Куратор",
+    page_overview_title: "Практика шолуы",
+    page_overview_sub: "Өндірістік практика · 10 апта · Л.Н. Гумилев атындағы ЕҰУ АТФ",
   }
 };
 
@@ -203,7 +267,6 @@ function setLanguage(lang) {
   }
 }
 
-// --- Load Shared Shell Counters (Pending Badge & Companies Count) ---
 async function loadShellBadges() {
   try {
     const res = await fetch("/api/v1/stats");
@@ -211,14 +274,9 @@ async function loadShellBadges() {
     const data = await res.json();
     const pending = data.under_review_count || 0;
 
-    const topBadge = document.getElementById("topbar-pending-badge");
     const sidePending = document.getElementById("sidebar-pending-count");
     const sideCompanies = document.getElementById("sidebar-companies-count");
 
-    if (topBadge) {
-      topBadge.textContent = pending;
-      topBadge.classList.toggle("d-none", pending <= 0);
-    }
     if (sidePending) {
       sidePending.textContent = pending;
       sidePending.classList.toggle("d-none", pending <= 0);
@@ -227,16 +285,23 @@ async function loadShellBadges() {
       sideCompanies.textContent = data.partner_companies;
     }
   } catch (err) {
-    // Non-blocking badge sync
+    // Non-blocking
   }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const savedTheme = localStorage.getItem("praktika_theme") || "dark";
+  const savedTheme = localStorage.getItem("praktika_theme") || "light";
   document.documentElement.setAttribute("data-theme", savedTheme);
-  applyThemeIcon(savedTheme);
+  syncThemeIcon(savedTheme);
+
+  if (localStorage.getItem("praktika_sidebar_collapsed") === "1") {
+    document.body.classList.add("sidebar-collapsed");
+    const expandBtn = document.getElementById("expand-sidebar-btn");
+    if (expandBtn) expandBtn.classList.remove("d-none");
+  }
 
   const savedLang = localStorage.getItem("praktika_lang") || "ru";
   setLanguage(savedLang);
+  refreshIcons();
   loadShellBadges();
 });

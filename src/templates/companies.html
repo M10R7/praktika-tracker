@@ -1,32 +1,29 @@
 {% extends "base.html" %}
 
-{% block title %}Базы практики | SMART.ENU · Практика ФИТ{% endblock %}
+{% block title %}Базы практики | ПРАКТИКА-ТРЕКЕР · ФИТ ЕНУ{% endblock %}
 
 {% block content %}
-<!-- Page Header -->
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+<!-- Header -->
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
   <div>
-    <div class="text-enu-muted mb-1" style="font-size: 12.5px;">
-      <a href="/">Главная</a> <span class="mx-1">/</span> Базы практики
+    <div class="text-ink-muted mb-1" style="font-size: 12px;">
+      <a href="/">Обзор</a> <span class="mx-1">/</span> Базы практики
     </div>
-    <h1 class="h4 fw-semibold mb-1 text-enu-primary">Аккредитованные базы практики ФИТ ЕНУ</h1>
-    <div class="text-enu-muted" style="font-size: 13px;">
-      Реестр предприятий-партнеров с подтвержденным БИН по алгоритму КГД МФ РК
+    <h1 class="mb-1" style="font-size: 22px; font-weight: 600;">Аккредитованные базы практики ФИТ ЕНУ</h1>
+    <div class="text-ink-muted" style="font-size: 13px;">
+      Реестр организаций-партнеров с верифицированным БИН по алгоритму КГД МФ РК
     </div>
   </div>
-  <button class="btn-enu-primary" data-bs-toggle="modal" data-bs-target="#addCompanyModal">
-    <i class="bi bi-plus-lg"></i> Добавить организацию
+  <button class="btn-primary-sys" data-bs-toggle="modal" data-bs-target="#addCompanyModal">
+    <i data-lucide="plus" class="icon-sm"></i> Добавить организацию
   </button>
 </div>
 
-<!-- Search & Filter Bar -->
-<div class="enu-card p-3 mb-4">
+<!-- Filter Bar -->
+<section class="panel p-3 mb-4">
   <div class="row g-2 align-items-center">
     <div class="col-md-8">
-      <div class="input-group">
-        <span class="input-group-text"><i class="bi bi-search"></i></span>
-        <input type="text" id="search-company" class="form-control" placeholder="Поиск по названию компании или 12-значному БИН..." oninput="debounce(loadCompanies, 250)()">
-      </div>
+      <input type="text" id="search-company" class="form-control" placeholder="Поиск по названию компании или 12-значному БИН..." oninput="debounce(loadCompanies, 250)()">
     </div>
     <div class="col-md-4">
       <select id="filter-partner" class="form-select" onchange="loadCompanies()">
@@ -35,11 +32,11 @@
       </select>
     </div>
   </div>
-</div>
+</section>
 
 <!-- Companies Grid -->
 <div class="row g-3" id="companies-grid">
-  <div class="col-12 text-center py-5 text-enu-muted">Загрузка реестра организаций...</div>
+  <div class="col-12 text-center py-5 text-ink-muted">Загрузка реестра организаций...</div>
 </div>
 
 <!-- Modal: Add Company -->
@@ -82,12 +79,10 @@
           </div>
           <div class="mb-4">
             <label class="form-label">Контактный телефон</label>
-            <input type="text" id="new_contact_phone" class="form-control" placeholder="+7 (7172) ...">
+            <input type="text" id="new_contact_phone" class="form-control font-mono" placeholder="+7 (7172) ...">
           </div>
           <div class="d-grid">
-            <button type="submit" id="add-company-btn" class="btn-enu-primary py-2">
-              <i class="bi bi-check-lg"></i> Зарегистрировать компанию
-            </button>
+            <button type="submit" id="add-company-btn" class="btn-primary-sys">Зарегистрировать компанию</button>
           </div>
         </form>
       </div>
@@ -111,13 +106,6 @@ function debounce(func, wait) {
   };
 }
 
-function getCompanyMonogram(name) {
-  const cleaned = (name || "").replace(/^(ТОО|АО|ГУ|ИП|РГП)\s*/i, "").replace(/[«»"']/g, "").trim();
-  const words = cleaned.split(/\s+/).filter(Boolean);
-  if (words.length >= 2) return (words[0][0] + words[1][0]).toUpperCase();
-  return cleaned.slice(0, 2).toUpperCase() || "IT";
-}
-
 function copyBin(bin) {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(bin).then(() => {
@@ -139,45 +127,46 @@ async function loadCompanies() {
     if (res.ok) {
       const companies = await res.json();
       if (!companies.length) {
-        grid.innerHTML = `<div class="col-12 text-center py-5 text-enu-muted">Организации не найдены</div>`;
+        grid.innerHTML = `<div class="col-12 text-center py-5 text-ink-muted">Организации не найдены</div>`;
         return;
       }
       grid.innerHTML = companies.map(c => `
         <div class="col-md-6 col-xl-4">
-          <div class="enu-card h-100 p-4 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-              <div class="d-flex align-items-center gap-2">
-                <span class="avatar-monogram">${getCompanyMonogram(c.name)}</span>
-                <span class="enu-pill" style="padding: 2px 9px; font-size: 11.5px; cursor: default;">${c.legal_form || 'ТОО'}</span>
-              </div>
-              <span class="status-badge badge-status-approved" style="font-size: 11px;">
-                <i class="bi bi-check-circle"></i> БИН КГД РК
+          <div class="panel h-100 p-4 d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+              <span class="font-mono text-ink-muted" style="font-size: 11.5px; padding: 2px 7px; border: 1px solid var(--border-hairline); border-radius: 4px;">
+                ${c.legal_form || 'ТОО'}
               </span>
+              <span class="status-chip badge-status-approved" style="font-size: 11px;">БИН КГД РК</span>
             </div>
 
-            <h3 class="h6 fw-semibold text-enu-primary mb-2">${c.name}</h3>
+            <h2 class="h6 fw-semibold text-ink-primary mb-2">${c.name}</h2>
 
             <div class="mb-3">
-              <button type="button" class="copy-bin-chip" onclick="copyBin('${c.bin}')" title="Скопировать БИН">
-                <span>БИН: ${c.bin}</span>
-                <i class="bi bi-copy"></i>
+              <button type="button" class="bin-copy-btn" onclick="copyBin('${c.bin}')" title="Скопировать БИН">
+                <span>БИН ${c.bin}</span>
+                <i data-lucide="copy" class="icon-sm"></i>
               </button>
             </div>
 
-            <div class="text-enu-secondary d-flex flex-column gap-1 mb-4" style="font-size: 12.5px;">
-              <div><i class="bi bi-geo-alt me-2 text-enu-muted"></i>${c.address || 'г. Астана'}</div>
-              ${c.contact_person ? `<div><i class="bi bi-person me-2 text-enu-muted"></i>${c.contact_person}</div>` : ''}
-              ${c.contact_phone ? `<div><i class="bi bi-telephone me-2 text-enu-muted"></i>${c.contact_phone}</div>` : ''}
+            <div class="text-ink-secondary d-flex flex-column gap-1 mb-4" style="font-size: 12.5px;">
+              <div class="d-flex align-items-start gap-2">
+                <i data-lucide="map-pin" class="icon-sm text-ink-muted mt-1"></i>
+                <span>${c.address || 'г. Астана'}</span>
+              </div>
+              ${c.contact_person ? `<div class="d-flex align-items-start gap-2"><i data-lucide="user" class="icon-sm text-ink-muted mt-1"></i><span>${c.contact_person}</span></div>` : ''}
+              ${c.contact_phone ? `<div class="d-flex align-items-start gap-2"><i data-lucide="phone" class="icon-sm text-ink-muted mt-1"></i><span class="font-mono">${c.contact_phone}</span></div>` : ''}
             </div>
 
-            <div class="mt-auto pt-3 border-top" style="border-color: var(--border-subtle) !important;">
-              <a href="/apply?company_bin=${encodeURIComponent(c.bin)}" class="btn-enu-secondary w-100">
-                <i class="bi bi-file-earmark-plus"></i> Подать в эту организацию
+            <div class="mt-auto pt-3 border-top" style="border-color: var(--border-hairline) !important;">
+              <a href="/apply?company_bin=${encodeURIComponent(c.bin)}" class="btn-secondary-sys w-100">
+                Подать в эту организацию
               </a>
             </div>
           </div>
         </div>
       `).join('');
+      refreshIcons();
     }
   } catch (err) {
     grid.innerHTML = `<div class="col-12 text-center py-5 text-danger">Ошибка загрузки справочника</div>`;
@@ -193,12 +182,12 @@ function checkNewBin(input) {
       input.classList.remove("is-invalid");
       input.classList.add("is-valid");
       fb.className = "form-text text-success";
-      fb.innerHTML = `<i class="bi bi-check-circle me-1"></i> ${check.message}`;
+      fb.textContent = check.message;
     } else {
       input.classList.remove("is-valid");
       input.classList.add("is-invalid");
       fb.className = "form-text text-danger";
-      fb.innerHTML = `<i class="bi bi-x-circle me-1"></i> ${check.message}`;
+      fb.textContent = check.message;
     }
   }
 }
@@ -207,7 +196,7 @@ async function handleAddCompany(e) {
   e.preventDefault();
   const btn = document.getElementById("add-company-btn");
   btn.disabled = true;
-  btn.innerHTML = `<span class="spinner-border spinner-border-sm"></span> Проверка...`;
+  btn.textContent = "Проверка...";
 
   const payload = {
     bin: document.getElementById("new_bin").value.trim(),
@@ -240,7 +229,7 @@ async function handleAddCompany(e) {
     showToast("Сбой соединения", "error");
   } finally {
     btn.disabled = false;
-    btn.innerHTML = `<i class="bi bi-check-lg"></i> Зарегистрировать компанию`;
+    btn.textContent = "Зарегистрировать компанию";
   }
 }
 </script>

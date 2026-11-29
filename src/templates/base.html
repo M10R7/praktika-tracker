@@ -1,183 +1,186 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}SMART.ENU · Практика-Трекер | ФИТ ЕНУ им. Л.Н. Гумилева{% endblock %}</title>
+  <title>{% block title %}Практика-Трекер | ФИТ ЕНУ им. Л.Н. Гумилева{% endblock %}</title>
   <script>
     (function () {
-      var t = localStorage.getItem("praktika_theme") || "dark";
+      var t = localStorage.getItem("praktika_theme") || "light";
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <!-- Inter & JetBrains Mono -->
+  <!-- Verified Cyrillic Typography: Golos Text + IBM Plex Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- Bootstrap 5.3 Grid & JS Utilities -->
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5.3 Grid & Modals Only -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <!-- SMART.ENU Academic Design System (cache-busted) -->
-  <link href="/static/css/style.css?v=3.1" rel="stylesheet">
+  <!-- Swiss Academic Registry Design System (DESIGN.md, cache-busted) -->
+  <link href="/static/css/style.css?v=4.1" rel="stylesheet">
 </head>
 <body>
-  <!-- ==================== TOP BAR (SMART.ENU) ==================== -->
-  <header class="enu-topbar">
-    <div class="enu-topbar-brand">
-      <button type="button" class="enu-icon-btn enu-mobile-toggle me-1" onclick="toggleSidebar();" aria-label="Меню">
-        <i class="bi bi-list fs-5"></i>
-      </button>
-      <a href="/" class="d-flex align-items-center gap-2 text-decoration-none" style="color: inherit;">
-        <div class="enu-logo-mark">
-          <i class="bi bi-mortarboard-fill"></i>
-        </div>
-        <div>
-          <span class="enu-logo-text">SMART.ENU</span>
-          <span class="enu-logo-sub">ПРАКТИКА-ТРЕКЕР · ФИТ</span>
-        </div>
-      </a>
-    </div>
+  <div class="shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleMobileSidebar(false)"></div>
 
-    <div class="enu-topbar-main">
-      <!-- Global Search Trigger -->
-      <button type="button" class="enu-search-bar" onclick="openCommandPalette()" title="Быстрый поиск (Ctrl+K)">
-        <span class="enu-search-bar-left">
-          <i class="bi bi-search"></i>
-          <span data-i18n="search_placeholder">Найти документ, ИИН или раздел...</span>
-        </span>
-        <span class="enu-kbd">Ctrl K</span>
-      </button>
-
-      <!-- Right Controls -->
-      <div class="enu-topbar-actions">
-        <a href="/tracker#ai-triage-section" class="enu-icon-btn d-none d-md-inline-flex" title="Помощник по практике">
-          <i class="bi bi-question-circle"></i>
-        </a>
-        <a href="/docs" class="enu-icon-btn d-none d-md-inline-flex" title="OpenAPI Swagger">
-          <i class="bi bi-code-slash"></i>
-        </a>
-        <button type="button" class="enu-icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Переключить тему (Тёмная / Светлая)">
-          <i class="bi bi-sun" id="theme-toggle-icon"></i>
-        </button>
-        <a href="/coordinator" class="enu-icon-btn" title="Заявления на проверке координатора">
-          <i class="bi bi-bell"></i>
-          <span class="enu-notif-badge d-none" id="topbar-pending-badge">0</span>
-        </a>
-
-        <div class="enu-lang-switch" role="group" aria-label="Язык интерфейса">
-          <button type="button" class="active" id="lang-ru" onclick="setLanguage('ru')">Рус</button>
-          <button type="button" id="lang-kz" onclick="setLanguage('kz')">Қаз</button>
-        </div>
-
-        <a href="/tracker?iin=030514500012" class="enu-user-chip d-none d-sm-flex" title="Профиль обучающегося">
-          <div class="enu-user-avatar">СА</div>
-          <div class="enu-user-meta d-none d-lg-block">
-            <div class="enu-user-name">Сәбитов Азамат</div>
-            <div class="enu-user-role">Бакалавр · АЖ-47</div>
+    <!-- ==================== MUTED LEFT SIDEBAR (248px / 64px) ==================== -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-head">
+        <a href="/" class="brand-link" title="ПРАКТИКА-ТРЕКЕР · ФИТ ЕНУ">
+          <span class="brand-monogram">ПТ</span>
+          <div class="brand-meta">
+            <div class="brand-title">ПРАКТИКА-ТРЕКЕР</div>
+            <div class="brand-sub">ФИТ ЕНУ · 2026</div>
           </div>
         </a>
+        <button type="button" class="icon-btn sidebar-collapse-btn" onclick="toggleCollapseSidebar()" title="Свернуть панель">
+          <i data-lucide="panel-left-close" class="icon"></i>
+        </button>
       </div>
-    </div>
-  </header>
 
-  <!-- ==================== APP SHELL ==================== -->
-  <div class="app-shell">
-    <div class="enu-sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+      <nav class="sidebar-nav" aria-label="Навигация">
+        <div class="nav-section-title" data-i18n="nav_group_practice">Практика</div>
 
-    <!-- Left Sidebar -->
-    <aside class="enu-sidebar" id="enu-sidebar">
-      <nav class="enu-sidebar-nav" aria-label="Основная навигация">
-        <div class="enu-nav-group-label" data-i18n="nav_group_practice">Производственная практика</div>
-
-        <a class="enu-nav-link {% if active_page == 'home' %}active{% endif %}" href="/">
-          <span class="enu-nav-link-left">
-            <i class="bi bi-house"></i>
-            <span data-i18n="nav_home">Главная</span>
+        <a class="nav-item-link {% if active_page == 'home' %}active{% endif %}" href="/" title="Обзор практики">
+          <span class="nav-item-left">
+            <i data-lucide="layout-dashboard" class="icon"></i>
+            <span class="nav-label" data-i18n="nav_home">Обзор</span>
           </span>
         </a>
 
-        <a class="enu-nav-link {% if active_page == 'apply' %}active{% endif %}" href="/apply">
-          <span class="enu-nav-link-left">
-            <i class="bi bi-file-earmark-plus"></i>
-            <span data-i18n="nav_apply">Подать заявление</span>
+        <a class="nav-item-link {% if active_page == 'apply' %}active{% endif %}" href="/apply" title="Подать заявление">
+          <span class="nav-item-left">
+            <i data-lucide="file-plus-2" class="icon"></i>
+            <span class="nav-label" data-i18n="nav_apply">Подать заявление</span>
           </span>
         </a>
 
-        <a class="enu-nav-link {% if active_page == 'tracker' %}active{% endif %}" href="/tracker">
-          <span class="enu-nav-link-left">
-            <i class="bi bi-search"></i>
-            <span data-i18n="nav_tracker">Статус и договоры</span>
+        <a class="nav-item-link {% if active_page == 'tracker' %}active{% endif %}" href="/tracker" title="Статус, договоры и отчёт">
+          <span class="nav-item-left">
+            <i data-lucide="file-check-2" class="icon"></i>
+            <span class="nav-label" data-i18n="nav_tracker">Статус и отчёт</span>
           </span>
         </a>
 
-        <a class="enu-nav-link {% if active_page == 'companies' %}active{% endif %}" href="/companies">
-          <span class="enu-nav-link-left">
-            <i class="bi bi-building"></i>
-            <span data-i18n="nav_companies">Базы практики</span>
+        <a class="nav-item-link {% if active_page == 'companies' %}active{% endif %}" href="/companies" title="Базы практики">
+          <span class="nav-item-left">
+            <i data-lucide="building-2" class="icon"></i>
+            <span class="nav-label" data-i18n="nav_companies">Базы практики</span>
           </span>
-          <span class="enu-nav-counter" id="sidebar-companies-count">7</span>
+          <span class="nav-count" id="sidebar-companies-count">7</span>
         </a>
 
-        <div class="enu-nav-group-label" data-i18n="nav_group_dean">Деканат и кафедра</div>
+        <div class="nav-section-title" data-i18n="nav_group_dean">Режим куратора</div>
 
-        <a class="enu-nav-link {% if active_page == 'coordinator' %}active{% endif %}" href="/coordinator">
-          <span class="enu-nav-link-left">
-            <i class="bi bi-clipboard-check"></i>
-            <span data-i18n="nav_coordinator">Очередь заявок</span>
+        <a class="nav-item-link {% if active_page == 'coordinator' %}active{% endif %}" href="/coordinator" title="Очередь заявок">
+          <span class="nav-item-left">
+            <i data-lucide="clipboard-list" class="icon"></i>
+            <span class="nav-label" data-i18n="nav_coordinator">Очередь заявок</span>
           </span>
-          <span class="enu-nav-counter d-none" id="sidebar-pending-count">0</span>
+          <span class="nav-count d-none" id="sidebar-pending-count">0</span>
         </a>
 
-        <a class="enu-nav-link" href="/coordinator#orders">
-          <span class="enu-nav-link-left">
-            <i class="bi bi-file-earmark-word"></i>
-            <span data-i18n="nav_orders">Приказы деканата</span>
-          </span>
-        </a>
-
-        <a class="enu-nav-link" href="/coordinator#audit">
-          <span class="enu-nav-link-left">
-            <i class="bi bi-shield-check"></i>
-            <span data-i18n="nav_audit">Журнал аудита</span>
+        <a class="nav-item-link" href="/coordinator#orders" title="Приказы деканата">
+          <span class="nav-item-left">
+            <i data-lucide="scroll-text" class="icon"></i>
+            <span class="nav-label" data-i18n="nav_orders">Приказы деканата</span>
           </span>
         </a>
 
-        <div class="enu-nav-group-label" data-i18n="nav_group_services">Сервисы</div>
-
-        <a class="enu-nav-link" href="/tracker#ai-triage-section">
-          <span class="enu-nav-link-left">
-            <i class="bi bi-chat-square-text"></i>
-            <span data-i18n="nav_assistant">Помощник по практике</span>
+        <a class="nav-item-link" href="/coordinator#audit" title="Журнал аудита">
+          <span class="nav-item-left">
+            <i data-lucide="shield-check" class="icon"></i>
+            <span class="nav-label" data-i18n="nav_audit">Журнал аудита</span>
           </span>
         </a>
 
-        <a class="enu-nav-link" href="/docs">
-          <span class="enu-nav-link-left">
-            <i class="bi bi-braces"></i>
-            <span data-i18n="nav_api">Swagger API</span>
+        <div class="nav-section-title" data-i18n="nav_group_services">Справка</div>
+
+        <a class="nav-item-link" href="/tracker#ai-triage-section" title="Консультант по практике">
+          <span class="nav-item-left">
+            <i data-lucide="message-square-text" class="icon"></i>
+            <span class="nav-label" data-i18n="nav_assistant">Консультант</span>
+          </span>
+        </a>
+
+        <a class="nav-item-link" href="/docs" title="OpenAPI Swagger">
+          <span class="nav-item-left">
+            <i data-lucide="code-2" class="icon"></i>
+            <span class="nav-label" data-i18n="nav_api">Swagger API</span>
           </span>
         </a>
       </nav>
 
-      <div class="enu-sidebar-footer">
-        <div>&copy; Евразийский национальный университет имени Л.Н. Гумилева</div>
-        <div class="mt-1" style="font-size: 10.5px; opacity: 0.75;">ФИТ · г. Астана · Закон РК № 94-V</div>
+      <div class="sidebar-foot">
+        <span class="user-initials">СА</span>
+        <div class="sidebar-foot-text min-w-0" style="line-height: 1.25;">
+          <div class="text-truncate text-ink-primary" style="font-size: 12.5px; font-weight: 500;">Сәбитов Азамат</div>
+          <div class="text-truncate text-ink-muted font-mono" style="font-size: 11px;">АЖ-47 · ЕНУ Астана</div>
+        </div>
       </div>
     </aside>
 
-    <!-- Main Content Workspace -->
-    <main class="enu-main">
-      <div class="enu-page-container">
+    <!-- ==================== CONTENT COLUMN ==================== -->
+    <div class="shell-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" onclick="toggleMobileSidebar()" aria-label="Открыть меню">
+            <i data-lucide="menu" class="icon"></i>
+          </button>
+          <button type="button" class="icon-btn desktop-expand-btn d-none" id="expand-sidebar-btn" onclick="toggleCollapseSidebar()" title="Развернуть панель">
+            <i data-lucide="panel-left-open" class="icon"></i>
+          </button>
+
+          <button type="button" class="search-trigger" onclick="openCommandPalette()">
+            <span class="search-trigger-left">
+              <i data-lucide="search" class="icon-sm"></i>
+              <span data-i18n="search_placeholder">Перейти к разделу или ИИН...</span>
+            </span>
+            <span class="kbd-hint">Ctrl K</span>
+          </button>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Role Switcher (Student <-> Coordinator) -->
+          <div class="segmented d-none d-md-inline-flex" role="group" aria-label="Режим работы">
+            <a href="/" class="{% if active_page != 'coordinator' %}active{% endif %}" data-i18n="role_student">Студент</a>
+            <a href="/coordinator" class="{% if active_page == 'coordinator' %}active{% endif %}" data-i18n="role_coordinator">Куратор</a>
+          </div>
+
+          <!-- Language Switch -->
+          <div class="segmented" role="group" aria-label="Язык">
+            <button type="button" class="active" id="lang-ru" onclick="setLanguage('ru')">RU</button>
+            <button type="button" id="lang-kz" onclick="setLanguage('kz')">KZ</button>
+          </div>
+
+          <!-- Light / Dark Theme Toggle -->
+          <button type="button" class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Переключить тему (Светлая / Тёмная)">
+            <i data-lucide="moon" class="icon" id="theme-toggle-icon"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
         {% block content %}{% endblock %}
-      </div>
-    </main>
+      </main>
+    </div>
   </div>
 
-  <!-- Floating Academic Assistant Shortcut (SMART.ENU Bilge style) -->
-  <a href="/tracker#ai-triage-section" class="enu-fab-helper" title="Помощник по практике (RU / KZ)">
-    <i class="bi bi-chat-dots-fill"></i>
-  </a>
+  <!-- Slide-Over ContextView Drawer (Attio / Stripe Pattern) -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeContextDrawer()"></div>
+  <aside class="context-drawer" id="context-drawer" aria-hidden="true">
+    <div class="context-drawer-head">
+      <div>
+        <div class="font-mono text-ink-muted" style="font-size: 11.5px;" id="drawer-eyebrow">ContextView · Детали заявки</div>
+        <h2 class="h6 fw-semibold mb-0 mt-1 text-ink-primary" id="drawer-title">—</h2>
+      </div>
+      <button type="button" class="icon-btn" onclick="closeContextDrawer()" aria-label="Закрыть панель">
+        <i data-lucide="x" class="icon"></i>
+      </button>
+    </div>
+    <div class="context-drawer-body" id="drawer-body"></div>
+    <div class="context-drawer-foot" id="drawer-foot"></div>
+  </aside>
 
   <!-- Toast Container -->
   <div id="toast-container"></div>
@@ -186,8 +189,8 @@
   <div class="modal fade" id="cmdkModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content overflow-hidden">
-        <div class="cmdk-header">
-          <i class="bi bi-search text-primary"></i>
+        <div class="cmdk-head">
+          <i data-lucide="search" class="icon text-ink-muted"></i>
           <input
             type="text"
             id="cmdk-input"
@@ -195,46 +198,46 @@
             placeholder="Перейти к разделу или введите 12 цифр ИИН..."
             oninput="filterCmdk(this.value)"
           >
-          <span class="enu-kbd">ESC</span>
+          <span class="kbd-hint">ESC</span>
         </div>
         <div class="cmdk-list" id="cmdk-list">
-          <div class="cmdk-section-title">Разделы портала</div>
-          <a href="/" class="cmdk-item" data-search="главная рабочий стол home">
-            <span class="cmdk-item-left"><i class="bi bi-house text-primary"></i> Главная — рабочий стол</span>
+          <div class="cmdk-group">Разделы</div>
+          <a href="/" class="cmdk-item" data-search="главная обзор практика home">
+            <span class="cmdk-item-left"><i data-lucide="layout-dashboard" class="icon"></i> Обзор практики</span>
             <span class="cmdk-item-right">/</span>
           </a>
           <a href="/apply" class="cmdk-item" data-search="подать заявление форма анкета apply">
-            <span class="cmdk-item-left"><i class="bi bi-file-earmark-plus text-primary"></i> Подать заявление на практику</span>
+            <span class="cmdk-item-left"><i data-lucide="file-plus-2" class="icon"></i> Подать заявление (Форма № 107)</span>
             <span class="cmdk-item-right">/apply</span>
           </a>
-          <a href="/tracker" class="cmdk-item" data-search="трекер статус иин договор помощник tracker">
-            <span class="cmdk-item-left"><i class="bi bi-search text-primary"></i> Проверка статуса по ИИН и договоры</span>
+          <a href="/tracker" class="cmdk-item" data-search="статус трекер договор отчет tracker">
+            <span class="cmdk-item-left"><i data-lucide="file-check-2" class="icon"></i> Статус по ИИН и печатный отчёт</span>
             <span class="cmdk-item-right">/tracker</span>
           </a>
-          <a href="/companies" class="cmdk-item" data-search="базы практики компании бин партнеры companies">
-            <span class="cmdk-item-left"><i class="bi bi-building text-primary"></i> Реестр аккредитованных баз практики</span>
+          <a href="/companies" class="cmdk-item" data-search="базы практики компании бин companies">
+            <span class="cmdk-item-left"><i data-lucide="building-2" class="icon"></i> Реестр аккредитованных баз (БИН)</span>
             <span class="cmdk-item-right">/companies</span>
           </a>
-          <a href="/coordinator" class="cmdk-item" data-search="деканат координатор приказ аудит очередь coordinator">
-            <span class="cmdk-item-left"><i class="bi bi-clipboard-check text-primary"></i> Панель координатора и приказы DOCX</span>
+          <a href="/coordinator" class="cmdk-item" data-search="куратор деканат очередь приказы аудит coordinator">
+            <span class="cmdk-item-left"><i data-lucide="clipboard-list" class="icon"></i> Режим куратора и приказы DOCX</span>
             <span class="cmdk-item-right">/coordinator</span>
           </a>
 
-          <div class="cmdk-section-title mt-1 border-top pt-2" style="border-color: var(--border-subtle) !important;">Быстрый просмотр заявлений</div>
+          <div class="cmdk-group mt-1 border-top pt-2" style="border-color: var(--border-hairline) !important;">Записи студентов</div>
           <a href="/tracker?iin=030514500012" class="cmdk-item" data-search="сәбитов азамат 030514500012 kaspi">
-            <span class="cmdk-item-left"><i class="bi bi-person-badge text-success"></i> Сәбитов Азамат (Kaspi Bank · DOCX)</span>
+            <span class="cmdk-item-left"><i data-lucide="user" class="icon"></i> Сәбитов Азамат · Kaspi Bank</span>
             <span class="cmdk-item-right">030514500012</span>
           </a>
           <a href="/tracker?iin=031110500039" class="cmdk-item" data-search="касымов бахтияр 031110500039 приказ казахтелеком">
-            <span class="cmdk-item-left"><i class="bi bi-award text-info"></i> Касымов Бахтияр (Казахтелеком · В приказе)</span>
+            <span class="cmdk-item-left"><i data-lucide="user" class="icon"></i> Касымов Бахтияр · Казахтелеком</span>
             <span class="cmdk-item-right">031110500039</span>
           </a>
           <a href="/tracker?iin=030915500062" class="cmdk-item" data-search="жолдасов нурлан 030915500062 проверка">
-            <span class="cmdk-item-left"><i class="bi bi-hourglass-split text-warning"></i> Жолдасов Нурлан (На проверке)</span>
+            <span class="cmdk-item-left"><i data-lucide="user" class="icon"></i> Жолдасов Нурлан · На проверке</span>
             <span class="cmdk-item-right">030915500062</span>
           </a>
           <a href="/docs" class="cmdk-item" data-search="swagger openapi api документация">
-            <span class="cmdk-item-left"><i class="bi bi-braces text-secondary"></i> OpenAPI 3.0 Swagger документация</span>
+            <span class="cmdk-item-left"><i data-lucide="code-2" class="icon"></i> OpenAPI Swagger</span>
             <span class="cmdk-item-right">/docs</span>
           </a>
         </div>
@@ -242,10 +245,12 @@
     </div>
   </div>
 
-  <!-- Bootstrap Bundle JS -->
+  <!-- Bootstrap JS (Modals / Tabs) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Lucide Thin Outline SVG Icons -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <!-- App Utilities (cache-busted) -->
-  <script src="/static/js/app.js?v=3.1"></script>
+  <script src="/static/js/app.js?v=4.0"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>
