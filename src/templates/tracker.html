@@ -132,6 +132,42 @@
           </div>
         </div>
       </div>
+
+      <!-- AI Practice Triage Assistant Card (ADR-002 / Lab 12) -->
+      <div class="card border-0 shadow-sm rounded-4 p-4 mt-4 bg-white">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+          <h5 class="fw-bold mb-0">
+            <i class="bi bi-robot text-primary me-2"></i> ИИ-помощник по практике (AI Practice Triage · ADR-002)
+          </h5>
+          <span class="badge bg-info bg-opacity-10 text-primary border border-info-subtle">RU / KZ + PII-Redactor</span>
+        </div>
+        <p class="text-muted small mb-3">
+          Задайте вопрос на русском или казахском языке (например: <em>«Kaspi печать қоймай жатыр, ЭЦҚ бола ма?»</em> или <em>«PDF скан 14 МБ не грузится»</em>). Не вводите пароли — ИИН и телефоны автоматически скрываются до анализа (Закон РК № 94-V).
+        </p>
+        <form id="ai-triage-form" onsubmit="handleAiTriage(event)">
+          <div class="input-group">
+            <input type="text" id="ai-question" class="form-control" placeholder="Опишите ваш вопрос по договору, БИН, скану или приказу..." minlength="5" required>
+            <button class="btn btn-outline-primary fw-semibold px-4" type="submit" id="ai-submit-btn">
+              <i class="bi bi-stars me-1"></i> Разобрать вопрос
+            </button>
+          </div>
+        </form>
+        <div id="ai-triage-result" class="d-none mt-3 p-3 rounded-3 bg-light border">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <span class="badge bg-primary" id="ai-category-badge">CATEGORY</span>
+            <small class="text-muted" id="ai-engine-meta"></small>
+          </div>
+          <h6 class="fw-bold mb-1" id="ai-category-title"></h6>
+          <p class="small mb-2" id="ai-reply-text"></p>
+          <div id="ai-pii-box" class="small text-success mb-2 d-none">
+            <i class="bi bi-shield-check me-1"></i> <strong>PII-Redactor сработал:</strong> <span class="font-monospace" id="ai-redacted-preview"></span>
+          </div>
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top">
+            <a href="#" id="ai-action-link" class="btn btn-sm btn-primary">Перейти</a>
+            <small class="text-muted fst-italic" id="ai-disclaimer"></small>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -306,6 +342,48 @@ async function handleScanUpload(e) {
   } finally {
     btn.disabled = false;
     btn.innerHTML = `<i class="bi bi-upload me-1"></i> Загрузить файл`;
+  }
+}
+
+async function handleAiTriage(e) {
+  e.preventDefault();
+  const input = document.getElementById("ai-question");
+  const btn = document.getElementById("ai-submit-btn");
+  const box = document.getElementById("ai-triage-result");
+  const msg = input.value.trim();
+  if (msg.length < 5) return;
+
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span> Анализ...`;
+  try {
+    const res = await fetch("/api/v1/support/triage", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: msg, use_llm: false }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      document.getElementById("ai-category-badge").textContent = data.category;
+      document.getElementById("ai-category-badge").className = data.needs_human_coordinator ? "badge bg-danger" : "badge bg-primary";
+      document.getElementById("ai-engine-meta").textContent = data.engine_used;
+      document.getElementById("ai-category-title").textContent = data.category_title;
+      document.getElementById("ai-reply-text").textContent = data.suggested_reply;
+      document.getElementById("ai-action-link").href = data.action_url;
+      document.getElementById("ai-action-link").textContent = data.action_label;
+      document.getElementById("ai-disclaimer").textContent = data.disclaimer;
+
+      const piiBox = document.getElementById("ai-pii-box");
+      if (data.pii_redacted_count > 0) {
+        document.getElementById("ai-redacted-preview").textContent = data.redacted_text;
+        piiBox.classList.remove("d-none");
+      } else {
+        piiBox.classList.add("d-none");
+      }
+      box.classList.remove("d-none");
+    }
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = `<i class="bi bi-stars me-1"></i> Разобрать вопрос`;
   }
 }
 </script>

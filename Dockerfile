@@ -33,6 +33,10 @@ ENV PYTHONDONTWRITEBYTECODE=1
 COPY --chown=appuser:appgroup src/ /app/src/
 COPY --chown=appuser:appgroup README.md /app/
 
+# Ensure runtime storage directories exist with non-root permissions
+RUN mkdir -p /app/storage/documents /app/storage/uploads /app/storage/contracts && \
+    chown -R appuser:appgroup /app/storage
+
 # Expose FastAPI application port
 EXPOSE 8000
 

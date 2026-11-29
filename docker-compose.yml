@@ -7,9 +7,9 @@ services:
     restart: always
     environment:
       - APP_ENV=production
-      - DATABASE_URL=postgresql://tracker_user:tracker_secure_pass@db:5432/praktika_tracker_db
-      - SECRET_KEY=production-secret-key-change-in-env-file-kz-fit-2026
-      - ALLOWED_ORIGINS=http://localhost,https://praktika.fit.edu.kz
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-tracker_user}:${POSTGRES_PASSWORD:-tracker_secure_pass}@db:5432/${POSTGRES_DB:-praktika_tracker_db}
+      - SECRET_KEY=${SECRET_KEY:-change-me-in-env-file-enu-fit-2026}
+      - ALLOWED_ORIGINS=http://localhost,https://praktika.enu.kz
     ports:
       - "8000:8000"
     depends_on:
@@ -21,13 +21,13 @@ services:
       - tracker_network
 
   db:
-    image: postgres:15-alpine
+    image: postgres:16-alpine
     container_name: praktika_tracker_db
     restart: always
     environment:
-      POSTGRES_USER: tracker_user
-      POSTGRES_PASSWORD: tracker_secure_pass
-      POSTGRES_DB: praktika_tracker_db
+      POSTGRES_USER: ${POSTGRES_USER:-tracker_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-tracker_secure_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-praktika_tracker_db}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
