@@ -234,9 +234,12 @@ praktika-tracker/
 
 ---
 
-## 📜 Соответствие академическим требованиям
+## 📜 Итоговое портфолио и соответствие академическим требованиям (ЛЗ 1–15)
 
-Проект спроектирован и разработан единолично студентом группы **АЖ-47 Сәбитовым А. Б.** в рамках сквозного цикла лабораторных работ ЛЗ 1–10:
-- Структурирован в соответствии с проектной документацией (User Stories, WBS, Story Map, NFR ISO 25010);
-- Документирован с открытыми спецификациями OpenAPI/Swagger;
+Проект спроектирован и разработан единолично студентом группы **АЖ-47 Сәбитовым А. Б.** в рамках полного сквозного цикла курса «Управление ИТ-проектами» (**ЛЗ 1–15**):
+- **Единый индекс портфолио (15/15 позиций силлабуса):** [`docs/final/PORTFOLIO_INDEX.md`](docs/final/PORTFOLIO_INDEX.md)
+- **ADR-лог (3 решения):** [`ADR-001`](docs/adr/ADR-001-delivery-model.md), [`ADR-002`](docs/adr/ADR-002-ai-triage.md), [`ADR-003`](docs/adr/ADR-003-database-and-async-docx.md)
+- **Дашборд руководителя (Streamlit):** `streamlit run scripts/dashboard.py`
+- **ИИ-ассистент Solo PM:** `python scripts/pm_weekly_assistant.py`
+- **Итоговая защита, ретроспектива и резюме:** [`docs/final/defense_presentation.pptx`](docs/final/defense_presentation.pptx), [`docs/final/lessons_learned.md`](docs/final/lessons_learned.md), [`docs/final/resume_junior_pm.md`](docs/final/resume_junior_pm.md)
 - Обеспечивает реальную автоматизацию университетских бизнес-процессов ФИТ ЕНУ им. Л.Н. Гумилева (г. Астана).
