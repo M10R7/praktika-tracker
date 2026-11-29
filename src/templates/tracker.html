@@ -7,14 +7,14 @@
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 no-print">
   <div>
     <div class="text-ink-muted mb-1" style="font-size: 12px;">
-      <a href="/">Обзор</a> <span class="mx-1">/</span> Статус и отчёт
+      <a href="/" data-i18n="crumb_home">Обзор</a> <span class="mx-1">/</span> <span data-i18n="tracker_crumb">Статус и отчёт</span>
     </div>
-    <h1 class="mb-1" style="font-size: 22px; font-weight: 600;">Статус заявления, договор и печатный отчёт</h1>
-    <div class="text-ink-muted" style="font-size: 13px;">
+    <h1 class="mb-1" style="font-size: 22px; font-weight: 600;" data-i18n="tracker_title">Статус заявления, договор и печатный отчёт</h1>
+    <div class="text-ink-muted" style="font-size: 13px;" data-i18n="tracker_sub">
       Проверка этапов практики по ИИН (маскирование SEC-01), выгрузка DOCX и печать листа подтверждения (Track &rarr; Report)
     </div>
   </div>
-  <span class="font-mono text-ink-muted" style="font-size: 12px;">Закон РК № 94-V</span>
+  <span class="font-mono text-ink-muted" style="font-size: 12px;" data-i18n="tracker_law_tag">Закон РК № 94-V</span>
 </div>
 
 <!-- Search Panel -->
@@ -25,29 +25,30 @@
         type="text"
         id="tracker-iin"
         class="form-control font-mono"
+        data-i18n-placeholder="tracker_iin_ph"
         placeholder="Введите 12 цифр ИИН (например: 030514500012)"
         maxlength="12"
         pattern="\d{12}"
         required
       >
       <button class="btn-primary-sys" type="submit" id="search-btn">
-        <i data-lucide="search" class="icon-sm"></i> Проверить
+        <i data-lucide="search" class="icon-sm"></i> <span data-i18n="common_check">Проверить</span>
       </button>
     </form>
 
     <div class="d-flex flex-wrap align-items-center gap-2">
-      <span class="text-ink-muted" style="font-size: 12px;">Записи потока:</span>
+      <span class="text-ink-muted" style="font-size: 12px;" data-i18n="tracker_samples_label">Записи потока:</span>
       <button type="button" class="filter-chip" onclick="selectDemoIin('031110500039')">
-        <span class="chip-dot" style="background: var(--st-order-ink);"></span> 031110500039 · В приказе
+        <span class="chip-dot" style="background: var(--st-order-ink);"></span> 031110500039 · <span data-i18n="st_in_order">В приказе</span>
       </button>
       <button type="button" class="filter-chip" onclick="selectDemoIin('030514500012')">
-        <span class="chip-dot" style="background: var(--st-approved-ink);"></span> 030514500012 · Согласовано
+        <span class="chip-dot" style="background: var(--st-approved-ink);"></span> 030514500012 · <span data-i18n="st_approved">Согласовано</span>
       </button>
       <button type="button" class="filter-chip" onclick="selectDemoIin('030915500062')">
-        <span class="chip-dot" style="background: var(--st-review-ink);"></span> 030915500062 · На проверке
+        <span class="chip-dot" style="background: var(--st-review-ink);"></span> 030915500062 · <span data-i18n="st_under_review">На проверке</span>
       </button>
       <button type="button" class="filter-chip" onclick="selectDemoIin('030412500088')">
-        <span class="chip-dot" style="background: var(--st-rejected-ink);"></span> 030412500088 · Отклонено
+        <span class="chip-dot" style="background: var(--st-rejected-ink);"></span> 030412500088 · <span data-i18n="st_rejected">Отклонено</span>
       </button>
     </div>
   </div>
@@ -58,12 +59,12 @@
   <section class="panel">
     <div class="panel-header">
       <div>
-        <div class="text-ink-muted" style="font-size: 11.5px;">НАО «ЕНУ им. Л.Н. Гумилева» · ФИТ · Лист статуса практики</div>
+        <div class="text-ink-muted" style="font-size: 11.5px;" data-i18n="tracker_passport_org">НАО «ЕНУ им. Л.Н. Гумилева» · ФИТ · Лист статуса практики</div>
         <div class="h5 fw-semibold font-mono mb-0 mt-1" style="color: var(--accent-primary);" id="app-number">ПР-2026-FIT-0000</div>
       </div>
       <div class="text-sm-end">
-        <span id="status-badge" class="status-chip badge-status-under_review">На проверке</span>
-        <div class="font-mono text-ink-muted mt-1" style="font-size: 11.5px;" id="updated-at">Обновлено: --</div>
+        <span id="status-badge" class="status-chip badge-status-under_review" data-i18n="st_under_review">На проверке</span>
+        <div class="font-mono text-ink-muted mt-1" style="font-size: 11.5px;" id="updated-at">--</div>
       </div>
     </div>
 
@@ -72,62 +73,62 @@
       <div class="stepper-wrapper" id="stepper">
         <div class="stepper-item completed" id="step-1">
           <div class="stepper-circle">1</div>
-          <div class="stepper-title">Подача заявки</div>
+          <div class="stepper-title" data-i18n="step_1">Подача заявки</div>
         </div>
         <div class="stepper-item" id="step-2">
           <div class="stepper-circle">2</div>
-          <div class="stepper-title">Проверка БИН</div>
+          <div class="stepper-title" data-i18n="step_2">Проверка БИН</div>
         </div>
         <div class="stepper-item" id="step-3">
           <div class="stepper-circle">3</div>
-          <div class="stepper-title">Согласование</div>
+          <div class="stepper-title" data-i18n="step_3">Согласование</div>
         </div>
         <div class="stepper-item" id="step-4">
           <div class="stepper-circle">4</div>
-          <div class="stepper-title">Договор DOCX</div>
+          <div class="stepper-title" data-i18n="step_4">Договор DOCX</div>
         </div>
         <div class="stepper-item" id="step-5">
           <div class="stepper-circle">5</div>
-          <div class="stepper-title">Приказ декана</div>
+          <div class="stepper-title" data-i18n="step_5">Приказ декана</div>
         </div>
       </div>
 
       <!-- Rejection Notice (US-06) -->
       <div id="rejection-box" class="notice-danger d-none mb-4" role="alert">
-        <div class="fw-semibold mb-1">Заявление отклонено координатором</div>
+        <div class="fw-semibold mb-1" data-i18n="tracker_rejected_head">Заявление отклонено координатором</div>
         <div id="rejection-text"></div>
       </div>
 
       <!-- Structured Key-Value Passport -->
       <div class="mb-4">
         <div class="kv-row">
-          <span class="kv-key">Обучающийся (SEC-01 маскирование)</span>
+          <span class="kv-key" data-i18n="tracker_kv_student">Обучающийся (SEC-01 маскирование)</span>
           <span class="kv-val" id="masked-student-name">--</span>
         </div>
         <div class="kv-row">
-          <span class="kv-key">ИИН</span>
+          <span class="kv-key" data-i18n="tracker_kv_iin">ИИН</span>
           <span class="kv-val font-mono" id="masked-iin">--</span>
         </div>
         <div class="kv-row">
-          <span class="kv-key">База практики</span>
+          <span class="kv-key" data-i18n="tracker_kv_company">База практики</span>
           <span class="kv-val" id="company-name">--</span>
         </div>
         <div class="kv-row">
-          <span class="kv-key">Вид практики</span>
+          <span class="kv-key" data-i18n="tracker_kv_type">Вид практики</span>
           <span class="kv-val" id="practice-type">--</span>
         </div>
       </div>
 
-      <!-- Printable Signature Block (shown clearly on PDF/Print export) -->
+      <!-- Printable Signature Block -->
       <div class="d-none d-print-block pt-4 mt-4 border-top" style="border-color: #cccccc !important;">
         <div class="row g-4" style="font-size: 12px;">
           <div class="col-6">
-            <div>Координатор практики кафедры ФИТ ЕНУ:</div>
-            <div class="mt-4 border-bottom pb-1">Самбетбаева М. А. / Подпись</div>
+            <div data-i18n="tracker_sign_coord">Координатор практики кафедры ФИТ ЕНУ:</div>
+            <div class="mt-4 border-bottom pb-1" data-i18n="tracker_sign_coord_line">Самбетбаева М. А. / Подпись</div>
           </div>
           <div class="col-6">
-            <div>Руководитель от базы практики:</div>
-            <div class="mt-4 border-bottom pb-1">ФИО / Подпись / М.П.</div>
+            <div data-i18n="tracker_sign_mentor">Руководитель от базы практики:</div>
+            <div class="mt-4 border-bottom pb-1" data-i18n="tracker_sign_mentor_line">ФИО / Подпись / М.П.</div>
           </div>
         </div>
       </div>
@@ -136,14 +137,14 @@
       <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center pt-2 no-print">
         <div class="d-flex flex-wrap gap-2">
           <a href="#" id="download-contract-btn" class="btn-primary-sys d-none">
-            <i data-lucide="file-down" class="icon-sm"></i> Скачать договор (DOCX)
+            <i data-lucide="file-down" class="icon-sm"></i> <span data-i18n="common_download_docx">Скачать договор (DOCX)</span>
           </a>
           <button type="button" id="upload-scan-btn" class="btn-secondary-sys d-none" data-bs-toggle="modal" data-bs-target="#uploadScanModal">
-            <i data-lucide="upload" class="icon-sm"></i> Загрузить скан с печатью
+            <i data-lucide="upload" class="icon-sm"></i> <span data-i18n="tracker_upload_scan">Загрузить скан с печатью</span>
           </button>
         </div>
         <button type="button" class="btn-secondary-sys" onclick="window.print()">
-          <i data-lucide="printer" class="icon-sm"></i> Печать / PDF отчёт
+          <i data-lucide="printer" class="icon-sm"></i> <span data-i18n="tracker_print_pdf">Печать / PDF отчёт</span>
         </button>
       </div>
     </div>
@@ -152,16 +153,16 @@
 
 <!-- Not Found Notice -->
 <div id="tracker-error" class="notice-warning d-none mb-4 no-print" role="alert">
-  <div class="fw-semibold mb-1">Заявление не найдено</div>
-  <div id="error-message">Проверьте 12-значный ИИН или подайте новое заявление.</div>
+  <div class="fw-semibold mb-1" data-i18n="tracker_not_found_title">Заявление не найдено</div>
+  <div id="error-message" data-i18n="tracker_not_found_desc">Проверьте 12-значный ИИН или подайте новое заявление.</div>
 </div>
 
 <!-- ==================== PRACTICE TRIAGE CONSULTANT (ADR-002) ==================== -->
 <section id="ai-triage-section" class="panel no-print">
   <div class="panel-header">
     <div>
-      <h2 class="panel-title">Консультант по практике (RU / KZ)</h2>
-      <p class="panel-sub">Классификация вопросов по договорам, БИН и сканам · автоматическое скрытие ИИН и телефонов (ADR-002)</p>
+      <h2 class="panel-title" data-i18n="triage_title">Консультант по практике (RU / KZ)</h2>
+      <p class="panel-sub" data-i18n="triage_sub">Классификация вопросов по договорам, БИН и сканам · автоматическое скрытие ИИН и телефонов (ADR-002)</p>
     </div>
     <span class="font-mono text-ink-muted" style="font-size: 11.5px;">PII-Redactor</span>
   </div>
@@ -172,25 +173,26 @@
         type="text"
         id="ai-question"
         class="form-control"
+        data-i18n-placeholder="triage_ph"
         placeholder="Опишите вопрос на русском или казахском языке..."
         minlength="5"
         required
       >
-      <button class="btn-primary-sys" type="submit" id="ai-submit-btn">Разобрать</button>
+      <button class="btn-primary-sys" type="submit" id="ai-submit-btn" data-i18n="triage_btn">Разобрать</button>
     </form>
 
     <div class="d-flex flex-wrap align-items-center gap-2">
-      <span class="text-ink-muted" style="font-size: 12px;">Типовые запросы:</span>
-      <button type="button" class="filter-chip" onclick="runSampleAi('Kaspi печать қоймай жатыр, ИИН 030514500012, ЭЦҚ бола ма?')">
+      <span class="text-ink-muted" style="font-size: 12px;" data-i18n="triage_samples_label">Типовые запросы:</span>
+      <button type="button" class="filter-chip" onclick="runSampleAi('Kaspi печать қоймай жатыр, ИИН 030514500012, ЭЦҚ бола ма?')" data-i18n="triage_q1">
         ЭЦП и печать (KZ + тест ИИН)
       </button>
-      <button type="button" class="filter-chip" onclick="runSampleAi('PDF скан договора весит 14 МБ и не загружается на портал')">
+      <button type="button" class="filter-chip" onclick="runSampleAi('PDF скан договора весит 14 МБ и не загружается на портал')" data-i18n="triage_q2">
         PDF скан 14 МБ
       </button>
-      <button type="button" class="filter-chip" onclick="runSampleAi('Не принимается БИН новой IT-компании при подаче заявки')">
+      <button type="button" class="filter-chip" onclick="runSampleAi('Не принимается БИН новой IT-компании при подаче заявки')" data-i18n="triage_q3">
         Ошибка БИН
       </button>
-      <button type="button" class="filter-chip" onclick="runSampleAi('Академическая мобильность за границей, как оформить практику?')">
+      <button type="button" class="filter-chip" onclick="runSampleAi('Академическая мобильность за границей, как оформить практику?')" data-i18n="triage_q4">
         Академическая мобильность
       </button>
     </div>
@@ -204,7 +206,7 @@
       <p class="small text-ink-secondary mb-3" id="ai-reply-text"></p>
 
       <div id="ai-pii-box" class="notice-success mb-3 d-none">
-        <div class="fw-semibold mb-1">PII-Redactor скрыл персональные данные до обработки:</div>
+        <div class="fw-semibold mb-1" data-i18n="triage_pii_head">PII-Redactor скрыл персональные данные до обработки:</div>
         <div class="font-mono" id="ai-redacted-preview"></div>
       </div>
 
@@ -221,11 +223,11 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title fw-semibold" style="font-size: 15px;">Загрузка скана подписанного договора</h5>
+        <h5 class="modal-title fw-semibold" style="font-size: 15px;" data-i18n="scan_modal_title">Загрузка скана подписанного договора</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body p-4">
-        <p class="small text-ink-secondary mb-3">
+        <p class="small text-ink-secondary mb-3" data-i18n="scan_modal_desc">
           Прикрепите скан или фото договора с подписью и печатью предприятия (PDF, PNG, JPG, до 10 МБ).
         </p>
         <form id="upload-scan-form" onsubmit="handleScanUpload(event)">
@@ -233,7 +235,7 @@
             <input type="file" id="scan-file" class="form-control" accept=".pdf,.png,.jpg,.jpeg" required>
           </div>
           <div class="d-grid">
-            <button type="submit" id="upload-submit-btn" class="btn-primary-sys">Загрузить файл</button>
+            <button type="submit" id="upload-submit-btn" class="btn-primary-sys" data-i18n="scan_modal_btn">Загрузить файл</button>
           </div>
         </form>
       </div>
@@ -245,6 +247,7 @@
 {% block scripts %}
 <script>
 let currentAppId = null;
+let lastTrackerData = null;
 
 document.addEventListener("DOMContentLoaded", () => {
   const params = new URLSearchParams(window.location.search);
@@ -253,6 +256,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("tracker-iin").value = iinParam;
     executeTrackerLookup(iinParam);
   }
+});
+
+window.addEventListener("languagechange", () => {
+  if (lastTrackerData) renderTrackerData(lastTrackerData);
 });
 
 function selectDemoIin(iin) {
@@ -275,7 +282,7 @@ function handleSearch(e) {
 async function executeTrackerLookup(iin) {
   const btn = document.getElementById("search-btn");
   btn.disabled = true;
-  btn.textContent = "Поиск...";
+  btn.textContent = t("common_loading");
 
   const resultBox = document.getElementById("tracker-result");
   const errorBox = document.getElementById("tracker-error");
@@ -286,19 +293,20 @@ async function executeTrackerLookup(iin) {
     const res = await fetch(`/api/v1/tracker?iin=${encodeURIComponent(iin)}`);
     if (res.ok) {
       const data = await res.json();
+      lastTrackerData = data;
       renderTrackerData(data);
       resultBox.classList.remove("d-none");
     } else {
       const err = await res.json();
-      document.getElementById("error-message").textContent = err.detail || "Заявка с указанным ИИН не найдена.";
+      document.getElementById("error-message").textContent = err.detail || t("tracker_not_found_desc");
       errorBox.classList.remove("d-none");
     }
   } catch (err) {
-    document.getElementById("error-message").textContent = "Ошибка связи с сервером. Попробуйте позже.";
+    document.getElementById("error-message").textContent = t("tracker_not_found_desc");
     errorBox.classList.remove("d-none");
   } finally {
     btn.disabled = false;
-    btn.innerHTML = `<i data-lucide="search" class="icon-sm"></i> Проверить`;
+    btn.innerHTML = `<i data-lucide="search" class="icon-sm"></i> <span data-i18n="common_check">${t("common_check")}</span>`;
     refreshIcons();
   }
 }
@@ -309,11 +317,11 @@ function renderTrackerData(data) {
   document.getElementById("masked-iin").textContent = data.masked_iin;
   document.getElementById("company-name").textContent = data.company_name;
   document.getElementById("practice-type").textContent = data.practice_type;
-  document.getElementById("updated-at").textContent = `Обновлено: ${data.updated_at}`;
+  document.getElementById("updated-at").textContent = `${t("tracker_updated")} ${data.updated_at}`;
 
   const badge = document.getElementById("status-badge");
   badge.className = `status-chip badge-status-${data.status}`;
-  badge.textContent = data.status_label_ru;
+  badge.textContent = getStatusLabelRu(data.status);
 
   const step = data.status_step;
   const isRejected = (data.status === "rejected");
@@ -339,7 +347,7 @@ function renderTrackerData(data) {
   const rejBox = document.getElementById("rejection-box");
   if (isRejected) {
     rejBox.classList.remove("d-none");
-    document.getElementById("rejection-text").textContent = data.rejection_reason || "Причина не указана";
+    document.getElementById("rejection-text").textContent = data.rejection_reason || "—";
   } else {
     rejBox.classList.add("d-none");
   }
@@ -370,7 +378,7 @@ async function handleScanUpload(e) {
 
   const btn = document.getElementById("upload-submit-btn");
   btn.disabled = true;
-  btn.textContent = "Загрузка...";
+  btn.textContent = t("scan_modal_uploading");
 
   const formData = new FormData();
   formData.append("file", fileInput.files[0]);
@@ -381,18 +389,18 @@ async function handleScanUpload(e) {
       body: formData,
     });
     if (res.ok) {
-      showToast("Скан подписанного договора загружен", "success");
+      showToast(t("toast_scan_uploaded"), "success");
       bootstrap.Modal.getInstance(document.getElementById("uploadScanModal")).hide();
       document.getElementById("upload-scan-form").reset();
     } else {
       const err = await res.json();
-      showToast(err.detail || "Ошибка загрузки файла", "error");
+      showToast(err.detail || "Upload error", "error");
     }
   } catch (err) {
-    showToast("Сбой сети при отправке файла", "error");
+    showToast("Network error", "error");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Загрузить файл";
+    btn.textContent = t("scan_modal_btn");
   }
 }
 
@@ -405,7 +413,7 @@ async function handleAiTriage(e) {
   if (msg.length < 5) return;
 
   btn.disabled = true;
-  btn.textContent = "Анализ...";
+  btn.textContent = t("triage_analyzing");
   try {
     const res = await fetch("/api/v1/support/triage", {
       method: "POST",
@@ -437,7 +445,7 @@ async function handleAiTriage(e) {
     }
   } finally {
     btn.disabled = false;
-    btn.textContent = "Разобрать";
+    btn.textContent = t("triage_btn");
   }
 }
 </script>

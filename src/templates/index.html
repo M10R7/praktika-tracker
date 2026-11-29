@@ -14,41 +14,41 @@
 
   <div class="d-flex flex-wrap align-items-center gap-2">
     <!-- Sonia-style Count-Up / Count-Down Mode Switch -->
-    <div class="segmented" role="group" aria-label="Режим подсчёта">
+    <div class="segmented" role="group" aria-label="Count Mode">
       <button type="button" class="active" id="mode-count-up" onclick="setCountMode('up')">Count-Up</button>
       <button type="button" id="mode-count-down" onclick="setCountMode('down')">Count-Down</button>
     </div>
 
     <a href="/apply" class="btn-primary-sys">
-      <i data-lucide="plus" class="icon-sm"></i> Подать заявление
+      <i data-lucide="plus" class="icon-sm"></i> <span data-i18n="btn_submit_app">Подать заявление</span>
     </a>
   </div>
 </div>
 
-<!-- 4 Flat KPI Cards (5-second rule: 1 primary tabular-nums metric + 1 delta) -->
-<section class="kpi-grid mb-4" aria-label="Ключевые показатели">
+<!-- 4 Flat KPI Cards (5-second rule) -->
+<section class="kpi-grid mb-4" aria-label="KPI">
   <div class="kpi-card">
-    <div class="kpi-label" id="kpi-1-label">Оформлено / квота</div>
+    <div class="kpi-label" id="kpi-1-label" data-i18n="kpi_enrolled_quota">Оформлено / квота</div>
     <div class="kpi-value" id="stat-kpi-primary">-- / 250</div>
-    <div class="kpi-delta font-mono" id="kpi-1-delta" style="font-size: 12px;">подано заявок: --</div>
+    <div class="kpi-delta font-mono" id="kpi-1-delta" style="font-size: 12px;">--</div>
   </div>
 
   <div class="kpi-card">
-    <div class="kpi-label">Выполнение плана</div>
+    <div class="kpi-label" data-i18n="kpi_plan_completion">Выполнение плана</div>
     <div class="kpi-value" id="stat-coverage-val">--%</div>
-    <div class="kpi-delta" id="stat-coverage-label">Неделя 6 из 10 · ФИТ ЕНУ</div>
+    <div class="kpi-delta" id="stat-coverage-label" data-i18n="kpi_week_progress">Неделя 6 из 10 · ФИТ ЕНУ</div>
   </div>
 
   <div class="kpi-card">
-    <div class="kpi-label">Согласование</div>
+    <div class="kpi-label" data-i18n="kpi_approval">Согласование</div>
     <div class="kpi-value" id="stat-review-val">--</div>
-    <div class="kpi-delta" id="stat-pending-label">ожидают куратора</div>
+    <div class="kpi-delta" id="stat-pending-label" data-i18n="kpi_waiting_curator">ожидают решения куратора</div>
   </div>
 
   <div class="kpi-card">
-    <div class="kpi-label">Аккредитованные базы</div>
+    <div class="kpi-label" data-i18n="kpi_bases">Аккредитованные базы</div>
     <div class="kpi-value" id="stat-companies-val">--</div>
-    <div class="kpi-delta">БИН КГД МФ РК проверен</div>
+    <div class="kpi-delta" data-i18n="kpi_bin_verified_sub">БИН КГД МФ РК проверен</div>
   </div>
 </section>
 
@@ -60,25 +60,25 @@
     <section class="panel">
       <div class="panel-body">
         <div class="d-flex justify-content-between align-items-baseline mb-2">
-          <h2 class="panel-title">Этапы практики (10 недель)</h2>
-          <span class="font-mono text-ink-muted" style="font-size: 12px;">6 / 10 нед.</span>
+          <h2 class="panel-title" data-i18n="stages_title">Этапы практики (10 недель)</h2>
+          <span class="font-mono text-ink-muted" style="font-size: 12px;" data-i18n="stages_weeks_val">6 / 10 нед.</span>
         </div>
-        <div class="stages-bar mb-2" aria-label="Прогресс по неделям">
-          <div class="stage-seg done" title="Неделя 1 · Вводный инструктаж"></div>
-          <div class="stage-seg done" title="Неделя 2 · Выбор базы и БИН"></div>
-          <div class="stage-seg done" title="Неделя 3 · Согласование договора"></div>
-          <div class="stage-seg done" title="Неделя 4 · Выпуск Формы № 107"></div>
-          <div class="stage-seg done" title="Неделя 5 · Основной этап"></div>
-          <div class="stage-seg current" title="Неделя 6 · Промежуточный контроль"></div>
-          <div class="stage-seg" title="Неделя 7 · Основной этап"></div>
-          <div class="stage-seg" title="Неделя 8 · Сбор сканов с печатью"></div>
-          <div class="stage-seg" title="Неделя 9 · Сводный приказ деканата"></div>
-          <div class="stage-seg" title="Неделя 10 · Защита отчёта PDF"></div>
+        <div class="stages-bar mb-2" aria-label="Stages">
+          <div class="stage-seg done"></div>
+          <div class="stage-seg done"></div>
+          <div class="stage-seg done"></div>
+          <div class="stage-seg done"></div>
+          <div class="stage-seg done"></div>
+          <div class="stage-seg current"></div>
+          <div class="stage-seg"></div>
+          <div class="stage-seg"></div>
+          <div class="stage-seg"></div>
+          <div class="stage-seg"></div>
         </div>
         <div class="d-flex justify-content-between text-ink-muted" style="font-size: 12px;">
-          <span>Адаптация и договоры</span>
-          <span>Основной этап</span>
-          <span>Приказ и защита</span>
+          <span data-i18n="stages_s1">Адаптация и договоры</span>
+          <span data-i18n="stages_s2">Основной этап</span>
+          <span data-i18n="stages_s3">Приказ и защита</span>
         </div>
       </div>
     </section>
@@ -88,23 +88,23 @@
       <div class="panel-body">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
           <div>
-            <h2 class="panel-title">Тепловая карта активности потока</h2>
-            <p class="panel-sub">Регулярность подачи заявлений, согласований и записей аудита по дням</p>
+            <h2 class="panel-title" data-i18n="heatmap_title">Тепловая карта активности потока</h2>
+            <p class="panel-sub" data-i18n="heatmap_sub">Регулярность подачи заявлений, согласований и записей аудита по дням</p>
           </div>
           <div class="d-flex align-items-center gap-1 text-ink-muted" style="font-size: 11px;">
-            <span>Меньше</span>
+            <span data-i18n="heatmap_less">Меньше</span>
             <span class="heat-cell" data-level="0"></span>
             <span class="heat-cell" data-level="1"></span>
             <span class="heat-cell" data-level="2"></span>
             <span class="heat-cell" data-level="3"></span>
             <span class="heat-cell" data-level="4"></span>
-            <span>Больше</span>
+            <span data-i18n="heatmap_more">Больше</span>
           </div>
         </div>
 
         <div class="heatmap-wrap">
           <div class="heatmap-days">
-            <span>Пн</span><span></span><span>Ср</span><span></span><span>Пт</span><span></span><span>Вс</span>
+            <span data-i18n="day_mon">Пн</span><span></span><span data-i18n="day_wed">Ср</span><span></span><span data-i18n="day_fri">Пт</span><span></span><span data-i18n="day_sun">Вс</span>
           </div>
           <div class="heatmap-grid" id="activity-heatmap"></div>
         </div>
@@ -118,10 +118,10 @@
     <section class="panel">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">Быстрая проверка по ИИН</h2>
-          <p class="panel-sub">Статус заявления, договор DOCX и печатный лист отчёта</p>
+          <h2 class="panel-title" data-i18n="quick_iin_title">Быстрая проверка по ИИН</h2>
+          <p class="panel-sub" data-i18n="quick_iin_sub">Статус заявления, договор DOCX и печатный лист отчёта</p>
         </div>
-        <a href="/tracker" style="font-size: 12.5px;">Трекер</a>
+        <a href="/tracker" style="font-size: 12.5px;" data-i18n="quick_iin_link">Трекер</a>
       </div>
       <div class="panel-body">
         <form action="/tracker" method="GET" class="d-flex gap-2 mb-3">
@@ -130,12 +130,13 @@
             name="iin"
             id="quick-iin"
             class="form-control font-mono"
+            data-i18n-placeholder="quick_iin_placeholder"
             placeholder="12 цифр ИИН (030514500012)"
             maxlength="12"
             pattern="\d{12}"
             required
           >
-          <button type="submit" class="btn-primary-sys">Проверить</button>
+          <button type="submit" class="btn-primary-sys" data-i18n="common_check">Проверить</button>
         </form>
 
         <div class="d-flex flex-wrap gap-2">
@@ -158,29 +159,29 @@
     <!-- Key Academic Deadlines & Compliance -->
     <section class="panel flex-fill">
       <div class="panel-header">
-        <h2 class="panel-title">Контрольные сроки · ФИТ ЕНУ</h2>
+        <h2 class="panel-title" data-i18n="deadlines_title">Контрольные сроки · ФИТ ЕНУ</h2>
         <span class="font-mono text-ink-muted" style="font-size: 11.5px;">2026–2027</span>
       </div>
       <div class="panel-body py-2">
         <div class="kv-row">
-          <span class="kv-key">Приём заявлений и БИН</span>
+          <span class="kv-key" data-i18n="dl_1_k">Приём заявлений и БИН</span>
           <span class="kv-val font-mono">25.05.2026</span>
         </div>
         <div class="kv-row">
-          <span class="kv-key">Начало практики (4 курс)</span>
+          <span class="kv-key" data-i18n="dl_2_k">Начало практики (4 курс)</span>
           <span class="kv-val font-mono">01.06.2026</span>
         </div>
         <div class="kv-row">
-          <span class="kv-key">Сдача сканов и приказ</span>
+          <span class="kv-key" data-i18n="dl_3_k">Сдача сканов и приказ</span>
           <span class="kv-val font-mono">15.07.2026</span>
         </div>
         <div class="kv-row">
-          <span class="kv-key">Типовой договор</span>
-          <span class="kv-val">МОН РК № 107</span>
+          <span class="kv-key" data-i18n="dl_4_k">Типовой договор</span>
+          <span class="kv-val" data-i18n="dl_4_v">МОН РК № 107</span>
         </div>
         <div class="kv-row">
-          <span class="kv-key">Защита ПДн</span>
-          <span class="kv-val">Закон РК № 94-V</span>
+          <span class="kv-key" data-i18n="dl_5_k">Защита ПДн</span>
+          <span class="kv-val" data-i18n="dl_5_v">Закон РК № 94-V</span>
         </div>
       </div>
     </section>
@@ -191,15 +192,15 @@
 <section class="panel overflow-hidden">
   <div class="panel-header">
     <div>
-      <h2 class="panel-title">Журнал заявлений потока</h2>
-      <p class="panel-sub">Нажмите на любую строку, чтобы открыть панель деталей ContextView и ссылку для ментора</p>
+      <h2 class="panel-title" data-i18n="registry_title">Журнал заявлений потока</h2>
+      <p class="panel-sub" data-i18n="registry_sub">Нажмите на любую строку, чтобы открыть панель деталей ContextView и ссылку для ментора</p>
     </div>
     <div class="d-flex flex-wrap align-items-center gap-2">
-      <button type="button" class="filter-chip active" data-home-filter="" onclick="filterHomeTable(this, '')">Все</button>
-      <button type="button" class="filter-chip" data-home-filter="under_review" onclick="filterHomeTable(this, 'under_review')">На проверке</button>
-      <button type="button" class="filter-chip" data-home-filter="approved" onclick="filterHomeTable(this, 'approved')">Согласовано</button>
-      <button type="button" class="filter-chip" data-home-filter="in_order" onclick="filterHomeTable(this, 'in_order')">В приказе</button>
-      <a href="/coordinator" class="btn-secondary-sys" style="padding: 4px 10px; font-size: 12.5px;">Открыть всё</a>
+      <button type="button" class="filter-chip active" data-home-filter="" onclick="filterHomeTable(this, '')" data-i18n="common_all">Все</button>
+      <button type="button" class="filter-chip" data-home-filter="under_review" onclick="filterHomeTable(this, 'under_review')" data-i18n="st_under_review">На проверке</button>
+      <button type="button" class="filter-chip" data-home-filter="approved" onclick="filterHomeTable(this, 'approved')" data-i18n="st_approved">Согласовано</button>
+      <button type="button" class="filter-chip" data-home-filter="in_order" onclick="filterHomeTable(this, 'in_order')" data-i18n="st_in_order">В приказе</button>
+      <a href="/coordinator" class="btn-secondary-sys" style="padding: 4px 10px; font-size: 12.5px;" data-i18n="common_open_all">Открыть всё</a>
     </div>
   </div>
 
@@ -207,16 +208,16 @@
     <table class="data-table">
       <thead>
         <tr>
-          <th>№ Заявки</th>
-          <th>Обучающийся</th>
-          <th>Группа</th>
-          <th>База практики</th>
-          <th>Период</th>
-          <th>Статус</th>
+          <th data-i18n="th_app_num">№ Заявки</th>
+          <th data-i18n="th_student">Обучающийся</th>
+          <th data-i18n="th_group">Группа</th>
+          <th data-i18n="th_company">База практики</th>
+          <th data-i18n="th_period">Период</th>
+          <th data-i18n="th_status">Статус</th>
         </tr>
       </thead>
       <tbody id="home-registry-tbody">
-        <tr><td colspan="6" class="text-center py-4 text-ink-muted">Загрузка журнала...</td></tr>
+        <tr><td colspan="6" class="text-center py-4 text-ink-muted" data-i18n="common_loading">Загрузка...</td></tr>
       </tbody>
     </table>
   </div>
@@ -228,6 +229,8 @@
 let homeStatsCache = null;
 let homeAppsCache = [];
 let currentCountMode = "up";
+let currentHomeFilter = "";
+let activeHomeDrawerId = null;
 
 function quickTrack(iin) {
   window.location.href = `/tracker?iin=${encodeURIComponent(iin)}`;
@@ -249,26 +252,25 @@ function renderHomeKpis() {
   const pct = d.coverage_percentage ?? 0;
 
   if (currentCountMode === "up") {
-    document.getElementById("kpi-1-label").textContent = "Оформлено / квота";
+    document.getElementById("kpi-1-label").textContent = t("kpi_enrolled_quota");
     document.getElementById("stat-kpi-primary").textContent = `${distributed} / ${quota}`;
-    document.getElementById("kpi-1-delta").textContent = `подано заявок: ${d.total_applications}`;
+    document.getElementById("kpi-1-delta").textContent = `${t("kpi_submitted_prefix")} ${d.total_applications}`;
   } else {
-    document.getElementById("kpi-1-label").textContent = "Осталось до квоты";
+    document.getElementById("kpi-1-label").textContent = t("kpi_remaining_quota");
     document.getElementById("stat-kpi-primary").textContent = `${remaining}`;
-    document.getElementById("kpi-1-delta").textContent = `из ${quota} студентов потока`;
+    document.getElementById("kpi-1-delta").textContent = t("kpi_of_cohort", { n: quota });
   }
 
   document.getElementById("stat-coverage-val").textContent = `${pct}%`;
   document.getElementById("stat-review-val").textContent = d.under_review_count;
   document.getElementById("stat-pending-label").textContent =
-    d.under_review_count > 0 ? "ожидают решения куратора" : "очередь разобрана";
+    d.under_review_count > 0 ? t("kpi_waiting_curator") : t("kpi_queue_clear");
   document.getElementById("stat-companies-val").textContent = d.partner_companies ?? d.total_companies;
 }
 
 function renderActivityHeatmap() {
   const grid = document.getElementById("activity-heatmap");
   if (!grid) return;
-  // Deterministic 26-week x 7-day semester activity grid (182 days)
   const pattern = [
     0,0,1,0,1,0,0, 0,1,1,2,1,0,0, 1,1,2,1,2,0,0, 1,2,2,1,1,0,0,
     1,2,3,2,1,0,0, 2,3,4,3,2,1,0, 1,3,3,2,2,0,0, 2,4,4,3,3,1,0,
@@ -280,14 +282,15 @@ function renderActivityHeatmap() {
   ];
   grid.innerHTML = pattern.map((lvl, idx) => {
     const week = Math.floor(idx / 7) + 1;
-    const label = lvl === 0 ? "Нет записей" : `Активность: ${lvl * 2} событий`;
-    return `<span class="heat-cell" data-level="${lvl}" title="Неделя ${week} · ${label}"></span>`;
+    const label = lvl === 0 ? t("heatmap_no_records") : t("heatmap_events", { n: lvl * 2 });
+    return `<span class="heat-cell" data-level="${lvl}" title="${t("heatmap_week")} ${week} · ${label}"></span>`;
   }).join("");
 }
 
 function openHomeAppDrawer(appId) {
   const app = homeAppsCache.find(a => a.id === appId);
   if (!app) return;
+  activeHomeDrawerId = appId;
 
   const hasDoc = app.status === "approved" || app.status === "in_order";
   const logs = (app.audit_logs || []).slice().reverse();
@@ -296,40 +299,40 @@ function openHomeAppDrawer(appId) {
         <div class="kv-row" style="align-items: flex-start;">
           <div>
             <div class="text-ink-primary" style="font-size: 12.5px; font-weight: 500;">${getStatusLabelRu(l.new_status)}</div>
-            <div class="text-ink-muted" style="font-size: 11.5px;">${l.comment || "Переход статуса"}</div>
+            <div class="text-ink-muted" style="font-size: 11.5px;">${l.comment || t("drawer_status_transition")}</div>
           </div>
           <span class="font-mono text-ink-muted" style="font-size: 11px;">${new Date(l.created_at).toLocaleDateString()}</span>
         </div>
       `).join("")
-    : `<div class="text-ink-muted" style="font-size: 12.5px;">Записей аудита пока нет.</div>`;
+    : `<div class="text-ink-muted" style="font-size: 12.5px;">${t("drawer_audit_empty")}</div>`;
 
   const bodyHtml = `
     <div class="mb-3">
       <span class="status-chip badge-status-${app.status}">${getStatusLabelRu(app.status)}</span>
     </div>
     <div class="mb-4">
-      <div class="kv-row"><span class="kv-key">Обучающийся</span><span class="kv-val">${app.student.full_name}</span></div>
-      <div class="kv-row"><span class="kv-key">ИИН</span><span class="kv-val font-mono">${app.student.iin}</span></div>
-      <div class="kv-row"><span class="kv-key">Группа</span><span class="kv-val font-mono">${app.student.group_code}</span></div>
-      <div class="kv-row"><span class="kv-key">Организация</span><span class="kv-val">${app.company.name}</span></div>
-      <div class="kv-row"><span class="kv-key">БИН КГД РК</span><span class="kv-val font-mono">${app.company.bin}</span></div>
-      <div class="kv-row"><span class="kv-key">Период</span><span class="kv-val font-mono">${app.start_date} — ${app.end_date}</span></div>
-      <div class="kv-row"><span class="kv-key">Руководитель</span><span class="kv-val">${app.mentor_fullname || "—"}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_student")}</span><span class="kv-val">${app.student.full_name}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_iin")}</span><span class="kv-val font-mono">${app.student.iin}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_group")}</span><span class="kv-val font-mono">${app.student.group_code}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_company")}</span><span class="kv-val">${app.company.name}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_bin")}</span><span class="kv-val font-mono">${app.company.bin}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_period")}</span><span class="kv-val font-mono">${app.start_date} — ${app.end_date}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_mentor")}</span><span class="kv-val">${app.mentor_fullname || "—"}</span></div>
     </div>
-    ${app.rejection_reason ? `<div class="notice-danger mb-4"><strong>Причина отклонения:</strong> ${app.rejection_reason}</div>` : ""}
+    ${app.rejection_reason ? `<div class="notice-danger mb-4"><strong>${t("drawer_rejection_label")}</strong> ${app.rejection_reason}</div>` : ""}
     <div>
-      <div class="text-ink-muted mb-2" style="font-size: 11.5px; font-weight: 500; text-transform: uppercase;">История согласования (SEC-02)</div>
+      <div class="text-ink-muted mb-2" style="font-size: 11.5px; font-weight: 500; text-transform: uppercase;">${t("drawer_audit_title")}</div>
       ${auditHtml}
     </div>
   `;
 
   const footHtml = `
-    ${hasDoc ? `<a href="/api/v1/applications/${app.id}/download-docx" class="btn-primary-sys"><i data-lucide="file-down" class="icon-sm"></i> Договор DOCX</a>` : ""}
+    ${hasDoc ? `<a href="/api/v1/applications/${app.id}/download-docx" class="btn-primary-sys"><i data-lucide="file-down" class="icon-sm"></i> ${t("common_docx")}</a>` : ""}
     <button type="button" class="btn-secondary-sys" onclick="copyMentorApprovalLink('${app.application_number}', '${app.student.iin}')">
-      <i data-lucide="link" class="icon-sm"></i> Ссылка для ментора
+      <i data-lucide="link" class="icon-sm"></i> ${t("common_mentor_link")}
     </button>
     <a href="/tracker?iin=${encodeURIComponent(app.student.iin)}" class="btn-secondary-sys">
-      <i data-lucide="external-link" class="icon-sm"></i> В трекер
+      <i data-lucide="external-link" class="icon-sm"></i> ${t("common_to_tracker")}
     </a>
   `;
 
@@ -345,7 +348,7 @@ function renderHomeTable(apps) {
   const tbody = document.getElementById("home-registry-tbody");
   if (!tbody) return;
   if (!apps.length) {
-    tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-ink-muted">Нет заявлений в выбранном статусе</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-ink-muted">${t("empty_registry")}</td></tr>`;
     return;
   }
 
@@ -359,7 +362,7 @@ function renderHomeTable(apps) {
       <td class="font-mono">${app.student.group_code}</td>
       <td>
         <div>${app.company.name}</div>
-        <div class="font-mono text-ink-muted" style="font-size: 11.5px;">БИН ${app.company.bin}</div>
+        <div class="font-mono text-ink-muted" style="font-size: 11.5px;">${t("common_bin_prefix")} ${app.company.bin}</div>
       </td>
       <td class="font-mono text-ink-secondary text-nowrap" style="font-size: 12.5px;">${app.start_date} &ndash; ${app.end_date}</td>
       <td><span class="status-chip badge-status-${app.status}">${getStatusLabelRu(app.status)}</span></td>
@@ -368,11 +371,23 @@ function renderHomeTable(apps) {
 }
 
 function filterHomeTable(btn, status) {
+  currentHomeFilter = status;
   document.querySelectorAll("[data-home-filter]").forEach(el => el.classList.remove("active"));
   btn.classList.add("active");
   const filtered = status ? homeAppsCache.filter(a => a.status === status) : homeAppsCache;
   renderHomeTable(filtered);
 }
+
+window.addEventListener("languagechange", () => {
+  renderHomeKpis();
+  renderActivityHeatmap();
+  const filtered = currentHomeFilter ? homeAppsCache.filter(a => a.status === currentHomeFilter) : homeAppsCache;
+  renderHomeTable(filtered);
+  const drawer = document.getElementById("context-drawer");
+  if (drawer && drawer.classList.contains("open") && activeHomeDrawerId) {
+    openHomeAppDrawer(activeHomeDrawerId);
+  }
+});
 
 document.addEventListener("DOMContentLoaded", async () => {
   renderActivityHeatmap();

@@ -7,48 +7,48 @@
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
   <div>
     <div class="text-ink-muted mb-1" style="font-size: 12px;">
-      <a href="/">Обзор</a> <span class="mx-1">/</span> Режим куратора
+      <a href="/" data-i18n="crumb_home">Обзор</a> <span class="mx-1">/</span> <span data-i18n="coord_crumb">Режим куратора</span>
     </div>
-    <h1 class="mb-1" style="font-size: 22px; font-weight: 600;">Когортная панель координатора</h1>
-    <div class="text-ink-muted" style="font-size: 13px;">
+    <h1 class="mb-1" style="font-size: 22px; font-weight: 600;" data-i18n="coord_title">Когортная панель координатора</h1>
+    <div class="text-ink-muted" style="font-size: 13px;" data-i18n="coord_sub">
       Очередь заявок ФИТ ЕНУ, выпуск сводного приказа DOCX, Zero-Login ссылки менторам и аудит SEC-02
     </div>
   </div>
 
   <div class="d-flex flex-wrap gap-2">
     <button class="btn-primary-sys" data-bs-toggle="modal" data-bs-target="#orderModal">
-      <i data-lucide="file-text" class="icon-sm"></i> Сформировать приказ
+      <i data-lucide="file-text" class="icon-sm"></i> <span data-i18n="coord_btn_order">Сформировать приказ</span>
     </button>
     <a href="/api/v1/export/csv" class="btn-secondary-sys">
-      <i data-lucide="download" class="icon-sm"></i> Экспорт CSV
+      <i data-lucide="download" class="icon-sm"></i> <span data-i18n="coord_btn_csv">Экспорт CSV</span>
     </a>
-    <button class="icon-btn" onclick="loadApplications(); loadStats();" title="Обновить данные" style="border: 1px solid var(--border-hairline);">
+    <button class="icon-btn" onclick="loadApplications(); loadStats();" title="Refresh" style="border: 1px solid var(--border-hairline);">
       <i data-lucide="refresh-cw" class="icon-sm"></i>
     </button>
   </div>
 </div>
 
-<!-- 4 Flat KPI Cards (5-second rule) -->
+<!-- 4 Flat KPI Cards -->
 <section class="kpi-grid mb-4">
   <div class="kpi-card">
-    <div class="kpi-label">Всего заявлений</div>
+    <div class="kpi-label" data-i18n="coord_kpi_total">Всего заявлений</div>
     <div class="kpi-value" id="stat-c-total">--</div>
-    <div class="kpi-delta">реестр ФИТ · 2026–2027</div>
+    <div class="kpi-delta" data-i18n="coord_kpi_total_sub">реестр ФИТ · 2026–2027</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-label">На проверке</div>
+    <div class="kpi-label" data-i18n="coord_kpi_review">На проверке</div>
     <div class="kpi-value" id="stat-c-review" style="color: var(--st-review-ink);">--</div>
-    <div class="kpi-delta">требуют решения куратора</div>
+    <div class="kpi-delta" data-i18n="coord_kpi_review_sub">требуют решения куратора</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-label">Согласовано / В приказе</div>
+    <div class="kpi-label" data-i18n="coord_kpi_done">Согласовано / В приказе</div>
     <div class="kpi-value" id="stat-c-done" style="color: var(--st-approved-ink);">--</div>
-    <div class="kpi-delta font-mono" id="stat-c-breakdown" style="font-size: 12px;">договоры: -- · приказ: --</div>
+    <div class="kpi-delta font-mono" id="stat-c-breakdown" style="font-size: 12px;">--</div>
   </div>
   <div class="kpi-card">
-    <div class="kpi-label">Отклонено / Доработка</div>
+    <div class="kpi-label" data-i18n="coord_kpi_rejected">Отклонено / Доработка</div>
     <div class="kpi-value" id="stat-c-rejected" style="color: var(--st-rejected-ink);">--</div>
-    <div class="kpi-delta">с обязательной причиной US-06</div>
+    <div class="kpi-delta" data-i18n="coord_kpi_rejected_sub">с обязательной причиной US-06</div>
   </div>
 </section>
 
@@ -57,17 +57,17 @@
   <ul class="nav sys-tabs" id="coordTabs" role="tablist">
     <li class="nav-item" role="presentation">
       <button class="nav-link active" id="btn-tab-queue" data-bs-toggle="tab" data-bs-target="#tab-queue" type="button">
-        <i data-lucide="clipboard-list" class="icon-sm"></i> Очередь заявлений
+        <i data-lucide="clipboard-list" class="icon-sm"></i> <span data-i18n="coord_tab_queue">Очередь заявлений</span>
       </button>
     </li>
     <li class="nav-item" role="presentation">
       <button class="nav-link" id="btn-tab-orders" data-bs-toggle="tab" data-bs-target="#tab-orders" type="button" onclick="loadDeanOrders()">
-        <i data-lucide="scroll-text" class="icon-sm"></i> Приказы деканата
+        <i data-lucide="scroll-text" class="icon-sm"></i> <span data-i18n="coord_tab_orders">Приказы деканата</span>
       </button>
     </li>
     <li class="nav-item" role="presentation">
       <button class="nav-link" id="btn-tab-audit" data-bs-toggle="tab" data-bs-target="#tab-audit" type="button" onclick="loadAuditHistory()">
-        <i data-lucide="shield-check" class="icon-sm"></i> Журнал аудита (SEC-02)
+        <i data-lucide="shield-check" class="icon-sm"></i> <span data-i18n="coord_tab_audit">Журнал аудита (SEC-02)</span>
       </button>
     </li>
   </ul>
@@ -81,19 +81,19 @@
       <div class="p-3 border-bottom" style="border-color: var(--border-hairline) !important;">
         <div class="row g-2 align-items-end">
           <div class="col-md-3">
-            <label class="form-label">Статус</label>
+            <label class="form-label" data-i18n="filter_status_label">Статус</label>
             <select id="filter-status" class="form-select" onchange="loadApplications()">
-              <option value="">Все статусы</option>
-              <option value="under_review">На проверке</option>
-              <option value="approved">Согласовано</option>
-              <option value="in_order">В приказе</option>
-              <option value="rejected">Отклонено</option>
+              <option value="" data-i18n="filter_status_all">Все статусы</option>
+              <option value="under_review" data-i18n="st_under_review">На проверке</option>
+              <option value="approved" data-i18n="st_approved">Согласовано</option>
+              <option value="in_order" data-i18n="st_in_order">В приказе</option>
+              <option value="rejected" data-i18n="st_rejected">Отклонено</option>
             </select>
           </div>
           <div class="col-md-2">
-            <label class="form-label">Группа</label>
+            <label class="form-label" data-i18n="filter_group_label">Группа</label>
             <select id="filter-group" class="form-select" onchange="loadApplications()">
-              <option value="">Все группы</option>
+              <option value="" data-i18n="filter_group_all">Все группы</option>
               <option value="АЖ-47">АЖ-47</option>
               <option value="ИС-41">ИС-41</option>
               <option value="ВТиПО-42">ВТиПО-42</option>
@@ -101,31 +101,31 @@
             </select>
           </div>
           <div class="col-md-5">
-            <label class="form-label">Поиск (ФИО, ИИН, компания)</label>
-            <input type="text" id="filter-search" class="form-control" placeholder="Введите фамилию, ИИН или организацию..." oninput="debounce(loadApplications, 280)()">
+            <label class="form-label" data-i18n="filter_search_label">Поиск (ФИО, ИИН, компания)</label>
+            <input type="text" id="filter-search" class="form-control" data-i18n-placeholder="filter_search_ph" placeholder="Введите фамилию, ИИН или организацию..." oninput="debounce(loadApplications, 280)()">
           </div>
           <div class="col-md-2 d-grid">
-            <button class="btn-secondary-sys" style="height: 37px;" onclick="resetFilters()">Сбросить</button>
+            <button class="btn-secondary-sys" style="height: 37px;" onclick="resetFilters()" data-i18n="common_reset">Сбросить</button>
           </div>
         </div>
       </div>
 
-      <!-- Registry Table (Row click -> ContextView Drawer) -->
+      <!-- Registry Table -->
       <div class="table-responsive">
         <table class="data-table">
           <thead>
             <tr>
-              <th>№ Заявки</th>
-              <th>Обучающийся</th>
-              <th>Группа</th>
-              <th>База практики (БИН)</th>
-              <th>Период</th>
-              <th>Статус</th>
-              <th class="text-end">Действия</th>
+              <th data-i18n="th_app_num">№ Заявки</th>
+              <th data-i18n="th_student">Обучающийся</th>
+              <th data-i18n="th_group">Группа</th>
+              <th data-i18n="th_company_bin">База практики (БИН)</th>
+              <th data-i18n="th_period">Период</th>
+              <th data-i18n="th_status">Статус</th>
+              <th class="text-end" data-i18n="th_actions">Действия</th>
             </tr>
           </thead>
           <tbody id="applications-tbody">
-            <tr><td colspan="7" class="text-center py-4 text-ink-muted">Загрузка очереди...</td></tr>
+            <tr><td colspan="7" class="text-center py-4 text-ink-muted" data-i18n="common_loading">Загрузка...</td></tr>
           </tbody>
         </table>
       </div>
@@ -137,26 +137,26 @@
     <section class="panel overflow-hidden">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">Реестр приказов деканата</h2>
-          <p class="panel-sub">Сформированные сводные приказы по факультету информационных технологий</p>
+          <h2 class="panel-title" data-i18n="orders_title">Реестр приказов деканата</h2>
+          <p class="panel-sub" data-i18n="orders_sub">Сформированные сводные приказы по факультету информационных технологий</p>
         </div>
-        <button class="btn-primary-sys" data-bs-toggle="modal" data-bs-target="#orderModal">Новый приказ</button>
+        <button class="btn-primary-sys" data-bs-toggle="modal" data-bs-target="#orderModal" data-i18n="orders_new_btn">Новый приказ</button>
       </div>
       <div class="table-responsive">
         <table class="data-table">
           <thead>
             <tr>
-              <th>Номер</th>
-              <th>Дата</th>
-              <th>Учебный год</th>
-              <th>Факультет</th>
-              <th>Студентов</th>
-              <th>Создан</th>
-              <th class="text-end">Документ</th>
+              <th data-i18n="orders_th_num">Номер</th>
+              <th data-i18n="orders_th_date">Дата</th>
+              <th data-i18n="orders_th_year">Учебный год</th>
+              <th data-i18n="orders_th_fac">Факультет</th>
+              <th data-i18n="orders_th_count">Студентов</th>
+              <th data-i18n="orders_th_created">Создан</th>
+              <th class="text-end" data-i18n="orders_th_doc">Документ</th>
             </tr>
           </thead>
           <tbody id="orders-tbody">
-            <tr><td colspan="7" class="text-center py-4 text-ink-muted">Загрузка...</td></tr>
+            <tr><td colspan="7" class="text-center py-4 text-ink-muted" data-i18n="common_loading">Загрузка...</td></tr>
           </tbody>
         </table>
       </div>
@@ -168,8 +168,8 @@
     <section class="panel overflow-hidden">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">Журнал аудита переходов (SEC-02)</h2>
-          <p class="panel-sub">Неизменяемая история всех согласований с фиксацией инициатора и IP-адреса</p>
+          <h2 class="panel-title" data-i18n="audit_title">Журнал аудита переходов (SEC-02)</h2>
+          <p class="panel-sub" data-i18n="audit_sub">Неизменяемая история всех согласований с фиксацией инициатора и IP-адреса</p>
         </div>
         <span class="font-mono text-ink-muted" style="font-size: 11.5px;">Read-Only</span>
       </div>
@@ -178,16 +178,16 @@
           <thead>
             <tr>
               <th>ID</th>
-              <th>Время</th>
-              <th>Заявление</th>
-              <th>Переход</th>
-              <th>Инициатор</th>
-              <th>IP-адрес</th>
-              <th>Комментарий</th>
+              <th data-i18n="audit_th_time">Время</th>
+              <th data-i18n="audit_th_app">Заявление</th>
+              <th data-i18n="audit_th_trans">Переход</th>
+              <th data-i18n="audit_th_actor">Инициатор</th>
+              <th data-i18n="audit_th_ip">IP-адрес</th>
+              <th data-i18n="audit_th_comment">Комментарий</th>
             </tr>
           </thead>
           <tbody id="audit-tbody">
-            <tr><td colspan="7" class="text-center py-4 text-ink-muted">Загрузка...</td></tr>
+            <tr><td colspan="7" class="text-center py-4 text-ink-muted" data-i18n="common_loading">Загрузка...</td></tr>
           </tbody>
         </table>
       </div>
@@ -200,20 +200,20 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title fw-semibold" style="font-size: 15px;">Отклонение / возврат на доработку (US-06)</h5>
+        <h5 class="modal-title fw-semibold" style="font-size: 15px;" data-i18n="reject_modal_title">Отклонение / возврат на доработку (US-06)</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body p-4">
         <form id="reject-form" onsubmit="handleRejectSubmit(event)">
           <input type="hidden" id="reject-app-id">
           <div class="mb-3">
-            <label class="form-label">Причина отклонения <span class="text-danger">*</span></label>
-            <textarea id="reject-reason" class="form-control" rows="3" placeholder="Укажите основание возврата..." minlength="5" required></textarea>
-            <div class="form-text small">Отобразится студенту в трекере и сохранится в журнале аудита SEC-02.</div>
+            <label class="form-label"><span data-i18n="reject_modal_label">Причина отклонения</span> <span class="text-danger">*</span></label>
+            <textarea id="reject-reason" class="form-control" rows="3" data-i18n-placeholder="reject_modal_ph" placeholder="Укажите основание возврата..." minlength="5" required></textarea>
+            <div class="form-text small" data-i18n="reject_modal_hint">Отобразится студенту в трекере и сохранится в журнале аудита SEC-02.</div>
           </div>
           <div class="d-flex justify-content-end gap-2">
-            <button type="button" class="btn-secondary-sys" data-bs-dismiss="modal">Отмена</button>
-            <button type="submit" class="btn-danger-sys">Подтвердить отклонение</button>
+            <button type="button" class="btn-secondary-sys" data-bs-dismiss="modal" data-i18n="common_cancel">Отмена</button>
+            <button type="submit" class="btn-danger-sys" data-i18n="reject_modal_btn">Подтвердить отклонение</button>
           </div>
         </form>
       </div>
@@ -226,28 +226,28 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title fw-semibold" style="font-size: 15px;">Сводный приказ деканата (DOCX)</h5>
+        <h5 class="modal-title fw-semibold" style="font-size: 15px;" data-i18n="order_modal_title">Сводный приказ деканата (DOCX)</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body p-4">
-        <p class="small text-ink-secondary mb-3">
+        <p class="small text-ink-secondary mb-3" data-i18n="order_modal_desc">
           Согласованные студенты ФИТ ЕНУ будут автоматически сгруппированы по базам практики в алфавитном порядке.
         </p>
         <form id="order-form" onsubmit="handleOrderGenerate(event)">
           <div class="mb-3">
-            <label class="form-label">Номер приказа</label>
+            <label class="form-label" data-i18n="order_modal_num">Номер приказа</label>
             <input type="text" id="order_number" class="form-control font-mono" value="№ 142-П" required>
           </div>
           <div class="mb-3">
-            <label class="form-label">Дата приказа</label>
+            <label class="form-label" data-i18n="order_modal_date">Дата приказа</label>
             <input type="text" id="order_date" class="form-control font-mono" value="25.05.2026" required>
           </div>
           <div class="mb-3">
-            <label class="form-label">Учебный год</label>
+            <label class="form-label" data-i18n="order_modal_year">Учебный год</label>
             <input type="text" id="academic_year" class="form-control font-mono" value="2026-2027" required>
           </div>
           <div class="d-grid mt-4">
-            <button type="submit" id="order-submit-btn" class="btn-primary-sys">Сгенерировать DOCX приказ</button>
+            <button type="submit" id="order-submit-btn" class="btn-primary-sys" data-i18n="order_modal_btn">Сгенерировать DOCX приказ</button>
           </div>
         </form>
       </div>
@@ -260,11 +260,11 @@
   <div class="modal-dialog modal-dialog-centered modal-lg">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title fw-semibold" style="font-size: 15px;">Приказ сформирован · Нераспределенные студенты</h5>
+        <h5 class="modal-title fw-semibold" style="font-size: 15px;" data-i18n="unassigned_modal_title">Приказ сформирован · Нераспределенные студенты</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body p-4">
-        <p class="small text-ink-secondary mb-3">
+        <p class="small text-ink-secondary mb-3" data-i18n="unassigned_modal_desc">
           Следующие обучающиеся не вошли в приказ, так как не имеют согласованной базы практики:
         </p>
         <div class="p-3" style="background: var(--bg-surface-subtle); border: 1px solid var(--border-hairline); border-radius: 6px; max-height: 240px; overflow-y: auto;">
@@ -272,7 +272,7 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn-primary-sys" data-bs-dismiss="modal">Понятно</button>
+        <button type="button" class="btn-primary-sys" data-bs-dismiss="modal" data-i18n="common_ok">Понятно</button>
       </div>
     </div>
   </div>
@@ -282,6 +282,10 @@
 {% block scripts %}
 <script>
 let allApplications = [];
+let coordStatsCache = null;
+let ordersCache = [];
+let auditAppsCache = [];
+let activeCoordDrawerId = null;
 
 function activateTabFromHash() {
   const hash = window.location.hash;
@@ -308,6 +312,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
 window.addEventListener("hashchange", activateTabFromHash);
 
+window.addEventListener("languagechange", () => {
+  if (coordStatsCache) renderCoordStats(coordStatsCache);
+  renderApplicationsTable(allApplications);
+  if (ordersCache.length) renderDeanOrders(ordersCache);
+  if (auditAppsCache.length) renderAuditHistory(auditAppsCache);
+  const drawer = document.getElementById("context-drawer");
+  if (drawer && drawer.classList.contains("open") && activeCoordDrawerId) {
+    openCoordDrawer(activeCoordDrawerId);
+  }
+});
+
 function debounce(func, wait) {
   let timeout;
   return function executedFunction(...args) {
@@ -317,16 +332,23 @@ function debounce(func, wait) {
   };
 }
 
+function renderCoordStats(data) {
+  document.getElementById("stat-c-total").textContent = data.total_applications;
+  document.getElementById("stat-c-review").textContent = data.under_review_count;
+  document.getElementById("stat-c-done").textContent = (data.approved_count || 0) + (data.in_order_count || 0);
+  document.getElementById("stat-c-breakdown").textContent = t("coord_kpi_breakdown", {
+    a: data.approved_count,
+    o: data.in_order_count,
+  });
+  document.getElementById("stat-c-rejected").textContent = data.rejected_count;
+}
+
 async function loadStats() {
   try {
     const res = await fetch("/api/v1/stats");
     if (res.ok) {
-      const data = await res.json();
-      document.getElementById("stat-c-total").textContent = data.total_applications;
-      document.getElementById("stat-c-review").textContent = data.under_review_count;
-      document.getElementById("stat-c-done").textContent = (data.approved_count || 0) + (data.in_order_count || 0);
-      document.getElementById("stat-c-breakdown").textContent = `договоры: ${data.approved_count} · приказ: ${data.in_order_count}`;
-      document.getElementById("stat-c-rejected").textContent = data.rejected_count;
+      coordStatsCache = await res.json();
+      renderCoordStats(coordStatsCache);
     }
   } catch (err) {
     console.error("Stats error:", err);
@@ -351,13 +373,14 @@ async function loadApplications() {
       renderApplicationsTable(allApplications);
     }
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-danger">Ошибка загрузки очереди</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-danger">Error</td></tr>`;
   }
 }
 
 function openCoordDrawer(appId) {
   const app = allApplications.find(a => a.id === appId);
   if (!app) return;
+  activeCoordDrawerId = appId;
 
   const hasDoc = app.status === "approved" || app.status === "in_order";
   const logs = (app.audit_logs || []).slice().reverse();
@@ -366,29 +389,29 @@ function openCoordDrawer(appId) {
         <div class="kv-row" style="align-items: flex-start;">
           <div>
             <div style="font-size: 12.5px; font-weight: 500;">${getStatusLabelRu(l.new_status)}</div>
-            <div class="text-ink-muted" style="font-size: 11.5px;">${l.changed_by} · ${l.comment || "Переход статуса"}</div>
+            <div class="text-ink-muted" style="font-size: 11.5px;">${l.changed_by} · ${l.comment || t("drawer_status_transition")}</div>
           </div>
           <span class="font-mono text-ink-muted" style="font-size: 11px;">${new Date(l.created_at).toLocaleDateString()}</span>
         </div>
       `).join("")
-    : `<div class="text-ink-muted" style="font-size: 12.5px;">Записей аудита нет.</div>`;
+    : `<div class="text-ink-muted" style="font-size: 12.5px;">${t("drawer_audit_empty")}</div>`;
 
   const bodyHtml = `
     <div class="mb-3">
       <span class="status-chip badge-status-${app.status}">${getStatusLabelRu(app.status)}</span>
     </div>
     <div class="mb-4">
-      <div class="kv-row"><span class="kv-key">Обучающийся</span><span class="kv-val">${app.student.full_name}</span></div>
-      <div class="kv-row"><span class="kv-key">ИИН</span><span class="kv-val font-mono">${app.student.iin}</span></div>
-      <div class="kv-row"><span class="kv-key">Группа</span><span class="kv-val font-mono">${app.student.group_code}</span></div>
-      <div class="kv-row"><span class="kv-key">База практики</span><span class="kv-val">${app.company.name}</span></div>
-      <div class="kv-row"><span class="kv-key">БИН КГД РК</span><span class="kv-val font-mono">${app.company.bin}</span></div>
-      <div class="kv-row"><span class="kv-key">Период</span><span class="kv-val font-mono">${app.start_date} — ${app.end_date}</span></div>
-      <div class="kv-row"><span class="kv-key">Ментор</span><span class="kv-val">${app.mentor_fullname || "—"}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_student")}</span><span class="kv-val">${app.student.full_name}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_iin")}</span><span class="kv-val font-mono">${app.student.iin}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_group")}</span><span class="kv-val font-mono">${app.student.group_code}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_company")}</span><span class="kv-val">${app.company.name}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_bin")}</span><span class="kv-val font-mono">${app.company.bin}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_period")}</span><span class="kv-val font-mono">${app.start_date} — ${app.end_date}</span></div>
+      <div class="kv-row"><span class="kv-key">${t("drawer_mentor")}</span><span class="kv-val">${app.mentor_fullname || "—"}</span></div>
     </div>
-    ${app.rejection_reason ? `<div class="notice-danger mb-4"><strong>Причина отклонения:</strong> ${app.rejection_reason}</div>` : ""}
+    ${app.rejection_reason ? `<div class="notice-danger mb-4"><strong>${t("drawer_rejection_label")}</strong> ${app.rejection_reason}</div>` : ""}
     <div>
-      <div class="text-ink-muted mb-2" style="font-size: 11.5px; font-weight: 500; text-transform: uppercase;">Аудит переходов (SEC-02)</div>
+      <div class="text-ink-muted mb-2" style="font-size: 11.5px; font-weight: 500; text-transform: uppercase;">${t("drawer_audit_title")}</div>
       ${auditHtml}
     </div>
   `;
@@ -397,19 +420,19 @@ function openCoordDrawer(appId) {
   if (app.status === "under_review") {
     footHtml += `
       <button type="button" class="btn-primary-sys" onclick="changeStatus(${app.id}, 'approved'); closeContextDrawer();">
-        <i data-lucide="check" class="icon-sm"></i> Одобрить
+        <i data-lucide="check" class="icon-sm"></i> ${t("common_approve")}
       </button>
       <button type="button" class="btn-danger-sys" onclick="closeContextDrawer(); openRejectModal(${app.id});">
-        На доработку
+        ${t("common_rework")}
       </button>
     `;
   }
   if (hasDoc) {
-    footHtml += `<a href="/api/v1/applications/${app.id}/download-docx" class="btn-secondary-sys"><i data-lucide="file-down" class="icon-sm"></i> Договор DOCX</a>`;
+    footHtml += `<a href="/api/v1/applications/${app.id}/download-docx" class="btn-secondary-sys"><i data-lucide="file-down" class="icon-sm"></i> ${t("common_docx")}</a>`;
   }
   footHtml += `
     <button type="button" class="btn-secondary-sys" onclick="copyMentorApprovalLink('${app.application_number}', '${app.student.iin}')">
-      <i data-lucide="link" class="icon-sm"></i> Ссылка ментору (Zero-Login)
+      <i data-lucide="link" class="icon-sm"></i> ${t("common_mentor_link_zero")}
     </button>
   `;
 
@@ -424,7 +447,7 @@ function openCoordDrawer(appId) {
 function renderApplicationsTable(apps) {
   const tbody = document.getElementById("applications-tbody");
   if (!apps.length) {
-    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-ink-muted">Заявления не найдены</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-ink-muted">${t("coord_empty_queue")}</td></tr>`;
     return;
   }
 
@@ -432,16 +455,16 @@ function renderApplicationsTable(apps) {
     const stBadge = `<span class="status-chip badge-status-${app.status}">${getStatusLabelRu(app.status)}</span>`;
     const hasDoc = app.status === "approved" || app.status === "in_order";
     const docxBtn = hasDoc
-      ? `<a href="/api/v1/applications/${app.id}/download-docx" class="icon-btn" onclick="event.stopPropagation()" title="Скачать договор DOCX"><i data-lucide="file-down" class="icon-sm"></i></a>`
+      ? `<a href="/api/v1/applications/${app.id}/download-docx" class="icon-btn" onclick="event.stopPropagation()" title="${t("common_download_docx")}"><i data-lucide="file-down" class="icon-sm"></i></a>`
       : '';
 
     let actions = '';
     if (app.status === 'under_review') {
       actions = `
         <button class="btn-primary-sys" style="padding: 4px 10px; font-size: 12px;" onclick="event.stopPropagation(); changeStatus(${app.id}, 'approved')">
-          Одобрить
+          ${t("common_approve")}
         </button>
-        <button class="btn-danger-sys" style="padding: 4px 8px; font-size: 12px;" onclick="event.stopPropagation(); openRejectModal(${app.id})" title="Отклонить">
+        <button class="btn-danger-sys" style="padding: 4px 8px; font-size: 12px;" onclick="event.stopPropagation(); openRejectModal(${app.id})" title="${t("common_rework")}">
           <i data-lucide="x" class="icon-sm"></i>
         </button>
       `;
@@ -457,7 +480,7 @@ function renderApplicationsTable(apps) {
         <td class="font-mono">${app.student.group_code}</td>
         <td>
           <div>${app.company.name}</div>
-          <div class="font-mono text-ink-muted" style="font-size: 11.5px;">БИН ${app.company.bin}</div>
+          <div class="font-mono text-ink-muted" style="font-size: 11.5px;">${t("common_bin_prefix")} ${app.company.bin}</div>
         </td>
         <td class="font-mono text-ink-secondary text-nowrap" style="font-size: 12px;">${app.start_date}<br><span class="text-ink-muted">${app.end_date}</span></td>
         <td>${stBadge}</td>
@@ -465,7 +488,7 @@ function renderApplicationsTable(apps) {
           <div class="d-inline-flex align-items-center gap-1">
             ${actions}
             ${docxBtn}
-            <button type="button" class="icon-btn" onclick="event.stopPropagation(); copyMentorApprovalLink('${app.application_number}', '${app.student.iin}')" title="Ссылка подтверждения для ментора">
+            <button type="button" class="icon-btn" onclick="event.stopPropagation(); copyMentorApprovalLink('${app.application_number}', '${app.student.iin}')" title="${t("common_mentor_link")}">
               <i data-lucide="link" class="icon-sm"></i>
             </button>
           </div>
@@ -491,16 +514,16 @@ async function changeStatus(appId, newStatus) {
       body: JSON.stringify({ new_status: newStatus, comment: "Согласовано координатором" }),
     });
     if (res.ok) {
-      showToast("Статус заявления обновлен", "success");
+      showToast(t("toast_status_updated"), "success");
       loadStats();
       loadApplications();
       if (typeof loadShellBadges === "function") loadShellBadges();
     } else {
       const err = await res.json();
-      showToast(err.detail || "Ошибка смены статуса", "error");
+      showToast(err.detail || "Error", "error");
     }
   } catch (err) {
-    showToast("Сбой сети", "error");
+    showToast("Network error", "error");
   }
 }
 
@@ -522,17 +545,17 @@ async function handleRejectSubmit(e) {
       body: JSON.stringify({ new_status: "rejected", rejection_reason: reason }),
     });
     if (res.ok) {
-      showToast("Заявление отклонено с фиксацией причины", "warning");
+      showToast(t("toast_rejected"), "warning");
       bootstrap.Modal.getInstance(document.getElementById("rejectModal")).hide();
       loadStats();
       loadApplications();
       if (typeof loadShellBadges === "function") loadShellBadges();
     } else {
       const err = await res.json();
-      showToast(err.detail || "Ошибка", "error");
+      showToast(err.detail || "Error", "error");
     }
   } catch (err) {
-    showToast("Сбой сети", "error");
+    showToast("Network error", "error");
   }
 }
 
@@ -540,7 +563,7 @@ async function handleOrderGenerate(e) {
   e.preventDefault();
   const btn = document.getElementById("order-submit-btn");
   btn.disabled = true;
-  btn.textContent = "Генерация приказа...";
+  btn.textContent = t("order_modal_gen");
 
   const payload = {
     order_number: document.getElementById("order_number").value.trim(),
@@ -558,7 +581,7 @@ async function handleOrderGenerate(e) {
     if (res.ok) {
       const data = await res.json();
       bootstrap.Modal.getInstance(document.getElementById("orderModal")).hide();
-      showToast(`Приказ ${data.order_number} сформирован (${data.total_students} студентов)`, "success");
+      showToast(`${data.order_number} (${data.total_students} ${t("common_students_short")})`, "success");
       window.location.href = `/api/v1/orders/${data.id}/download`;
 
       if (data.unassigned_students && data.unassigned_students.length > 0) {
@@ -571,14 +594,35 @@ async function handleOrderGenerate(e) {
       loadApplications();
     } else {
       const err = await res.json();
-      showToast(err.detail || "Ошибка генерации приказа", "error");
+      showToast(err.detail || "Error", "error");
     }
   } catch (err) {
-    showToast("Сбой сети при генерации приказа", "error");
+    showToast("Network error", "error");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Сгенерировать DOCX приказ";
+    btn.textContent = t("order_modal_btn");
   }
+}
+
+function renderDeanOrders(orders) {
+  const tbody = document.getElementById("orders-tbody");
+  if (!orders.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-ink-muted">${t("orders_empty")}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = orders.map(o => `
+    <tr>
+      <td class="font-mono" style="color: var(--accent-primary); font-weight: 500;">${o.order_number}</td>
+      <td class="font-mono">${o.order_date}</td>
+      <td class="font-mono">${o.academic_year}</td>
+      <td>${o.faculty}</td>
+      <td class="font-mono">${o.total_students} ${t("common_students_short")}</td>
+      <td class="font-mono text-ink-muted" style="font-size: 12px;">${new Date(o.created_at).toLocaleDateString()}</td>
+      <td class="text-end">
+        <a href="/api/v1/orders/${o.id}/download" class="btn-secondary-sys" style="padding: 4px 10px; font-size: 12px;">${t("common_download_short")}</a>
+      </td>
+    </tr>
+  `).join('');
 }
 
 async function loadDeanOrders() {
@@ -586,28 +630,43 @@ async function loadDeanOrders() {
   try {
     const res = await fetch("/api/v1/orders");
     if (res.ok) {
-      const orders = await res.json();
-      if (!orders.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-ink-muted">Приказы еще не формировались</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = orders.map(o => `
-        <tr>
-          <td class="font-mono" style="color: var(--accent-primary); font-weight: 500;">${o.order_number}</td>
-          <td class="font-mono">${o.order_date}</td>
-          <td class="font-mono">${o.academic_year}</td>
-          <td>${o.faculty}</td>
-          <td class="font-mono">${o.total_students} студ.</td>
-          <td class="font-mono text-ink-muted" style="font-size: 12px;">${new Date(o.created_at).toLocaleDateString()}</td>
-          <td class="text-end">
-            <a href="/api/v1/orders/${o.id}/download" class="btn-secondary-sys" style="padding: 4px 10px; font-size: 12px;">Скачать DOCX</a>
-          </td>
-        </tr>
-      `).join('');
+      ordersCache = await res.json();
+      renderDeanOrders(ordersCache);
     }
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-danger">Ошибка загрузки</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-danger">Error</td></tr>`;
   }
+}
+
+function renderAuditHistory(apps) {
+  const tbody = document.getElementById("audit-tbody");
+  let allLogs = [];
+  apps.forEach(a => {
+    if (a.audit_logs && a.audit_logs.length) {
+      a.audit_logs.forEach(l => allLogs.push({ ...l, app_number: a.application_number }));
+    }
+  });
+  allLogs.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+  if (!allLogs.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-ink-muted">${t("audit_empty")}</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = allLogs.map(l => `
+    <tr>
+      <td class="font-mono text-ink-muted" style="font-size: 12px;">#${l.id}</td>
+      <td class="font-mono text-ink-secondary text-nowrap" style="font-size: 12px;">${new Date(l.created_at).toLocaleString()}</td>
+      <td class="font-mono" style="color: var(--accent-primary); font-weight: 500;">${l.app_number}</td>
+      <td class="text-nowrap">
+        <span class="font-mono text-ink-muted" style="font-size: 12px;">${l.old_status ? getStatusLabelRu(l.old_status) : t("common_new")} &rarr;</span>
+        <span class="status-chip badge-status-${l.new_status} ms-1">${getStatusLabelRu(l.new_status)}</span>
+      </td>
+      <td style="font-size: 12.5px;">${l.changed_by}</td>
+      <td class="font-mono text-ink-muted" style="font-size: 12px;">${l.ip_address}</td>
+      <td class="text-ink-secondary" style="font-size: 12.5px;">${l.comment || '&mdash;'}</td>
+    </tr>
+  `).join('');
 }
 
 async function loadAuditHistory() {
@@ -615,37 +674,11 @@ async function loadAuditHistory() {
   try {
     const res = await fetch("/api/v1/applications");
     if (res.ok) {
-      const apps = await res.json();
-      let allLogs = [];
-      apps.forEach(a => {
-        if (a.audit_logs && a.audit_logs.length) {
-          a.audit_logs.forEach(l => allLogs.push({ ...l, app_number: a.application_number }));
-        }
-      });
-      allLogs.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-
-      if (!allLogs.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-ink-muted">Журнал аудита пуст</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = allLogs.map(l => `
-        <tr>
-          <td class="font-mono text-ink-muted" style="font-size: 12px;">#${l.id}</td>
-          <td class="font-mono text-ink-secondary text-nowrap" style="font-size: 12px;">${new Date(l.created_at).toLocaleString()}</td>
-          <td class="font-mono" style="color: var(--accent-primary); font-weight: 500;">${l.app_number}</td>
-          <td class="text-nowrap">
-            <span class="font-mono text-ink-muted" style="font-size: 12px;">${l.old_status || 'новый'} &rarr;</span>
-            <span class="status-chip badge-status-${l.new_status} ms-1">${getStatusLabelRu(l.new_status)}</span>
-          </td>
-          <td style="font-size: 12.5px;">${l.changed_by}</td>
-          <td class="font-mono text-ink-muted" style="font-size: 12px;">${l.ip_address}</td>
-          <td class="text-ink-secondary" style="font-size: 12.5px;">${l.comment || '&mdash;'}</td>
-        </tr>
-      `).join('');
+      auditAppsCache = await res.json();
+      renderAuditHistory(auditAppsCache);
     }
   } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-danger">Ошибка загрузки аудита</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-danger">Error</td></tr>`;
   }
 }
 </script>

@@ -7,15 +7,15 @@
 <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
   <div>
     <div class="text-ink-muted mb-1" style="font-size: 12px;">
-      <a href="/">Обзор</a> <span class="mx-1">/</span> Базы практики
+      <a href="/" data-i18n="crumb_home">Обзор</a> <span class="mx-1">/</span> <span data-i18n="comp_crumb">Базы практики</span>
     </div>
-    <h1 class="mb-1" style="font-size: 22px; font-weight: 600;">Аккредитованные базы практики ФИТ ЕНУ</h1>
-    <div class="text-ink-muted" style="font-size: 13px;">
+    <h1 class="mb-1" style="font-size: 22px; font-weight: 600;" data-i18n="comp_title">Аккредитованные базы практики ФИТ ЕНУ</h1>
+    <div class="text-ink-muted" style="font-size: 13px;" data-i18n="comp_sub">
       Реестр организаций-партнеров с верифицированным БИН по алгоритму КГД МФ РК
     </div>
   </div>
   <button class="btn-primary-sys" data-bs-toggle="modal" data-bs-target="#addCompanyModal">
-    <i data-lucide="plus" class="icon-sm"></i> Добавить организацию
+    <i data-lucide="plus" class="icon-sm"></i> <span data-i18n="comp_add_btn">Добавить организацию</span>
   </button>
 </div>
 
@@ -23,12 +23,12 @@
 <section class="panel p-3 mb-4">
   <div class="row g-2 align-items-center">
     <div class="col-md-8">
-      <input type="text" id="search-company" class="form-control" placeholder="Поиск по названию компании или 12-значному БИН..." oninput="debounce(loadCompanies, 250)()">
+      <input type="text" id="search-company" class="form-control" data-i18n-placeholder="comp_search_ph" placeholder="Поиск по названию компании или 12-значному БИН..." oninput="debounce(loadCompanies, 250)()">
     </div>
     <div class="col-md-4">
       <select id="filter-partner" class="form-select" onchange="loadCompanies()">
-        <option value="true" selected>Только партнеры кафедры</option>
-        <option value="false">Все организации реестра</option>
+        <option value="true" selected data-i18n="comp_filter_partners">Только партнеры кафедры</option>
+        <option value="false" data-i18n="comp_filter_all">Все организации реестра</option>
       </select>
     </div>
   </div>
@@ -36,7 +36,7 @@
 
 <!-- Companies Grid -->
 <div class="row g-3" id="companies-grid">
-  <div class="col-12 text-center py-5 text-ink-muted">Загрузка реестра организаций...</div>
+  <div class="col-12 text-center py-5 text-ink-muted" data-i18n="common_loading">Загрузка...</div>
 </div>
 
 <!-- Modal: Add Company -->
@@ -44,23 +44,23 @@
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title fw-semibold" style="font-size: 15px;">Регистрация базы практики</h5>
+        <h5 class="modal-title fw-semibold" style="font-size: 15px;" data-i18n="comp_modal_title">Регистрация базы практики</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body p-4">
         <form id="add-company-form" onsubmit="handleAddCompany(event)">
           <div class="mb-3">
-            <label class="form-label">БИН организации (12 цифр) <span class="text-danger">*</span></label>
+            <label class="form-label"><span data-i18n="comp_modal_bin">БИН организации (12 цифр)</span> <span class="text-danger">*</span></label>
             <input type="text" id="new_bin" class="form-control font-mono" maxlength="12" pattern="\d{12}" placeholder="180540018590" onblur="checkNewBin(this)" oninput="if(this.value.length===12) checkNewBin(this);" required>
             <div id="new-bin-feedback" class="form-text small"></div>
           </div>
           <div class="mb-3">
-            <label class="form-label">Полное наименование <span class="text-danger">*</span></label>
+            <label class="form-label"><span data-i18n="comp_modal_name">Полное наименование</span> <span class="text-danger">*</span></label>
             <input type="text" id="new_name" class="form-control" placeholder="ТОО «Astana Tech Solutions»" required>
           </div>
           <div class="row g-2 mb-3">
             <div class="col-4">
-              <label class="form-label">Форма</label>
+              <label class="form-label" data-i18n="comp_modal_form">Форма</label>
               <select id="new_legal_form" class="form-select">
                 <option value="ТОО">ТОО</option>
                 <option value="АО">АО</option>
@@ -69,20 +69,20 @@
               </select>
             </div>
             <div class="col-8">
-              <label class="form-label">Юридический адрес</label>
+              <label class="form-label" data-i18n="comp_modal_addr">Юридический адрес</label>
               <input type="text" id="new_address" class="form-control" value="г. Астана" required>
             </div>
           </div>
           <div class="mb-3">
-            <label class="form-label">Контактное лицо (HR / Ментор)</label>
-            <input type="text" id="new_contact_person" class="form-control" placeholder="ФИО контактного лица">
+            <label class="form-label" data-i18n="comp_modal_person">Контактное лицо (HR / Ментор)</label>
+            <input type="text" id="new_contact_person" class="form-control" data-i18n-placeholder="comp_modal_person_ph" placeholder="ФИО контактного лица">
           </div>
           <div class="mb-4">
-            <label class="form-label">Контактный телефон</label>
+            <label class="form-label" data-i18n="comp_modal_phone">Контактный телефон</label>
             <input type="text" id="new_contact_phone" class="form-control font-mono" placeholder="+7 (7172) ...">
           </div>
           <div class="d-grid">
-            <button type="submit" id="add-company-btn" class="btn-primary-sys">Зарегистрировать компанию</button>
+            <button type="submit" id="add-company-btn" class="btn-primary-sys" data-i18n="comp_modal_btn">Зарегистрировать компанию</button>
           </div>
         </form>
       </div>
@@ -93,8 +93,14 @@
 
 {% block scripts %}
 <script>
+let companiesCache = [];
+
 document.addEventListener("DOMContentLoaded", () => {
   loadCompanies();
+});
+
+window.addEventListener("languagechange", () => {
+  renderCompanies(companiesCache);
 });
 
 function debounce(func, wait) {
@@ -109,9 +115,54 @@ function debounce(func, wait) {
 function copyBin(bin) {
   if (navigator.clipboard) {
     navigator.clipboard.writeText(bin).then(() => {
-      showToast(`БИН ${bin} скопирован`, "success");
+      showToast(t("toast_bin_copied", { bin }), "success");
     });
   }
+}
+
+function renderCompanies(companies) {
+  const grid = document.getElementById("companies-grid");
+  if (!companies.length) {
+    grid.innerHTML = `<div class="col-12 text-center py-5 text-ink-muted">${t("comp_empty")}</div>`;
+    return;
+  }
+  grid.innerHTML = companies.map(c => `
+    <div class="col-md-6 col-xl-4">
+      <div class="panel h-100 p-4 d-flex flex-column">
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+          <span class="font-mono text-ink-muted" style="font-size: 11.5px; padding: 2px 7px; border: 1px solid var(--border-hairline); border-radius: 4px;">
+            ${c.legal_form || 'ТОО'}
+          </span>
+          <span class="status-chip badge-status-approved" style="font-size: 11px;">${t("common_bin_verified")}</span>
+        </div>
+
+        <h2 class="h6 fw-semibold text-ink-primary mb-2">${c.name}</h2>
+
+        <div class="mb-3">
+          <button type="button" class="bin-copy-btn" onclick="copyBin('${c.bin}')" title="${t("common_bin_prefix")}">
+            <span>${t("common_bin_prefix")} ${c.bin}</span>
+            <i data-lucide="copy" class="icon-sm"></i>
+          </button>
+        </div>
+
+        <div class="text-ink-secondary d-flex flex-column gap-1 mb-4" style="font-size: 12.5px;">
+          <div class="d-flex align-items-start gap-2">
+            <i data-lucide="map-pin" class="icon-sm text-ink-muted mt-1"></i>
+            <span>${c.address || 'Астана'}</span>
+          </div>
+          ${c.contact_person ? `<div class="d-flex align-items-start gap-2"><i data-lucide="user" class="icon-sm text-ink-muted mt-1"></i><span>${c.contact_person}</span></div>` : ''}
+          ${c.contact_phone ? `<div class="d-flex align-items-start gap-2"><i data-lucide="phone" class="icon-sm text-ink-muted mt-1"></i><span class="font-mono">${c.contact_phone}</span></div>` : ''}
+        </div>
+
+        <div class="mt-auto pt-3 border-top" style="border-color: var(--border-hairline) !important;">
+          <a href="/apply?company_bin=${encodeURIComponent(c.bin)}" class="btn-secondary-sys w-100">
+            ${t("comp_apply_btn")}
+          </a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  refreshIcons();
 }
 
 async function loadCompanies() {
@@ -125,51 +176,11 @@ async function loadCompanies() {
   try {
     const res = await fetch(url);
     if (res.ok) {
-      const companies = await res.json();
-      if (!companies.length) {
-        grid.innerHTML = `<div class="col-12 text-center py-5 text-ink-muted">Организации не найдены</div>`;
-        return;
-      }
-      grid.innerHTML = companies.map(c => `
-        <div class="col-md-6 col-xl-4">
-          <div class="panel h-100 p-4 d-flex flex-column">
-            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-              <span class="font-mono text-ink-muted" style="font-size: 11.5px; padding: 2px 7px; border: 1px solid var(--border-hairline); border-radius: 4px;">
-                ${c.legal_form || 'ТОО'}
-              </span>
-              <span class="status-chip badge-status-approved" style="font-size: 11px;">БИН КГД РК</span>
-            </div>
-
-            <h2 class="h6 fw-semibold text-ink-primary mb-2">${c.name}</h2>
-
-            <div class="mb-3">
-              <button type="button" class="bin-copy-btn" onclick="copyBin('${c.bin}')" title="Скопировать БИН">
-                <span>БИН ${c.bin}</span>
-                <i data-lucide="copy" class="icon-sm"></i>
-              </button>
-            </div>
-
-            <div class="text-ink-secondary d-flex flex-column gap-1 mb-4" style="font-size: 12.5px;">
-              <div class="d-flex align-items-start gap-2">
-                <i data-lucide="map-pin" class="icon-sm text-ink-muted mt-1"></i>
-                <span>${c.address || 'г. Астана'}</span>
-              </div>
-              ${c.contact_person ? `<div class="d-flex align-items-start gap-2"><i data-lucide="user" class="icon-sm text-ink-muted mt-1"></i><span>${c.contact_person}</span></div>` : ''}
-              ${c.contact_phone ? `<div class="d-flex align-items-start gap-2"><i data-lucide="phone" class="icon-sm text-ink-muted mt-1"></i><span class="font-mono">${c.contact_phone}</span></div>` : ''}
-            </div>
-
-            <div class="mt-auto pt-3 border-top" style="border-color: var(--border-hairline) !important;">
-              <a href="/apply?company_bin=${encodeURIComponent(c.bin)}" class="btn-secondary-sys w-100">
-                Подать в эту организацию
-              </a>
-            </div>
-          </div>
-        </div>
-      `).join('');
-      refreshIcons();
+      companiesCache = await res.json();
+      renderCompanies(companiesCache);
     }
   } catch (err) {
-    grid.innerHTML = `<div class="col-12 text-center py-5 text-danger">Ошибка загрузки справочника</div>`;
+    grid.innerHTML = `<div class="col-12 text-center py-5 text-danger">Error</div>`;
   }
 }
 
@@ -196,7 +207,7 @@ async function handleAddCompany(e) {
   e.preventDefault();
   const btn = document.getElementById("add-company-btn");
   btn.disabled = true;
-  btn.textContent = "Проверка...";
+  btn.textContent = t("comp_modal_checking");
 
   const payload = {
     bin: document.getElementById("new_bin").value.trim(),
@@ -216,20 +227,20 @@ async function handleAddCompany(e) {
     });
 
     if (res.ok) {
-      showToast(`Компания ${payload.name} зарегистрирована`, "success");
+      showToast(t("toast_company_added", { name: payload.name }), "success");
       bootstrap.Modal.getInstance(document.getElementById("addCompanyModal")).hide();
       document.getElementById("add-company-form").reset();
       loadCompanies();
       if (typeof loadShellBadges === "function") loadShellBadges();
     } else {
       const err = await res.json();
-      showToast(err.detail || "Ошибка добавления", "error");
+      showToast(err.detail || "Error", "error");
     }
   } catch (err) {
-    showToast("Сбой соединения", "error");
+    showToast("Network error", "error");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Зарегистрировать компанию";
+    btn.textContent = t("comp_modal_btn");
   }
 }
 </script>
