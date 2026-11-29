@@ -4,67 +4,85 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Практика-Трекер | ФИТ ЕНУ имени Л.Н. Гумилева (Астана){% endblock %}</title>
+  <!-- Modern Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- Bootstrap 5.3 CSS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <!-- Custom Style -->
+  <!-- Custom Premium Design System -->
   <link href="/static/css/style.css" rel="stylesheet">
 </head>
 <body>
-  <!-- Header / Navigation -->
-  <header>
-    <nav class="navbar navbar-expand-lg navbar-dark navbar-enu shadow-sm py-2">
-      <div class="container">
-        <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-          <div class="rounded-circle bg-white p-1 d-flex align-items-center justify-content-center" style="width: 38px; height: 38px;">
-            <i class="bi bi-mortarboard-fill text-primary fs-5"></i>
+  <!-- Sticky Glassmorphic Navigation -->
+  <header class="sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-enu">
+      <div class="container-xl">
+        <a class="navbar-brand d-flex align-items-center gap-2 me-3 flex-shrink-0" href="/">
+          <div class="brand-emblem">
+            <i class="bi bi-mortarboard-fill"></i>
           </div>
-          <div class="lh-sm">
-            <span class="fw-bold tracking-tight d-block fs-5">ПРАКТИКА-ТРЕКЕР</span>
-            <small class="text-white-50 fs-8 d-block" style="font-size: 0.72rem;">ФИТ ЕНУ им. Л.Н. Гумилева · 2026</small>
+          <div class="lh-1">
+            <div class="d-flex align-items-center gap-2">
+              <span class="fw-bold font-display text-white text-nowrap" style="font-size: 0.98rem; letter-spacing: -0.02em;">ПРАКТИКА-ТРЕКЕР</span>
+              <span class="brand-badge text-nowrap">MVP 1.0</span>
+            </div>
+            <small class="text-white-50 d-block mt-1 text-nowrap" style="font-size: 0.68rem;">ФИТ ЕНУ им. Л.Н. Гумилева · Астана</small>
           </div>
-          <span class="badge brand-badge ms-2">MVP 1.0</span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
           <span class="navbar-toggler-icon"></span>
         </button>
+
         <div class="collapse navbar-collapse" id="navbarNav">
-          <ul class="navbar-nav me-auto ms-lg-4 mb-2 mb-lg-0">
+          <ul class="navbar-nav me-auto gap-1 mb-2 mb-lg-0">
             <li class="nav-item">
-              <a class="nav-link {% if active_page == 'home' %}active fw-semibold{% endif %}" href="/" data-i18n="nav_home">
-                <i class="bi bi-house-door me-1"></i> Главная
+              <a class="nav-link {% if active_page == 'home' %}active{% endif %}" href="/">
+                <i class="bi bi-grid-1x2"></i> <span data-i18n="nav_home">Главная</span>
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link {% if active_page == 'apply' %}active fw-semibold{% endif %}" href="/apply" data-i18n="nav_apply">
-                <i class="bi bi-pencil-square me-1"></i> Подать заявку
+              <a class="nav-link {% if active_page == 'apply' %}active{% endif %}" href="/apply">
+                <i class="bi bi-pencil-square"></i> <span data-i18n="nav_apply">Подать заявку</span>
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link {% if active_page == 'tracker' %}active fw-semibold{% endif %}" href="/tracker" data-i18n="nav_tracker">
-                <i class="bi bi-search me-1"></i> Трекер статуса
+              <a class="nav-link {% if active_page == 'tracker' %}active{% endif %}" href="/tracker">
+                <i class="bi bi-search"></i> <span data-i18n="nav_tracker">Трекер &amp; ИИ</span>
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link {% if active_page == 'companies' %}active fw-semibold{% endif %}" href="/companies" data-i18n="nav_companies">
-                <i class="bi bi-building me-1"></i> Базы практики
+              <a class="nav-link {% if active_page == 'companies' %}active{% endif %}" href="/companies">
+                <i class="bi bi-buildings"></i> <span data-i18n="nav_companies">Базы практики</span>
               </a>
             </li>
             <li class="nav-item">
-              <a class="nav-link {% if active_page == 'coordinator' %}active fw-semibold{% endif %}" href="/coordinator" data-i18n="nav_coordinator">
-                <i class="bi bi-person-badge me-1"></i> Кабинет деканата
+              <a class="nav-link {% if active_page == 'coordinator' %}active{% endif %}" href="/coordinator">
+                <i class="bi bi-kanban"></i> <span data-i18n="nav_coordinator">Деканат</span>
               </a>
             </li>
           </ul>
-          <!-- Language & Right Links -->
-          <div class="d-flex align-items-center gap-2">
-            <div class="btn-group btn-group-sm" role="group">
-              <button type="button" class="btn btn-outline-light active" id="lang-ru" onclick="setLanguage('ru')">RU</button>
-              <button type="button" class="btn btn-outline-light" id="lang-kz" onclick="setLanguage('kz')">KZ</button>
+
+          <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0 flex-shrink-0">
+            <!-- Command Palette Trigger (Ctrl+K) -->
+            <button type="button" class="cmdk-trigger d-none d-xl-inline-flex" data-bs-toggle="modal" data-bs-target="#cmdkModal" title="Быстрая навигация (Ctrl+K)">
+              <i class="bi bi-search"></i>
+              <span>Поиск</span>
+              <span class="cmdk-kbd">Ctrl K</span>
+            </button>
+
+            <!-- Bilingual KZ / RU Switcher -->
+            <div class="lang-pill flex-shrink-0" role="group" aria-label="Выбор языка">
+              <button type="button" class="btn active" id="lang-ru" onclick="setLanguage('ru')">RU</button>
+              <button type="button" class="btn" id="lang-kz" onclick="setLanguage('kz')">KZ</button>
             </div>
-            <a href="/docs" target="_blank" class="btn btn-sm btn-outline-warning text-nowrap" title="Спецификация OpenAPI / Swagger">
-              <i class="bi bi-code-slash me-1"></i> API Docs
+
+            <!-- API Docs Badge -->
+            <a href="/docs" class="btn btn-sm btn-glass-light px-2 py-1 text-nowrap d-inline-flex align-items-center gap-1" style="font-size: 0.78rem;" title="OpenAPI 3.0 Swagger">
+              <i class="bi bi-braces"></i><span>API</span>
             </a>
           </div>
         </div>
@@ -72,40 +90,141 @@
     </nav>
   </header>
 
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
   <!-- Main Content -->
   <main>
     {% block content %}{% endblock %}
   </main>
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;"></div>
-
-  <!-- Footer -->
-  <footer class="py-4 mt-5">
+  <!-- Architectural Footer -->
+  <footer class="py-5 mt-auto">
     <div class="container">
-      <div class="row gy-3 align-items-center">
-        <div class="col-md-6 text-center text-md-start">
-          <p class="mb-1 text-white fw-bold">Веб-сервис «Практика-Трекер» (MVP Релиз 1.0)</p>
-          <p class="mb-0 text-white-50 small">
-            Автоматизация производственной практики студентов факультета информационных технологий (250+ человек).
+      <div class="row gy-4 align-items-start">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <div class="brand-emblem" style="width: 34px; height: 34px; font-size: 1rem;">
+              <i class="bi bi-mortarboard-fill"></i>
+            </div>
+            <span class="text-white fw-bold font-display fs-6">ПРАКТИКА-ТРЕКЕР · ФИТ ЕНУ</span>
+          </div>
+          <p class="text-white-50 small mb-3" style="max-width: 420px;">
+            Цифровая платформа сквозного управления производственной практикой 250+ студентов факультета информационных технологий ЕНУ им. Л.Н. Гумилева (г. Астана).
           </p>
+          <div class="d-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-pill" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.25);">
+            <span class="live-dot"></span>
+            <span class="small fw-semibold" style="color: #6ee7b7; font-size: 0.76rem;">Все сервисы активны · Закон РК № 94-V</span>
+          </div>
         </div>
-        <div class="col-md-6 text-center text-md-end">
+
+        <div class="col-lg-3 col-6">
+          <h6 class="text-white fw-bold small text-uppercase mb-3" style="letter-spacing: 0.06em;">Навигация</h6>
+          <ul class="list-unstyled d-grid gap-2 small mb-0">
+            <li><a href="/apply" class="footer-link">Подача заявления</a></li>
+            <li><a href="/tracker" class="footer-link">Трекер по ИИН &amp; ИИ-помощник</a></li>
+            <li><a href="/companies" class="footer-link">Каталог партнеров (БИН)</a></li>
+            <li><a href="/coordinator" class="footer-link">Панель деканата (DOCX)</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-6 text-lg-end">
+          <h6 class="text-white fw-bold small text-uppercase mb-3" style="letter-spacing: 0.06em;">Сведения о проекте</h6>
           <p class="mb-1 text-white-50 small">
-            Разработчик & PM: <span class="text-white fw-semibold">Сәбитов Азамат</span> (гр. АЖ-47)
+            Solo PM &amp; Full-Stack Dev: <span class="text-white fw-semibold">Сәбитов Азамат</span> (гр. АЖ-47)
           </p>
-          <p class="mb-0 text-white-50 small">
-            ЕНУ имени Л.Н. Гумилева (г. Астана) · Дисциплина: «Управление ИТ-проектами» · 2026 г.
+          <p class="mb-2 text-white-50 small">
+            НАО «ЕНУ им. Л.Н. Гумилева» · ул. Сатпаева, 2 · БИН 010140003011
           </p>
+          <div class="d-flex justify-content-lg-end gap-2 mt-2">
+            <a href="/docs" class="footer-link small"><i class="bi bi-code-slash me-1"></i>Swagger UI</a>
+            <span class="text-secondary">·</span>
+            <a href="/healthz" class="footer-link small"><i class="bi bi-heart-pulse me-1"></i>Healthcheck</a>
+          </div>
         </div>
       </div>
     </div>
   </footer>
 
+  <!-- Global Command Palette Modal (Ctrl+K) -->
+  <div class="modal fade" id="cmdkModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content overflow-hidden">
+        <div class="p-3 border-bottom d-flex align-items-center gap-2 bg-light">
+          <i class="bi bi-search text-primary fs-5"></i>
+          <input type="text" id="cmdk-input" class="form-control border-0 bg-transparent shadow-none p-1" placeholder="Перейти к разделу или введите 12 цифр ИИН..." oninput="filterCmdk(this.value)">
+          <span class="badge bg-secondary bg-opacity-25 text-dark font-mono">ESC</span>
+        </div>
+        <div class="p-2" id="cmdk-list">
+          <div class="px-3 py-1 text-uppercase text-muted fw-bold" style="font-size: 0.68rem;">Разделы платформы</div>
+          <a href="/apply" class="cmdk-item" data-search="подать заявку анкета форма apply">
+            <span><i class="bi bi-pencil-square text-primary me-2"></i> Подать заявление на практику</span>
+            <small class="text-muted font-mono">/apply</small>
+          </a>
+          <a href="/tracker" class="cmdk-item" data-search="трекер статус иин ии помощник tracker ai">
+            <span><i class="bi bi-search text-info me-2"></i> Публичный трекер по ИИН &amp; AI Triage</span>
+            <small class="text-muted font-mono">/tracker</small>
+          </a>
+          <a href="/coordinator" class="cmdk-item" data-search="деканат координатор приказ аудит coordinator">
+            <span><i class="bi bi-kanban text-success me-2"></i> Кабинет координатора и приказы DOCX</span>
+            <small class="text-muted font-mono">/coordinator</small>
+          </a>
+          <a href="/companies" class="cmdk-item" data-search="компании базы партнеры бин companies">
+            <span><i class="bi bi-buildings text-warning me-2"></i> Реестр аккредитованных баз практики</span>
+            <small class="text-muted font-mono">/companies</small>
+          </a>
+          <div class="px-3 pt-2 pb-1 text-uppercase text-muted fw-bold border-top mt-1" style="font-size: 0.68rem;">Быстрые демо-примеры (для показа)</div>
+          <a href="/tracker?iin=030514500012" class="cmdk-item" data-search="сәбитов азамат 030514500012 договор kaspi демо">
+            <span><i class="bi bi-lightning-charge-fill text-success me-2"></i> Демо: Сәбитов А. (Согласовано · DOCX)</span>
+            <small class="text-muted font-mono">030514500012</small>
+          </a>
+          <a href="/tracker?iin=031110500039" class="cmdk-item" data-search="касымов бахтияр 031110500039 приказ казахтелеком демо">
+            <span><i class="bi bi-award-fill text-info me-2"></i> Демо: Касымов Б. (В приказе декана)</span>
+            <small class="text-muted font-mono">031110500039</small>
+          </a>
+          <a href="/docs" class="cmdk-item" data-search="swagger openapi api документация">
+            <span><i class="bi bi-braces text-dark me-2"></i> Открыть OpenAPI Swagger документацию</span>
+            <small class="text-muted font-mono">/docs</small>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Bootstrap Bundle JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Custom JS -->
   <script src="/static/js/app.js"></script>
+  <script>
+    function openCommandPalette() {
+      const el = document.getElementById("cmdkModal");
+      if (!el) return;
+      const modal = bootstrap.Modal.getOrCreateInstance(el);
+      modal.toggle();
+      setTimeout(() => document.getElementById("cmdk-input")?.focus(), 180);
+    }
+
+    // Global Ctrl+K / Cmd+K Command Palette Shortcut
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openCommandPalette();
+      }
+    });
+
+    function filterCmdk(val) {
+      const q = val.trim().toLowerCase();
+      // If user typed 12 digits, offer instant IIN lookup
+      const items = document.querySelectorAll("#cmdk-list .cmdk-item");
+      items.forEach(item => {
+        const hay = (item.textContent + " " + (item.dataset.search || "")).toLowerCase();
+        item.style.display = (!q || hay.includes(q)) ? "flex" : "none";
+      });
+      if (/^\d{12}$/.test(q)) {
+        window.location.href = `/tracker?iin=${q}`;
+      }
+    }
+  </script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

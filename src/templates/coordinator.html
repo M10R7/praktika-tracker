@@ -1,105 +1,141 @@
 {% extends "base.html" %}
 
-{% block title %}Кабинет координатора практики | Практика-Трекер ФИТ{% endblock %}
+{% block title %}Панель координатора | Практика-Трекер ФИТ ЕНУ{% endblock %}
 
 {% block content %}
-<div class="container-fluid px-4 py-4">
-  <!-- Title & Top Actions -->
-  <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3">
-    <div>
-      <h3 class="fw-bold mb-1">
-        <i class="bi bi-speedometer2 text-primary me-2"></i> Панель координатора практики ФИТ
-      </h3>
-      <p class="text-muted small mb-0">
-        Управление очередью заявлений, согласование баз практики, выпуск приказов деканата и аудит.
-      </p>
-    </div>
-    <div class="d-flex flex-wrap gap-2">
-      <!-- Generate Dean's Order Button -->
-      <button type="button" class="btn btn-primary shadow-sm" data-bs-toggle="modal" data-bs-target="#orderModal">
-        <i class="bi bi-file-earmark-ruled-fill me-1"></i> Сформировать приказ (DOCX)
-      </button>
+<!-- Executive Command Header Banner -->
+<section class="page-banner">
+  <div class="container position-relative" style="z-index: 2;">
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a href="/" class="text-info text-decoration-none">Главная</a></li>
+        <li class="breadcrumb-item text-white-50 active" aria-current="page">Панель координатора</li>
+      </ol>
+    </nav>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <div class="d-inline-flex align-items-center gap-2 mb-1 small text-info fw-semibold">
+          <span class="live-dot"></span>
+          <span>ФИТ ЕНУ им. Л.Н. Гумилева · Консоль деканата и кафедры</span>
+        </div>
+        <h2 class="fw-bold mb-1">Панель координатора практики</h2>
+        <p class="mb-0" style="color: rgba(203, 213, 225, 0.85);">
+          Управление очередью заявлений, массовая генерация сводного приказа DOCX и контроль аудита SEC-02
+        </p>
+      </div>
 
-      <!-- Export CSV Button (US-10) -->
-      <a href="/api/v1/export/csv" class="btn btn-outline-success">
-        <i class="bi bi-file-earmark-excel-fill me-1"></i> Выгрузить реестр в CSV
-      </a>
-
-      <!-- Refresh Button -->
-      <button type="button" class="btn btn-light border" onclick="loadApplications()">
-        <i class="bi bi-arrow-clockwise"></i>
-      </button>
-    </div>
-  </div>
-
-  <!-- Telemetry Counters Row -->
-  <div class="row g-3 mb-4" id="coordinator-stats">
-    <div class="col-xl col-md-4 col-sm-6">
-      <div class="stat-card p-3 border-start border-primary border-4">
-        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">Всего заявлений</small>
-        <h3 class="fw-bold mb-0 mt-1" id="stat-c-total">0</h3>
-      </div>
-    </div>
-    <div class="col-xl col-md-4 col-sm-6">
-      <div class="stat-card p-3 border-start border-warning border-4">
-        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">На проверке (WIP)</small>
-        <h3 class="fw-bold mb-0 mt-1 text-warning" id="stat-c-review">0</h3>
-      </div>
-    </div>
-    <div class="col-xl col-md-4 col-sm-6">
-      <div class="stat-card p-3 border-start border-success border-4">
-        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">Согласовано</small>
-        <h3 class="fw-bold mb-0 mt-1 text-success" id="stat-c-approved">0</h3>
-      </div>
-    </div>
-    <div class="col-xl col-md-4 col-sm-6">
-      <div class="stat-card p-3 border-start border-info border-4">
-        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">В приказе деканата</small>
-        <h3 class="fw-bold mb-0 mt-1 text-info" id="stat-c-order">0</h3>
-      </div>
-    </div>
-    <div class="col-xl col-md-4 col-sm-6">
-      <div class="stat-card p-3 border-start border-danger border-4">
-        <small class="text-muted text-uppercase fw-bold" style="font-size: 0.75rem;">Отклонено</small>
-        <h3 class="fw-bold mb-0 mt-1 text-danger" id="stat-c-rejected">0</h3>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-gradient-primary px-4 py-2 d-inline-flex align-items-center gap-2" data-bs-toggle="modal" data-bs-target="#orderModal">
+          <i class="bi bi-file-earmark-word-fill"></i>
+          <span>Сформировать приказ (DOCX)</span>
+        </button>
+        <a href="/api/v1/export/csv" class="btn btn-glass-light px-3 py-2 d-inline-flex align-items-center gap-2">
+          <i class="bi bi-file-earmark-spreadsheet-fill text-success"></i>
+          <span>CSV (Excel)</span>
+        </a>
+        <button class="btn btn-glass-light px-3 py-2" onclick="loadApplications(); loadStats();" title="Обновить данные">
+          <i class="bi bi-arrow-clockwise"></i>
+        </button>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- Main Tabs Navigation -->
-  <ul class="nav nav-pills mb-3 border-bottom pb-2 gap-2" id="coordTab" role="tablist">
-    <li class="nav-item" role="presentation">
-      <button class="nav-link active px-4 py-2" id="apps-tab" data-bs-toggle="tab" data-bs-target="#apps-content" type="button" role="tab">
-        <i class="bi bi-list-task me-1"></i> Очередь заявлений
-      </button>
-    </li>
-    <li class="nav-item" role="presentation">
-      <button class="nav-link px-4 py-2" id="orders-tab" data-bs-toggle="tab" data-bs-target="#orders-content" type="button" role="tab" onclick="loadDeanOrders()">
-        <i class="bi bi-file-earmark-text me-1"></i> Реестр приказов деканата
-      </button>
-    </li>
-    <li class="nav-item" role="presentation">
-      <button class="nav-link px-4 py-2" id="audit-tab" data-bs-toggle="tab" data-bs-target="#audit-content" type="button" role="tab" onclick="loadAuditHistory()">
-        <i class="bi bi-shield-check me-1"></i> Журнал аудита (SEC-02)
-      </button>
-    </li>
-  </ul>
+<div class="container page-banner-overlap mb-5">
+  <!-- 5 Overlapping Executive KPI Cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-xl">
+      <div class="stat-card p-3 p-md-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-muted">Всего заявок</span>
+          <span class="stat-icon bg-primary bg-opacity-10 text-primary" style="width: 34px; height: 34px; font-size: 0.95rem; border-radius: 10px;">
+            <i class="bi bi-layers-fill"></i>
+          </span>
+        </div>
+        <h3 class="fw-bold mb-0 font-display" id="stat-c-total">--</h3>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl">
+      <div class="stat-card p-3 p-md-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-muted">На проверке</span>
+          <span class="stat-icon tone-amber" style="width: 34px; height: 34px; font-size: 0.95rem; border-radius: 10px;">
+            <i class="bi bi-hourglass-split"></i>
+          </span>
+        </div>
+        <h3 class="fw-bold mb-0 font-display text-warning-emphasis" id="stat-c-review">--</h3>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl">
+      <div class="stat-card p-3 p-md-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-muted">Согласовано</span>
+          <span class="stat-icon bg-success bg-opacity-10 text-success" style="width: 34px; height: 34px; font-size: 0.95rem; border-radius: 10px;">
+            <i class="bi bi-check-circle-fill"></i>
+          </span>
+        </div>
+        <h3 class="fw-bold mb-0 font-display text-success" id="stat-c-approved">--</h3>
+      </div>
+    </div>
+    <div class="col-6 col-md-6 col-xl">
+      <div class="stat-card p-3 p-md-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-muted">В приказе</span>
+          <span class="stat-icon bg-info bg-opacity-10 text-info" style="width: 34px; height: 34px; font-size: 0.95rem; border-radius: 10px;">
+            <i class="bi bi-award-fill"></i>
+          </span>
+        </div>
+        <h3 class="fw-bold mb-0 font-display text-info" id="stat-c-order">--</h3>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl">
+      <div class="stat-card p-3 p-md-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="small fw-semibold text-muted">Отклонено</span>
+          <span class="stat-icon bg-danger bg-opacity-10 text-danger" style="width: 34px; height: 34px; font-size: 0.95rem; border-radius: 10px;">
+            <i class="bi bi-x-octagon-fill"></i>
+          </span>
+        </div>
+        <h3 class="fw-bold mb-0 font-display text-danger" id="stat-c-rejected">--</h3>
+      </div>
+    </div>
+  </div>
 
-  <!-- Tab Contents -->
-  <div class="tab-content" id="coordTabContent">
-    <!-- TAB 1: Applications Queue -->
-    <div class="tab-pane fade show active" id="apps-content" role="tabpanel">
-      <!-- Filter Bar Card -->
-      <div class="card border-0 shadow-sm rounded-4 p-3 mb-3 bg-white">
-        <div class="row g-2 align-items-center">
-          <div class="col-md-5">
-            <div class="input-group">
-              <span class="input-group-text bg-light border-end-0"><i class="bi bi-search"></i></span>
-              <input type="text" id="filter-search" class="form-control border-start-0" placeholder="Поиск по ФИО, ИИН, компании или номеру..." oninput="debounce(loadApplications, 300)()">
-            </div>
-          </div>
+  <!-- Modern Pill Navigation Tabs -->
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <ul class="nav nav-pills nav-pills-modern" id="coordTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-queue" type="button">
+          <i class="bi bi-inbox-fill me-1"></i> Очередь заявлений
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-orders" type="button" onclick="loadDeanOrders()">
+          <i class="bi bi-file-earmark-text-fill me-1"></i> Приказы деканата
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-audit" type="button" onclick="loadAuditHistory()">
+          <i class="bi bi-shield-check me-1"></i> Журнал аудита (SEC-02)
+        </button>
+      </li>
+    </ul>
+
+    <div class="small text-muted d-none d-md-flex align-items-center gap-2">
+      <i class="bi bi-person-badge text-primary"></i>
+      <span>Координатор: <strong>Самбетбаева М. А.</strong> · Декан: <strong>Шаяхметова А. К.</strong></span>
+    </div>
+  </div>
+
+  <div class="tab-content">
+    <!-- TAB 1: APPLICATIONS QUEUE -->
+    <div class="tab-pane fade show active" id="tab-queue">
+      <!-- Sleek Filter Bar -->
+      <div class="bento-card-static p-3 p-md-4 mb-3">
+        <div class="row g-3 align-items-end">
           <div class="col-md-3">
-            <select id="filter-status" class="form-select" onchange="loadApplications()">
+            <label class="form-label small fw-bold text-secondary mb-1">Статус</label>
+            <select id="filter-status" class="form-select form-select-sm" onchange="loadApplications()">
               <option value="">Все статусы</option>
               <option value="under_review">На проверке</option>
               <option value="approved">Согласовано</option>
@@ -107,42 +143,50 @@
               <option value="rejected">Отклонено</option>
             </select>
           </div>
-          <div class="col-md-3">
-            <select id="filter-group" class="form-select" onchange="loadApplications()">
-              <option value="">Все академические группы</option>
+          <div class="col-md-2">
+            <label class="form-label small fw-bold text-secondary mb-1">Группа</label>
+            <select id="filter-group" class="form-select form-select-sm" onchange="loadApplications()">
+              <option value="">Все группы</option>
               <option value="АЖ-47">АЖ-47</option>
               <option value="ИС-41">ИС-41</option>
               <option value="ВТиПО-42">ВТиПО-42</option>
               <option value="ИБ-43">ИБ-43</option>
             </select>
           </div>
-          <div class="col-md-1 text-end">
-            <button class="btn btn-outline-secondary w-100" onclick="resetFilters()" title="Сбросить фильтры">
-              <i class="bi bi-x-lg"></i>
+          <div class="col-md-5">
+            <label class="form-label small fw-bold text-secondary mb-1">Поиск (ФИО, ИИН, компания)</label>
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
+              <input type="text" id="filter-search" class="form-control border-start-0" placeholder="Введите фамилию, ИИН или название организации..." oninput="debounce(loadApplications, 300)()">
+            </div>
+          </div>
+          <div class="col-md-2 d-grid">
+            <button class="btn btn-sm btn-outline-secondary rounded-3 py-2 fw-semibold" onclick="resetFilters()">
+              <i class="bi bi-x-circle me-1"></i> Сбросить
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Applications Table Card -->
-      <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white">
+      <!-- FinTech Data Table -->
+      <div class="bento-card-static overflow-hidden">
         <div class="table-responsive">
-          <table class="table custom-table table-hover mb-0" id="applications-table">
+          <table class="table table-hover custom-table align-middle">
             <thead>
               <tr>
-                <th style="width: 140px;">№ Заявки</th>
-                <th>Студент</th>
+                <th>№ Заявки</th>
+                <th>Обучающийся</th>
                 <th>Группа</th>
-                <th>База практики (Организация)</th>
+                <th>База практики (БИН)</th>
                 <th>Сроки</th>
                 <th>Статус</th>
-                <th style="width: 220px;" class="text-end">Действия</th>
+                <th class="text-end">Действия</th>
               </tr>
             </thead>
             <tbody id="applications-tbody">
               <tr>
                 <td colspan="7" class="text-center py-5 text-muted">
-                  <div class="spinner-border spinner-border-sm text-primary me-2"></div> Загрузка очереди...
+                  <div class="spinner-border spinner-border-sm text-primary me-2"></div> Загрузка очереди заявлений...
                 </td>
               </tr>
             </tbody>
@@ -151,58 +195,66 @@
       </div>
     </div>
 
-    <!-- TAB 2: Orders List -->
-    <div class="tab-pane fade" id="orders-content" role="tabpanel">
-      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
-        <h5 class="fw-bold mb-3">Сформированные сводные приказы декана ФИТ</h5>
+    <!-- TAB 2: DEAN ORDERS REGISTRY -->
+    <div class="tab-pane fade" id="tab-orders">
+      <div class="bento-card-static overflow-hidden">
+        <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div>
+            <h5 class="fw-bold mb-0">Реестр сформированных приказов деканата</h5>
+            <div class="small text-muted">Официальные DOCX-документы по факультету информационных технологий</div>
+          </div>
+          <button class="btn btn-sm btn-gradient-primary px-3" data-bs-toggle="modal" data-bs-target="#orderModal">
+            <i class="bi bi-plus-lg me-1"></i> Новый приказ
+          </button>
+        </div>
         <div class="table-responsive">
-          <table class="table custom-table table-hover mb-0">
+          <table class="table table-hover custom-table align-middle">
             <thead>
               <tr>
                 <th>Номер приказа</th>
-                <th>Дата приказа</th>
+                <th>Дата</th>
                 <th>Учебный год</th>
                 <th>Факультет</th>
-                <th>Кол-во студентов</th>
-                <th>Дата генерации</th>
-                <th class="text-end">Скачать</th>
+                <th>Включено студентов</th>
+                <th>Создан</th>
+                <th class="text-end">Документ</th>
               </tr>
             </thead>
             <tbody id="orders-tbody">
-              <tr><td colspan="7" class="text-center py-4 text-muted">Загрузка приказов...</td></tr>
+              <tr><td colspan="7" class="text-center py-4 text-muted">Загрузка...</td></tr>
             </tbody>
           </table>
         </div>
       </div>
     </div>
 
-    <!-- TAB 3: Audit Trail Log -->
-    <div class="tab-pane fade" id="audit-content" role="tabpanel">
-      <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
-        <div class="d-flex justify-content-between align-items-center mb-3">
+    <!-- TAB 3: AUDIT LOGS (SEC-02) -->
+    <div class="tab-pane fade" id="tab-audit">
+      <div class="bento-card-static overflow-hidden">
+        <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
           <div>
-            <h5 class="fw-bold mb-0">Неизменяемый журнал аудита статусов (Audit Trail)</h5>
-            <small class="text-muted">Требование безопасности SEC-02 & НФТ-07 (Append-only лог)</small>
+            <h5 class="fw-bold mb-0">Журнал аудита переходов статусов (SEC-02)</h5>
+            <div class="small text-muted">Неизменяемая история всех решений координатора и регистраций с IP-адресом</div>
           </div>
-          <button class="btn btn-sm btn-outline-secondary" onclick="loadAuditHistory()">
-            <i class="bi bi-arrow-clockwise me-1"></i> Обновить
-          </button>
+          <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-3 py-2">
+            <i class="bi bi-lock-fill me-1"></i> Immutable Trail
+          </span>
         </div>
         <div class="table-responsive">
-          <table class="table custom-table table-sm table-striped mb-0">
+          <table class="table table-hover custom-table align-middle">
             <thead>
               <tr>
                 <th>ID</th>
-                <th>Время (UTC)</th>
-                <th>№ Заявки</th>
+                <th>Время события</th>
+                <th>Заявление</th>
                 <th>Переход статуса</th>
-                <th>Автор изменения</th>
+                <th>Инициатор</th>
                 <th>IP-адрес</th>
-                <th>Комментарий / Причина</th>
+                <th>Комментарий</th>
               </tr>
             </thead>
             <tbody id="audit-tbody">
-              <tr><td colspan="7" class="text-center py-4 text-muted">Загрузка журнала аудита...</td></tr>
+              <tr><td colspan="7" class="text-center py-4 text-muted">Загрузка...</td></tr>
             </tbody>
           </table>
         </div>
@@ -214,26 +266,24 @@
 <!-- Modal: Reject Application (US-06) -->
 <div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content rounded-4 border-0 shadow">
-      <div class="modal-header border-0 pb-0">
+    <div class="modal-content">
+      <div class="modal-header border-0 pt-4 px-4 pb-0">
         <h5 class="modal-title fw-bold text-danger">
-          <i class="bi bi-x-circle me-1"></i> Отклонение заявления
+          <i class="bi bi-x-octagon-fill me-2"></i> Отклонение заявления (US-06)
         </h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body p-4">
-        <p class="small text-muted mb-2">
-          В соответствии с регламентом (US-06), для отклонения заявления обязательно указать аргументированную причину.
-        </p>
         <form id="reject-form" onsubmit="handleRejectSubmit(event)">
           <input type="hidden" id="reject-app-id">
           <div class="mb-3">
-            <label class="form-label fw-semibold">Причина отклонения <span class="text-danger">*</span></label>
-            <textarea id="reject-reason" class="form-control" rows="3" placeholder="Например: Несоответствие профиля деятельности компании специальности студента..." required></textarea>
+            <label class="form-label small fw-bold text-secondary">Укажите обязательную причину отклонения <span class="text-danger">*</span></label>
+            <textarea id="reject-reason" class="form-control" rows="3" placeholder="Например: Несоответствие профиля компании учебной программе специальности..." minlength="5" required></textarea>
+            <div class="form-text small">Причина отобразится студенту в трекере и запишется в журнал аудита SEC-02.</div>
           </div>
           <div class="d-flex justify-content-end gap-2">
-            <button type="button" class="btn btn-light" data-bs-dismiss="modal">Отмена</button>
-            <button type="submit" class="btn btn-danger">Отклонить заявление</button>
+            <button type="button" class="btn btn-light border rounded-3" data-bs-dismiss="modal">Отмена</button>
+            <button type="submit" class="btn btn-danger px-4 rounded-3 fw-semibold">Отклонить заявление</button>
           </div>
         </form>
       </div>
@@ -241,35 +291,35 @@
   </div>
 </div>
 
-<!-- Modal: Generate Dean's Order (US-11) -->
+<!-- Modal: Generate Dean Order (US-11) -->
 <div class="modal fade" id="orderModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content rounded-4 border-0 shadow">
-      <div class="modal-header border-0 pb-0">
+    <div class="modal-content">
+      <div class="modal-header border-0 pt-4 px-4 pb-0">
         <h5 class="modal-title fw-bold">
-          <i class="bi bi-file-earmark-ruled text-primary me-2"></i> Формирование приказа деканата
+          <i class="bi bi-file-earmark-word-fill text-primary me-2"></i> Формирование сводного приказа деканата
         </h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body p-4">
         <p class="small text-muted mb-3">
-          Система автоматически сгруппирует всех согласованных студентов по базам практики в алфавитном порядке и сформирует официальный DOCX файл.
+          Система автоматически сгруппирует всех согласованных студентов ФИТ ЕНУ по базам практики в алфавитном порядке и сформирует официальный DOCX-файл.
         </p>
         <form id="order-form" onsubmit="handleOrderGenerate(event)">
           <div class="mb-3">
-            <label class="form-label fw-semibold">Номер приказа</label>
-            <input type="text" id="order_number" class="form-control" value="№ 142-П" required>
+            <label class="form-label small fw-bold text-secondary">Номер приказа</label>
+            <input type="text" id="order_number" class="form-control font-mono" value="№ 142-П" required>
           </div>
           <div class="mb-3">
-            <label class="form-label fw-semibold">Дата приказа</label>
+            <label class="form-label small fw-bold text-secondary">Дата приказа</label>
             <input type="text" id="order_date" class="form-control" value="25.05.2026" required>
           </div>
           <div class="mb-3">
-            <label class="form-label fw-semibold">Учебный год</label>
+            <label class="form-label small fw-bold text-secondary">Учебный год</label>
             <input type="text" id="academic_year" class="form-control" value="2026-2027" required>
           </div>
           <div class="d-grid mt-4">
-            <button type="submit" id="order-submit-btn" class="btn btn-primary btn-lg">
+            <button type="submit" id="order-submit-btn" class="btn btn-gradient-primary btn-lg">
               <i class="bi bi-file-earmark-word me-1"></i> Сгенерировать DOCX приказ
             </button>
           </div>
@@ -282,25 +332,25 @@
 <!-- Modal: Unassigned Students Warning (US-11 criteria) -->
 <div class="modal fade" id="unassignedModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content rounded-4 border-0 shadow">
-      <div class="modal-header bg-warning bg-opacity-10 border-0">
+    <div class="modal-content">
+      <div class="modal-header bg-warning bg-opacity-10 border-0 px-4 pt-4">
         <h5 class="modal-title fw-bold text-dark">
           <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i> Приказ сформирован. Отчёт по нераспределенным студентам
         </h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body p-4">
-        <p class="small text-muted mb-2">
+        <p class="small text-muted mb-3">
           Приказ успешно создан и скачивается. Следующие обучающиеся не вошли в приказ, так как не имеют согласованной базы практики:
         </p>
-        <div class="p-3 bg-light rounded-3 border" style="max-height: 250px; overflow-y: auto;">
-          <ul class="list-group list-group-flush small" id="unassigned-list">
+        <div class="p-3 bg-light rounded-4 border" style="max-height: 260px; overflow-y: auto;">
+          <ul class="list-group list-group-flush small bg-transparent" id="unassigned-list">
             <!-- Injected via JS -->
           </ul>
         </div>
       </div>
-      <div class="modal-footer border-0">
-        <button type="button" class="btn btn-primary px-4" data-bs-dismiss="modal">Понятно</button>
+      <div class="modal-footer border-0 px-4 pb-4">
+        <button type="button" class="btn btn-gradient-primary px-4" data-bs-dismiss="modal">Понятно</button>
       </div>
     </div>
   </div>
@@ -326,6 +376,23 @@ function debounce(func, wait) {
     clearTimeout(timeout);
     timeout = setTimeout(later, wait);
   };
+}
+
+function getInitials(fullName) {
+  if (!fullName) return "СТ";
+  const parts = fullName.trim().split(/\s+/);
+  return ((parts[0]?.[0] || "") + (parts[1]?.[0] || "")).toUpperCase() || "СТ";
+}
+
+function getAvatarTone(id) {
+  const tones = [
+    "bg-primary bg-opacity-10 text-primary",
+    "bg-info bg-opacity-10 text-info",
+    "bg-success bg-opacity-10 text-success",
+    "tone-amber",
+    "bg-danger bg-opacity-10 text-danger",
+  ];
+  return tones[id % tones.length];
 }
 
 async function loadStats() {
@@ -369,41 +436,53 @@ async function loadApplications() {
 function renderApplicationsTable(apps) {
   const tbody = document.getElementById("applications-tbody");
   if (!apps.length) {
-    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted">Заявления не найдены</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted"><i class="bi bi-inbox fs-3 d-block mb-2"></i>Заявления не найдены</td></tr>`;
     return;
   }
 
   tbody.innerHTML = apps.map(app => {
-    const stBadge = `<span class="badge badge-status-${app.status} px-2 py-1">${getStatusLabel(app.status)}</span>`;
+    const stBadge = `<span class="badge rounded-pill badge-status-${app.status} px-3 py-2">${getStatusLabel(app.status)}</span>`;
     const docxBtn = (app.status === 'approved' || app.status === 'in_order' || app.contract_file_path)
-      ? `<a href="/api/v1/applications/${app.id}/download-docx" class="btn btn-sm btn-outline-success" title="Скачать договор DOCX"><i class="bi bi-file-earmark-word"></i></a>`
+      ? `<a href="/api/v1/applications/${app.id}/download-docx" class="btn btn-sm btn-outline-success rounded-3" title="Скачать договор DOCX"><i class="bi bi-file-earmark-word-fill"></i></a>`
       : '';
 
     let actions = '';
     if (app.status === 'under_review') {
       actions = `
-        <button class="btn btn-sm btn-success me-1" onclick="changeStatus(${app.id}, 'approved')" title="Одобрить заявление">
+        <button class="btn btn-sm btn-success rounded-3 me-1 fw-semibold" onclick="changeStatus(${app.id}, 'approved')" title="Одобрить заявление">
           <i class="bi bi-check-lg"></i> Одобрить
         </button>
-        <button class="btn btn-sm btn-outline-danger me-1" onclick="openRejectModal(${app.id})" title="Отклонить">
+        <button class="btn btn-sm btn-outline-danger rounded-3 me-1" onclick="openRejectModal(${app.id})" title="Отклонить">
           <i class="bi bi-x-lg"></i>
         </button>
       `;
     }
 
+    const initials = getInitials(app.student.full_name);
+    const tone = getAvatarTone(app.id);
+
     return `
       <tr>
-        <td class="font-monospace fw-semibold text-primary">${app.application_number}</td>
         <td>
-          <div class="fw-bold">${app.student.full_name}</div>
-          <small class="text-muted font-monospace">ИИН: ${app.student.iin}</small>
+          <a href="/tracker?iin=${encodeURIComponent(app.student.iin)}" class="font-mono fw-semibold text-primary text-decoration-none" title="Открыть в трекере">
+            ${app.application_number}
+          </a>
         </td>
-        <td><span class="badge bg-light text-dark border">${app.student.group_code}</span></td>
         <td>
-          <div>${app.company.name}</div>
-          <small class="text-muted font-monospace">БИН: ${app.company.bin}</small>
+          <div class="d-flex align-items-center gap-2">
+            <span class="avatar-monogram ${tone}" style="width: 36px; height: 36px; font-size: 0.78rem;">${initials}</span>
+            <div>
+              <div class="fw-bold text-dark">${app.student.full_name}</div>
+              <small class="text-muted font-mono">ИИН: ${app.student.iin}</small>
+            </div>
+          </div>
         </td>
-        <td class="small">${app.start_date} &ndash;<br>${app.end_date}</td>
+        <td><span class="badge bg-light text-dark border rounded-pill px-2 py-1">${app.student.group_code}</span></td>
+        <td>
+          <div class="fw-semibold text-dark">${app.company.name}</div>
+          <small class="text-muted font-mono">БИН: ${app.company.bin}</small>
+        </td>
+        <td class="small text-secondary text-nowrap">${app.start_date}<br><span class="text-muted">&rarr; ${app.end_date}</span></td>
         <td>${stBadge}</td>
         <td class="text-end text-nowrap">
           ${actions}
@@ -514,7 +593,7 @@ async function handleOrderGenerate(e) {
       // Show unassigned modal if any (US-11 criteria)
       if (data.unassigned_students && data.unassigned_students.length > 0) {
         const uList = document.getElementById("unassigned-list");
-        uList.innerHTML = data.unassigned_students.map(s => `<li class="list-group-item text-danger py-1"><i class="bi bi-person-x me-2"></i> ${s}</li>`).join('');
+        uList.innerHTML = data.unassigned_students.map(s => `<li class="list-group-item bg-transparent text-danger py-2"><i class="bi bi-person-x-fill me-2"></i> ${s}</li>`).join('');
         new bootstrap.Modal(document.getElementById("unassignedModal")).show();
       }
 
@@ -539,19 +618,19 @@ async function loadDeanOrders() {
     if (res.ok) {
       const orders = await res.json();
       if (!orders.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">Приказы еще не формировались</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted">Приказы еще не формировались</td></tr>`;
         return;
       }
       tbody.innerHTML = orders.map(o => `
         <tr>
-          <td class="fw-bold">${o.order_number}</td>
+          <td class="fw-bold font-mono text-primary">${o.order_number}</td>
           <td>${o.order_date}</td>
-          <td>${o.academic_year}</td>
+          <td><span class="badge bg-light text-dark border">${o.academic_year}</span></td>
           <td>${o.faculty}</td>
-          <td><span class="badge bg-primary rounded-pill px-2 py-1">${o.total_students} студ.</span></td>
+          <td><span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-1 fw-semibold">${o.total_students} студ.</span></td>
           <td class="small text-muted">${new Date(o.created_at).toLocaleDateString()}</td>
           <td class="text-end">
-            <a href="/api/v1/orders/${o.id}/download" class="btn btn-sm btn-outline-primary">
+            <a href="/api/v1/orders/${o.id}/download" class="btn btn-sm btn-outline-primary rounded-3">
               <i class="bi bi-download me-1"></i> Скачать DOCX
             </a>
           </td>
@@ -566,7 +645,6 @@ async function loadDeanOrders() {
 async function loadAuditHistory() {
   const tbody = document.getElementById("audit-tbody");
   try {
-    // Load applications and extract audit logs
     const res = await fetch("/api/v1/applications");
     if (res.ok) {
       const apps = await res.json();
@@ -581,22 +659,23 @@ async function loadAuditHistory() {
       allLogs.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
       if (!allLogs.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">Журнал аудита пуст</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted">Журнал аудита пуст</td></tr>`;
         return;
       }
 
       tbody.innerHTML = allLogs.map(l => `
         <tr>
-          <td class="text-muted font-monospace small">#${l.id}</td>
-          <td class="small">${new Date(l.created_at).toLocaleString()}</td>
-          <td class="font-monospace text-primary fw-semibold">${l.app_number}</td>
-          <td>
-            <span class="badge bg-secondary">${l.old_status || 'новый'}</span> &rarr;
-            <span class="badge bg-primary">${l.new_status}</span>
+          <td class="text-muted font-mono small">#${l.id}</td>
+          <td class="small text-nowrap">${new Date(l.created_at).toLocaleString()}</td>
+          <td class="font-mono text-primary fw-semibold">${l.app_number}</td>
+          <td class="text-nowrap">
+            <span class="badge bg-light text-secondary border">${l.old_status || 'новый'}</span>
+            <i class="bi bi-arrow-right mx-1 text-muted"></i>
+            <span class="badge rounded-pill badge-status-${l.new_status}">${getStatusLabel(l.new_status)}</span>
           </td>
-          <td><small class="fw-semibold">${l.changed_by}</small></td>
-          <td><span class="font-monospace small text-muted">${l.ip_address}</span></td>
-          <td class="small text-muted">${l.comment || '&mdash;'}</td>
+          <td><small class="fw-semibold text-dark">${l.changed_by}</small></td>
+          <td><span class="font-mono small text-muted">${l.ip_address}</span></td>
+          <td class="small text-secondary">${l.comment || '&mdash;'}</td>
         </tr>
       `).join('');
     }

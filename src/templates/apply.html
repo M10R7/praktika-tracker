@@ -1,60 +1,117 @@
 {% extends "base.html" %}
 
-{% block title %}Подать заявку на практику | Практика-Трекер ФИТ{% endblock %}
+{% block title %}Подать заявление | Практика-Трекер ФИТ ЕНУ{% endblock %}
 
 {% block content %}
-<div class="container py-5">
-  <div class="row justify-content-center">
-    <div class="col-lg-9">
-      <!-- Breadcrumb -->
-      <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb small">
-          <li class="breadcrumb-item"><a href="/">Главная</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Подать заявку</li>
-        </ol>
-      </nav>
+<!-- Sub-page Architectural Header -->
+<section class="page-banner">
+  <div class="container position-relative" style="z-index: 2;">
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a href="/" class="text-info text-decoration-none">Главная</a></li>
+        <li class="breadcrumb-item text-white-50 active" aria-current="page">Подача заявления</li>
+      </ol>
+    </nav>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <h2 class="fw-bold mb-1">Подача заявления на производственную практику</h2>
+        <p class="mb-0" style="color: rgba(203, 213, 225, 0.85);">
+          Мгновенная верификация ИИН и БИН по алгоритму КГД МФ РК · Автогенерация договора Формы № 107
+        </p>
+      </div>
+      <button type="button" class="btn btn-glass-light btn-sm px-3 py-2" onclick="fillDemoApplication()">
+        <i class="bi bi-magic me-1 text-warning"></i> Заполнить демо-данными (для защиты)
+      </button>
+    </div>
+  </div>
+</section>
 
-      <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4">
-        <div class="bg-primary text-white p-4">
-          <div class="d-flex align-items-center gap-3">
-            <div class="rounded-3 bg-white bg-opacity-25 p-3">
-              <i class="bi bi-file-earmark-plus-fill fs-2"></i>
-            </div>
+<div class="container page-banner-overlap mb-5">
+  <div class="row g-4">
+    <!-- Left Sticky Live Checklist -->
+    <div class="col-lg-4 order-lg-1 order-2">
+      <div class="bento-card-static p-4 sticky-lg-top" style="top: 86px;">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h6 class="fw-bold mb-0">Чек-лист валидации</h6>
+          <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill font-mono" id="checklist-progress">0 / 4</span>
+        </div>
+
+        <div class="d-flex flex-column gap-2 mb-4">
+          <div class="checklist-row" id="chk-student">
+            <i class="bi bi-circle text-muted" id="chk-student-icon"></i>
             <div>
-              <h3 class="fw-bold mb-1">Подача заявления на производственную практику</h3>
-              <p class="mb-0 text-white-50 small">
-                Заполните данные студента и реквизиты предприятия. Система автоматически проверит БИН и сформирует проект договора.
-              </p>
+              <div class="fw-semibold">Профиль и ИИН студента</div>
+              <div class="text-muted" style="font-size: 0.74rem;">12 цифр + контрольный разряд</div>
+            </div>
+          </div>
+          <div class="checklist-row" id="chk-company">
+            <i class="bi bi-circle text-muted" id="chk-company-icon"></i>
+            <div>
+              <div class="fw-semibold">База практики и БИН КГД</div>
+              <div class="text-muted" style="font-size: 0.74rem;">Партнер ФИТ или свой БИН</div>
+            </div>
+          </div>
+          <div class="checklist-row" id="chk-dates">
+            <i class="bi bi-circle text-muted" id="chk-dates-icon"></i>
+            <div>
+              <div class="fw-semibold">Сроки и наставник</div>
+              <div class="text-muted" style="font-size: 0.74rem;">Дата начала &lt; даты окончания</div>
+            </div>
+          </div>
+          <div class="checklist-row" id="chk-terms">
+            <i class="bi bi-circle text-muted" id="chk-terms-icon"></i>
+            <div>
+              <div class="fw-semibold">Согласие № 94-V</div>
+              <div class="text-muted" style="font-size: 0.74rem;">Обработка ПДн по закону РК</div>
             </div>
           </div>
         </div>
 
-        <div class="card-body p-4 p-md-5">
-          <form id="apply-form" onsubmit="handleApplicationSubmit(event)">
+        <div class="p-3 rounded-4 bg-light border">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <i class="bi bi-shield-fill-check text-success"></i>
+            <span class="small fw-bold text-dark">Что произойдет дальше?</span>
+          </div>
+          <ol class="small text-secondary ps-3 mb-0 d-flex flex-column gap-1">
+            <li>Заявке присваивается код <code class="text-primary">ПР-2026-FIT-XXXX</code>.</li>
+            <li>Координатор согласует базу практики в панели.</li>
+            <li>Вы скачиваете готовый DOCX договор в <a href="/tracker" class="text-decoration-none">Трекере</a>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Form Card -->
+    <div class="col-lg-8 order-lg-2 order-1">
+      <div class="bento-card-static overflow-hidden">
+        <div class="p-4 p-md-5">
+          <form id="apply-form" onsubmit="handleApplicationSubmit(event)" oninput="updateChecklist()">
             <!-- 1. Student Details Section -->
-            <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">
-              <i class="bi bi-person-fill text-primary me-2"></i> 1. Данные обучающегося (Студента)
-            </h5>
+            <div class="d-flex align-items-center gap-2 pb-2 mb-3 border-bottom">
+              <span class="step-num-badge">01</span>
+              <h5 class="fw-bold text-dark mb-0">Данные обучающегося (студента)</h5>
+            </div>
+
             <div class="row g-3 mb-4">
               <div class="col-md-6">
-                <label class="form-label fw-semibold">ФИО полностью <span class="text-danger">*</span></label>
+                <label class="form-label small fw-semibold text-secondary">ФИО полностью <span class="text-danger">*</span></label>
                 <input type="text" id="student_fullname" class="form-control" placeholder="Например: Сәбитов Азамат Ерланович" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">ИИН (12 цифр) <span class="text-danger">*</span></label>
-                <input type="text" id="student_iin" class="form-control" placeholder="12 цифр" maxlength="12" pattern="\d{12}" onblur="checkIinField(this)" required>
+                <label class="form-label small fw-semibold text-secondary">ИИН (12 цифр) <span class="text-danger">*</span></label>
+                <input type="text" id="student_iin" class="form-control font-mono" placeholder="030514500012" maxlength="12" pattern="\d{12}" onblur="checkIinField(this)" oninput="if(this.value.length===12) checkIinField(this);" required>
                 <div id="iin-feedback" class="form-text small"></div>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Корпоративный Email <span class="text-danger">*</span></label>
+                <label class="form-label small fw-semibold text-secondary">Электронная почта (Email) <span class="text-danger">*</span></label>
                 <input type="email" id="student_email" class="form-control" placeholder="student@enu.kz" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Контактный телефон <span class="text-danger">*</span></label>
-                <input type="tel" id="student_phone" class="form-control" placeholder="+7 (707) 000-00-00" required>
+                <label class="form-label small fw-semibold text-secondary">Мобильный телефон <span class="text-danger">*</span></label>
+                <input type="text" id="student_phone" class="form-control" placeholder="+7 (707) 123-45-67" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Академическая группа <span class="text-danger">*</span></label>
+                <label class="form-label small fw-semibold text-secondary">Академическая группа <span class="text-danger">*</span></label>
                 <select id="student_group" class="form-select" required>
                   <option value="АЖ-47" selected>АЖ-47 (Информационные системы)</option>
                   <option value="ИС-41">ИС-41 (Информационные системы)</option>
@@ -63,35 +120,36 @@
                 </select>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Специальность (ОП) <span class="text-danger">*</span></label>
+                <label class="form-label small fw-semibold text-secondary">Специальность (ОП) <span class="text-danger">*</span></label>
                 <input type="text" id="specialty_code" class="form-control" value="6B06101 - Информационные системы" required>
               </div>
             </div>
 
             <!-- 2. Company Details Section -->
-            <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">
-              <i class="bi bi-building-fill text-primary me-2"></i> 2. База практики (Организация / Предприятие)
-            </h5>
+            <div class="d-flex align-items-center gap-2 pb-2 mb-3 border-bottom">
+              <span class="step-num-badge">02</span>
+              <h5 class="fw-bold text-dark mb-0">База практики (Организация / Предприятие)</h5>
+            </div>
 
             <!-- Option Tabs: Choose Partner vs Custom -->
             <div class="mb-3">
-              <label class="form-label fw-semibold">Способ выбора базы практики:</label>
+              <label class="form-label small fw-semibold text-secondary">Способ выбора базы практики:</label>
               <div class="btn-group w-100" role="group">
                 <input type="radio" class="btn-check" name="company_mode" id="mode-partner" value="partner" checked onchange="toggleCompanyMode('partner')">
-                <label class="btn btn-outline-primary" for="mode-partner">
-                  <i class="bi bi-star-fill me-1"></i> Выбрать из проверенных партнеров кафедры
+                <label class="btn btn-outline-primary rounded-start-3 py-2 fw-semibold" for="mode-partner">
+                  <i class="bi bi-patch-check-fill me-1"></i> Проверенный партнер кафедры
                 </label>
 
                 <input type="radio" class="btn-check" name="company_mode" id="mode-custom" value="custom" onchange="toggleCompanyMode('custom')">
-                <label class="btn btn-outline-primary" for="mode-custom">
-                  <i class="bi bi-pencil me-1"></i> Ввести свою организацию
+                <label class="btn btn-outline-primary rounded-end-3 py-2 fw-semibold" for="mode-custom">
+                  <i class="bi bi-pencil-square me-1"></i> Ввести свою организацию
                 </label>
               </div>
             </div>
 
             <!-- Partner select dropdown -->
             <div id="partner-select-block" class="mb-3">
-              <label class="form-label fw-semibold">Выберите компанию-партнера:</label>
+              <label class="form-label small fw-semibold text-secondary">Выберите компанию-партнера:</label>
               <select id="partner_company_select" class="form-select form-select-lg" onchange="handlePartnerSelect(this)">
                 <option value="">-- Загрузка списка партнеров... --</option>
               </select>
@@ -99,63 +157,65 @@
 
             <div class="row g-3 mb-4">
               <div class="col-md-6">
-                <label class="form-label fw-semibold">БИН организации (12 цифр) <span class="text-danger">*</span></label>
-                <input type="text" id="company_bin" class="form-control font-monospace" placeholder="12 цифр БИН" maxlength="12" pattern="\d{12}" onblur="checkBinField(this)" required>
+                <label class="form-label small fw-semibold text-secondary">БИН организации (12 цифр) <span class="text-danger">*</span></label>
+                <input type="text" id="company_bin" class="form-control font-mono" placeholder="12 цифр БИН" maxlength="12" pattern="\d{12}" onblur="checkBinField(this)" oninput="if(this.value.length===12) checkBinField(this);" required>
                 <div id="bin-feedback" class="form-text small"></div>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Наименование организации <span class="text-danger">*</span></label>
-                <input type="text" id="company_name" class="form-control" placeholder="Например: ТОО «Kolesa Group»" required>
+                <label class="form-label small fw-semibold text-secondary">Наименование организации <span class="text-danger">*</span></label>
+                <input type="text" id="company_name" class="form-control" placeholder="Например: ТОО «BTS Digital»" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Юридический адрес</label>
-                <input type="text" id="company_address" class="form-control" placeholder="г. Алматы, ул. ..." value="г. Алматы">
+                <label class="form-label small fw-semibold text-secondary">Юридический адрес</label>
+                <input type="text" id="company_address" class="form-control" placeholder="г. Астана, пр. Мангилик Ел, ..." value="г. Астана">
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">ФИО руководителя от базы практики <span class="text-danger">*</span></label>
+                <label class="form-label small fw-semibold text-secondary">ФИО руководителя от базы практики <span class="text-danger">*</span></label>
                 <input type="text" id="mentor_fullname" class="form-control" placeholder="ФИО наставника (ментора)" required>
               </div>
             </div>
 
             <!-- 3. Practice Parameters -->
-            <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">
-              <i class="bi bi-calendar-range-fill text-primary me-2"></i> 3. Сроки и параметры практики
-            </h5>
+            <div class="d-flex align-items-center gap-2 pb-2 mb-3 border-bottom">
+              <span class="step-num-badge">03</span>
+              <h5 class="fw-bold text-dark mb-0">Сроки и параметры практики</h5>
+            </div>
+
             <div class="row g-3 mb-4">
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Вид практики</label>
+                <label class="form-label small fw-semibold text-secondary">Вид практики</label>
                 <select id="practice_type" class="form-select">
                   <option value="Өндірістік практика / Производственная практика" selected>Производственная практика</option>
                   <option value="Диплом алды практика / Преддипломная практика">Преддипломная практика</option>
                 </select>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Руководитель от кафедры</label>
+                <label class="form-label small fw-semibold text-secondary">Руководитель от кафедры</label>
                 <input type="text" id="academic_supervisor" class="form-control" value="Самбетбаева Мадина Аралбаевна">
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Дата начала</label>
+                <label class="form-label small fw-semibold text-secondary">Дата начала</label>
                 <input type="date" id="start_date" class="form-control" value="2026-06-01" required>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold">Дата окончания</label>
+                <label class="form-label small fw-semibold text-secondary">Дата окончания</label>
                 <input type="date" id="end_date" class="form-control" value="2026-07-15" required>
               </div>
             </div>
 
-            <div class="p-3 rounded-3 bg-light border mb-4">
+            <div class="p-3 rounded-4 bg-light border mb-4">
               <div class="form-check">
-                <input class="form-check-input" type="checkbox" id="terms" required>
-                <label class="form-check-label small" for="terms">
-                  Подтверждаю достоверность введенных данных и выражаю согласие на обработку персональных данных в соответствии с Законом РК № 94-V.
+                <input class="form-check-input" type="checkbox" id="terms" onchange="updateChecklist()" required>
+                <label class="form-check-label small text-secondary" for="terms">
+                  Подтверждаю достоверность введенных данных и выражаю согласие на обработку персональных данных в соответствии с <strong>Законом РК № 94-V</strong>.
                 </label>
               </div>
             </div>
 
             <!-- Submit Button -->
-            <div class="d-flex justify-content-end gap-2">
-              <a href="/" class="btn btn-light px-4">Отмена</a>
-              <button type="submit" id="submit-btn" class="btn btn-primary btn-lg px-5 shadow-sm">
+            <div class="d-flex flex-wrap justify-content-end gap-2">
+              <a href="/" class="btn btn-light border px-4 rounded-3">Отмена</a>
+              <button type="submit" id="submit-btn" class="btn btn-gradient-primary btn-lg px-5">
                 <i class="bi bi-send-check me-2"></i> Отправить заявление
               </button>
             </div>
@@ -169,24 +229,24 @@
 <!-- Success Modal -->
 <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content rounded-4 border-0 shadow">
-      <div class="modal-body p-4 text-center">
+    <div class="modal-content">
+      <div class="modal-body p-4 p-md-5 text-center">
         <div class="rounded-circle bg-success bg-opacity-10 text-success d-inline-flex p-3 mb-3">
           <i class="bi bi-check-circle-fill display-4"></i>
         </div>
         <h4 class="fw-bold mb-2">Заявление успешно зарегистрировано!</h4>
         <p class="text-muted small mb-3">
-          Ваша заявка направлена на рассмотрение координатору практики кафедры.
+          Ваша заявка направлена на рассмотрение координатору практики кафедры ФИТ ЕНУ.
         </p>
-        <div class="p-3 bg-light rounded-3 border mb-3">
+        <div class="p-3 bg-light rounded-4 border mb-4">
           <small class="text-muted d-block mb-1">Номер вашей заявки:</small>
-          <h3 class="fw-bold text-primary mb-0 font-monospace" id="modal-app-num">ПР-2026-FIT-0000</h3>
+          <h3 class="fw-bold text-primary mb-0 font-mono" id="modal-app-num">ПР-2026-FIT-0000</h3>
         </div>
         <div class="d-grid gap-2">
-          <a href="#" id="modal-tracker-link" class="btn btn-primary btn-lg">
+          <a href="#" id="modal-tracker-link" class="btn btn-gradient-primary btn-lg">
             <i class="bi bi-search me-1"></i> Перейти в трекер статуса
           </a>
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Закрыть</button>
+          <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">Закрыть</button>
         </div>
       </div>
     </div>
@@ -211,11 +271,86 @@ document.addEventListener("DOMContentLoaded", async () => {
         opt.textContent = `${c.name} (БИН: ${c.bin})`;
         select.appendChild(opt);
       });
+      // Pre-select company if ?company_bin= passed from /companies
+      const params = new URLSearchParams(window.location.search);
+      const binParam = params.get("company_bin");
+      if (binParam) {
+        const match = partnerCompanies.find(c => c.bin === binParam);
+        if (match) {
+          select.value = match.id;
+          handlePartnerSelect(select);
+        }
+      }
     }
   } catch (err) {
     console.error("Failed to load companies:", err);
   }
+  updateChecklist();
 });
+
+function setCheckRow(rowId, iconId, isDone) {
+  const row = document.getElementById(rowId);
+  const icon = document.getElementById(iconId);
+  if (!row || !icon) return;
+  if (isDone) {
+    row.classList.add("is-done");
+    icon.className = "bi bi-check-circle-fill text-success";
+  } else {
+    row.classList.remove("is-done");
+    icon.className = "bi bi-circle text-muted";
+  }
+}
+
+function updateChecklist() {
+  const fullName = document.getElementById("student_fullname").value.trim();
+  const iin = document.getElementById("student_iin").value.trim();
+  const iinOk = iin.length === 12 && validateIinLocal(iin).valid;
+  const studentOk = fullName.length >= 4 && iinOk;
+
+  const bin = document.getElementById("company_bin").value.trim();
+  const compName = document.getElementById("company_name").value.trim();
+  const companyOk = bin.length === 12 && validateBinLocal(bin).valid && compName.length >= 2;
+
+  const start = document.getElementById("start_date").value;
+  const end = document.getElementById("end_date").value;
+  const mentor = document.getElementById("mentor_fullname").value.trim();
+  const datesOk = Boolean(start && end && start < end && mentor.length >= 3);
+
+  const termsOk = document.getElementById("terms").checked;
+
+  setCheckRow("chk-student", "chk-student-icon", studentOk);
+  setCheckRow("chk-company", "chk-company-icon", companyOk);
+  setCheckRow("chk-dates", "chk-dates-icon", datesOk);
+  setCheckRow("chk-terms", "chk-terms-icon", termsOk);
+
+  const doneCount = [studentOk, companyOk, datesOk, termsOk].filter(Boolean).length;
+  const badge = document.getElementById("checklist-progress");
+  if (badge) {
+    badge.textContent = `${doneCount} / 4`;
+    badge.className = doneCount === 4
+      ? "badge bg-success text-white rounded-pill font-mono"
+      : "badge bg-primary bg-opacity-10 text-primary rounded-pill font-mono";
+  }
+}
+
+function fillDemoApplication() {
+  document.getElementById("student_fullname").value = "Маратов Айдар Касымович";
+  document.getElementById("student_iin").value = "031025500097";
+  document.getElementById("student_email").value = "aidar.maratov@enu.kz";
+  document.getElementById("student_phone").value = "+7 (701) 456-11-22";
+  document.getElementById("student_group").value = "ИБ-43";
+  document.getElementById("specialty_code").value = "6B06103 - Кибербезопасность";
+  checkIinField(document.getElementById("student_iin"));
+
+  const select = document.getElementById("partner_company_select");
+  if (partnerCompanies.length > 0) {
+    select.value = partnerCompanies[0].id;
+    handlePartnerSelect(select);
+  }
+  document.getElementById("terms").checked = true;
+  updateChecklist();
+  showToast("Демо-данные студента ФИТ ЕНУ заполнены", "success");
+}
 
 function toggleCompanyMode(mode) {
   const partnerBlock = document.getElementById("partner-select-block");
@@ -235,9 +370,10 @@ function toggleCompanyMode(mode) {
     addressInput.readOnly = false;
     binInput.value = "";
     nameInput.value = "";
-    addressInput.value = "г. Алматы";
+    addressInput.value = "г. Астана";
     document.getElementById("partner_company_select").value = "";
   }
+  updateChecklist();
 }
 
 function handlePartnerSelect(select) {
@@ -252,6 +388,7 @@ function handlePartnerSelect(select) {
     }
     checkBinField(document.getElementById("company_bin"));
   }
+  updateChecklist();
 }
 
 function checkBinField(input) {
@@ -275,6 +412,7 @@ function checkBinField(input) {
     fb.textContent = "БИН должен состоять из 12 цифр";
     fb.className = "form-text small";
   }
+  updateChecklist();
 }
 
 function checkIinField(input) {
@@ -294,6 +432,7 @@ function checkIinField(input) {
       fb.innerHTML = `<i class="bi bi-x-circle me-1"></i> ${check.message}`;
     }
   }
+  updateChecklist();
 }
 
 async function handleApplicationSubmit(e) {
@@ -334,6 +473,7 @@ async function handleApplicationSubmit(e) {
       const modal = new bootstrap.Modal(document.getElementById("successModal"));
       modal.show();
       document.getElementById("apply-form").reset();
+      updateChecklist();
     } else {
       const err = await res.json();
       showToast(err.detail || "Ошибка при регистрации заявления", "error");
