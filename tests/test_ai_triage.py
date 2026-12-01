@@ -7,7 +7,12 @@ import pytest
 from fastapi.testclient import TestClient
 
 from src.main import app
-from src.services.ai_triage import redact_pii, triage_student_inquiry
+from src.services.ai_triage import (
+    detect_language,
+    parse_llm_json_response,
+    redact_pii,
+    triage_student_inquiry,
+)
 
 client = TestClient(app)
 
@@ -73,3 +78,23 @@ def test_api_support_triage_escalation_flag():
     data = res.json()
     assert data["category"] == "ESCALATE_COMPLEX"
     assert data["needs_human_coordinator"] is True
+
+
+def test_ai_triage_kazakh_auto_language_reply():
+    """Kazakh student questions must receive Kazakh guidance even in fallback mode."""
+    res = triage_student_inquiry(
+        "Kaspi компаниясы мөр қоймай жатыр, ЭЦҚ арқылы бола ма?", use_llm=False
+    )
+    assert detect_language("мөр қоймай жатыр") == "kz"
+    assert res["category"] == "CONTRACT_SIGN"
+    assert "ЕҰУ" in res["suggested_reply"]
+    assert res["latency_ms"] >= 0
+
+
+def test_llm_json_response_parser():
+    """Parser must handle raw JSON and markdown-wrapped JSON cleanly."""
+    cat, reply = parse_llm_json_response(
+        '```json\n{"category": "COMPANY_BIN", "reply": "БСН 12 цифрдан тұрады."}\n```'
+    )
+    assert cat == "COMPANY_BIN"
+    assert reply == "БСН 12 цифрдан тұрады."

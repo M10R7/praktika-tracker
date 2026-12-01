@@ -38,11 +38,14 @@ def get_system_stats(db: Session = Depends(get_db)):
     in_order = (
         db.query(InternshipApplication).filter(InternshipApplication.status == "in_order").count()
     )
+    completed = (
+        db.query(InternshipApplication).filter(InternshipApplication.status == "completed").count()
+    )
     rejected = (
         db.query(InternshipApplication).filter(InternshipApplication.status == "rejected").count()
     )
 
-    distributed_count = approved + in_order
+    distributed_count = approved + in_order + completed
     quota = settings.TARGET_STUDENTS_COUNT
     coverage_pct = round((distributed_count / max(quota, 1)) * 100, 1)
 
@@ -50,10 +53,12 @@ def get_system_stats(db: Session = Depends(get_db)):
     top_companies_query = (
         db.query(Company.name, func.count(InternshipApplication.id).label("students_count"))
         .join(InternshipApplication, Company.id == InternshipApplication.company_id)
-        .filter(InternshipApplication.status.in_(["approved", "in_order", "under_review"]))
+        .filter(
+            InternshipApplication.status.in_(["approved", "in_order", "completed", "under_review"])
+        )
         .group_by(Company.name)
         .order_by(func.count(InternshipApplication.id).desc())
-        .limit(5)
+        .limit(6)
         .all()
     )
     top_companies = [{"name": row[0], "count": row[1]} for row in top_companies_query]
@@ -81,6 +86,7 @@ def get_system_stats(db: Session = Depends(get_db)):
         "under_review_count": under_review,
         "approved_count": approved,
         "in_order_count": in_order,
+        "completed_count": completed,
         "rejected_count": rejected,
         "distributed_count": distributed_count,
         "coverage_percentage": coverage_pct,

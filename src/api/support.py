@@ -19,8 +19,12 @@ class TriageRequest(BaseModel):
         description="Текст обращения студента на русском или казахском языке",
     )
     use_llm: bool = Field(
-        default=False,
-        description="Включить вызов LLM API с Circuit Breaker 3s (при сбое — автооткат на Rule-Based)",
+        default=True,
+        description="Включить вызов живой LLM API с Circuit Breaker (при сбое — автооткат на Rule-Based)",
+    )
+    lang: str | None = Field(
+        default=None,
+        description="Предпочитаемый язык ответа ('ru' или 'kz'); если не задан — определяется автоматически",
     )
 
 
@@ -34,6 +38,7 @@ class TriageResponse(BaseModel):
     action_label: str
     needs_human_coordinator: bool
     engine_used: str
+    latency_ms: float
     disclaimer: str
 
 
@@ -41,6 +46,6 @@ class TriageResponse(BaseModel):
 def classify_inquiry(payload: TriageRequest):
     """
     Классифицирует обращение студента по 5 категориям с обязательной очисткой ПДн
-    (Закон РК № 94-V) и фоллбэком на Rule-Based классификатор (ADR-002).
+    (Закон РК № 94-V), вызовом LLM API и автооткатом на Rule-Based классификатор (ADR-002).
     """
-    return triage_student_inquiry(payload.message, use_llm=payload.use_llm)
+    return triage_student_inquiry(payload.message, use_llm=payload.use_llm, lang=payload.lang)

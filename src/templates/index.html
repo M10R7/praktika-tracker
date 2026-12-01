@@ -25,7 +25,7 @@
   </div>
 </div>
 
-<!-- 4 Flat KPI Cards (5-second rule) -->
+<!-- 4 Flat KPI Cards (100% live from /api/v1/stats) -->
 <section class="kpi-grid mb-4" aria-label="KPI">
   <div class="kpi-card">
     <div class="kpi-label" id="kpi-1-label" data-i18n="kpi_enrolled_quota">Оформлено / квота</div>
@@ -36,7 +36,7 @@
   <div class="kpi-card">
     <div class="kpi-label" data-i18n="kpi_plan_completion">Выполнение плана</div>
     <div class="kpi-value" id="stat-coverage-val">--%</div>
-    <div class="kpi-delta" id="stat-coverage-label" data-i18n="kpi_week_progress">Неделя 6 из 10 · ФИТ ЕНУ</div>
+    <div class="kpi-delta font-mono" id="stat-coverage-label" style="font-size: 12px;">--</div>
   </div>
 
   <div class="kpi-card">
@@ -52,61 +52,48 @@
   </div>
 </section>
 
-<!-- Middle Analytical 12-Column Grid (7 + 5) -->
+<!-- Middle Analytical 12-Column Grid (7 + 5, 100% Live DB Telemetry) -->
 <div class="row g-3 mb-4">
-  <!-- Left 7 cols: 10-Week Stages + Regularity Heatmap -->
+  <!-- Left 7 cols: Live Status Funnel + Live DB Distribution by Companies & Groups -->
   <div class="col-lg-7 d-flex flex-column gap-3">
-    <!-- Segmented 10-Week Practice Stages -->
+    <!-- Real Live Status Funnel -->
     <section class="panel">
       <div class="panel-body">
         <div class="d-flex justify-content-between align-items-baseline mb-2">
-          <h2 class="panel-title" data-i18n="stages_title">Этапы практики (10 недель)</h2>
-          <span class="font-mono text-ink-muted" style="font-size: 12px;" data-i18n="stages_weeks_val">6 / 10 нед.</span>
+          <h2 class="panel-title" data-i18n="funnel_title">Воронка статусов потока (Live БД)</h2>
+          <span class="font-mono text-ink-muted" style="font-size: 12px;" id="funnel-total-text">--</span>
         </div>
-        <div class="stages-bar mb-2" aria-label="Stages">
-          <div class="stage-seg done"></div>
-          <div class="stage-seg done"></div>
-          <div class="stage-seg done"></div>
-          <div class="stage-seg done"></div>
-          <div class="stage-seg done"></div>
-          <div class="stage-seg current"></div>
-          <div class="stage-seg"></div>
-          <div class="stage-seg"></div>
-          <div class="stage-seg"></div>
-          <div class="stage-seg"></div>
-        </div>
-        <div class="d-flex justify-content-between text-ink-muted" style="font-size: 12px;">
-          <span data-i18n="stages_s1">Адаптация и договоры</span>
-          <span data-i18n="stages_s2">Основной этап</span>
-          <span data-i18n="stages_s3">Приказ и защита</span>
-        </div>
+        <div class="funnel-track mb-3" id="live-status-funnel" aria-label="Status Distribution"></div>
+        <div class="d-flex flex-wrap gap-3 text-ink-secondary" style="font-size: 12px;" id="live-funnel-legend"></div>
       </div>
     </section>
 
-    <!-- Regularity Heatmap (StravaStats / GitHub style) -->
+    <!-- Real Live Distribution by Accredited Companies & Academic Groups -->
     <section class="panel flex-fill">
       <div class="panel-body">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-          <div>
-            <h2 class="panel-title" data-i18n="heatmap_title">Тепловая карта активности потока</h2>
-            <p class="panel-sub" data-i18n="heatmap_sub">Регулярность подачи заявлений, согласований и записей аудита по дням</p>
-          </div>
-          <div class="d-flex align-items-center gap-1 text-ink-muted" style="font-size: 11px;">
-            <span data-i18n="heatmap_less">Меньше</span>
-            <span class="heat-cell" data-level="0"></span>
-            <span class="heat-cell" data-level="1"></span>
-            <span class="heat-cell" data-level="2"></span>
-            <span class="heat-cell" data-level="3"></span>
-            <span class="heat-cell" data-level="4"></span>
-            <span data-i18n="heatmap_more">Больше</span>
-          </div>
+        <div class="mb-3">
+          <h2 class="panel-title" data-i18n="dist_title">Распределение по базам и группам (Live БД)</h2>
+          <p class="panel-sub" data-i18n="dist_sub">Реальные агрегаты SQL GROUP BY из /api/v1/stats — обновляются при каждой заявке</p>
         </div>
 
-        <div class="heatmap-wrap">
-          <div class="heatmap-days">
-            <span data-i18n="day_mon">Пн</span><span></span><span data-i18n="day_wed">Ср</span><span></span><span data-i18n="day_fri">Пт</span><span></span><span data-i18n="day_sun">Вс</span>
+        <div class="row g-4">
+          <div class="col-md-7">
+            <div class="text-ink-muted mb-2" style="font-size: 11.5px; font-weight: 500; text-transform: uppercase;" data-i18n="dist_companies_head">
+              Топ баз практики (заявки)
+            </div>
+            <div class="d-flex flex-column gap-2" id="live-companies-bars">
+              <div class="text-ink-muted small" data-i18n="common_loading">Загрузка...</div>
+            </div>
           </div>
-          <div class="heatmap-grid" id="activity-heatmap"></div>
+
+          <div class="col-md-5">
+            <div class="text-ink-muted mb-2" style="font-size: 11.5px; font-weight: 500; text-transform: uppercase;" data-i18n="dist_groups_head">
+              Академические группы (студенты)
+            </div>
+            <div class="d-flex flex-column gap-2" id="live-groups-bars">
+              <div class="text-ink-muted small" data-i18n="common_loading">Загрузка...</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -247,7 +234,7 @@ function renderHomeKpis() {
   if (!homeStatsCache) return;
   const d = homeStatsCache;
   const quota = d.target_students ?? d.target_quota ?? 250;
-  const distributed = (d.approved_count || 0) + (d.in_order_count || 0);
+  const distributed = d.distributed_count ?? ((d.approved_count || 0) + (d.in_order_count || 0) + (d.completed_count || 0));
   const remaining = Math.max(0, quota - distributed);
   const pct = d.coverage_percentage ?? 0;
 
@@ -262,29 +249,83 @@ function renderHomeKpis() {
   }
 
   document.getElementById("stat-coverage-val").textContent = `${pct}%`;
+  document.getElementById("stat-coverage-label").textContent = t("kpi_week_progress", { n: d.dean_orders_count || 0 });
   document.getElementById("stat-review-val").textContent = d.under_review_count;
   document.getElementById("stat-pending-label").textContent =
     d.under_review_count > 0 ? t("kpi_waiting_curator") : t("kpi_queue_clear");
   document.getElementById("stat-companies-val").textContent = d.partner_companies ?? d.total_companies;
 }
 
-function renderActivityHeatmap() {
-  const grid = document.getElementById("activity-heatmap");
-  if (!grid) return;
-  const pattern = [
-    0,0,1,0,1,0,0, 0,1,1,2,1,0,0, 1,1,2,1,2,0,0, 1,2,2,1,1,0,0,
-    1,2,3,2,1,0,0, 2,3,4,3,2,1,0, 1,3,3,2,2,0,0, 2,4,4,3,3,1,0,
-    2,3,4,4,2,1,0, 1,2,3,3,2,0,0, 2,3,4,3,3,1,0, 3,4,4,3,2,1,0,
-    2,3,3,4,3,0,0, 1,2,3,2,2,0,0, 2,4,3,3,2,1,0, 2,3,4,3,2,1,0,
-    1,3,3,2,2,0,0, 2,3,3,2,1,0,0, 1,2,2,1,1,0,0, 0,1,2,1,1,0,0,
-    0,1,1,2,1,0,0, 0,0,1,1,0,0,0, 0,0,0,1,0,0,0, 0,0,0,0,0,0,0,
-    0,0,0,0,0,0,0, 0,0,0,0,0,0,0
+function renderLiveAnalytics() {
+  if (!homeStatsCache) return;
+  const d = homeStatsCache;
+  const total = Math.max(1, d.total_applications || 0);
+  document.getElementById("funnel-total-text").textContent = t("funnel_total_label", { n: d.total_applications || 0 });
+
+  const stages = [
+    { key: "under_review", count: d.under_review_count || 0, color: "var(--st-review-ink)" },
+    { key: "approved", count: d.approved_count || 0, color: "var(--st-approved-ink)" },
+    { key: "in_order", count: d.in_order_count || 0, color: "var(--accent-primary)" },
+    { key: "completed", count: d.completed_count || 0, color: "#15803d" },
+    { key: "rejected", count: d.rejected_count || 0, color: "var(--st-rejected-ink)" },
   ];
-  grid.innerHTML = pattern.map((lvl, idx) => {
-    const week = Math.floor(idx / 7) + 1;
-    const label = lvl === 0 ? t("heatmap_no_records") : t("heatmap_events", { n: lvl * 2 });
-    return `<span class="heat-cell" data-level="${lvl}" title="${t("heatmap_week")} ${week} · ${label}"></span>`;
-  }).join("");
+
+  const track = document.getElementById("live-status-funnel");
+  track.innerHTML = stages
+    .filter(s => s.count > 0)
+    .map(s => `<div class="funnel-seg" style="width: ${(s.count / total) * 100}%; background: ${s.color};" title="${getStatusLabelRu(s.key)}: ${s.count}"></div>`)
+    .join("");
+
+  const legend = document.getElementById("live-funnel-legend");
+  legend.innerHTML = stages
+    .filter(s => s.count > 0 || s.key !== "completed")
+    .map(s => `
+      <span class="d-inline-flex align-items-center gap-1">
+        <span class="chip-dot" style="background: ${s.color};"></span>
+        <span>${getStatusLabelRu(s.key)}:</span>
+        <strong class="font-mono text-ink-primary">${s.count}</strong>
+      </span>
+    `).join("");
+
+  // Top companies real bars
+  const compBox = document.getElementById("live-companies-bars");
+  const comps = d.top_companies || [];
+  if (!comps.length) {
+    compBox.innerHTML = `<div class="text-ink-muted small">${t("dist_empty")}</div>`;
+  } else {
+    const maxC = Math.max(...comps.map(c => c.count), 1);
+    compBox.innerHTML = comps.map(c => `
+      <div class="bar-row">
+        <div class="bar-row-head">
+          <span class="text-truncate text-ink-primary">${c.name}</span>
+          <span class="font-mono text-ink-muted flex-shrink-0">${c.count}</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: ${(c.count / maxC) * 100}%;"></div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // Academic groups real bars
+  const grpBox = document.getElementById("live-groups-bars");
+  const groups = (d.groups || []).slice().sort((a, b) => b.count - a.count);
+  if (!groups.length) {
+    grpBox.innerHTML = `<div class="text-ink-muted small">${t("dist_empty")}</div>`;
+  } else {
+    const maxG = Math.max(...groups.map(g => g.count), 1);
+    grpBox.innerHTML = groups.map(g => `
+      <div class="bar-row">
+        <div class="bar-row-head">
+          <span class="font-mono text-ink-primary">${g.group}</span>
+          <span class="font-mono text-ink-muted">${g.count} ${t("common_students_short")}</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: ${(g.count / maxG) * 100}%; background: var(--ink-secondary);"></div>
+        </div>
+      </div>
+    `).join("");
+  }
 }
 
 function openHomeAppDrawer(appId) {
@@ -292,7 +333,7 @@ function openHomeAppDrawer(appId) {
   if (!app) return;
   activeHomeDrawerId = appId;
 
-  const hasDoc = app.status === "approved" || app.status === "in_order";
+  const hasDoc = ["approved", "in_order", "completed"].includes(app.status);
   const logs = (app.audit_logs || []).slice().reverse();
   const auditHtml = logs.length
     ? logs.map(l => `
@@ -380,7 +421,7 @@ function filterHomeTable(btn, status) {
 
 window.addEventListener("languagechange", () => {
   renderHomeKpis();
-  renderActivityHeatmap();
+  renderLiveAnalytics();
   const filtered = currentHomeFilter ? homeAppsCache.filter(a => a.status === currentHomeFilter) : homeAppsCache;
   renderHomeTable(filtered);
   const drawer = document.getElementById("context-drawer");
@@ -390,7 +431,6 @@ window.addEventListener("languagechange", () => {
 });
 
 document.addEventListener("DOMContentLoaded", async () => {
-  renderActivityHeatmap();
   try {
     const [statsRes, appsRes] = await Promise.all([
       fetch("/api/v1/stats"),
@@ -399,6 +439,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (statsRes.ok) {
       homeStatsCache = await statsRes.json();
       renderHomeKpis();
+      renderLiveAnalytics();
     }
     if (appsRes.ok) {
       homeAppsCache = await appsRes.json();

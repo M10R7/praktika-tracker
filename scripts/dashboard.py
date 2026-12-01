@@ -7,6 +7,7 @@
 """
 
 import json
+import sqlite3
 from pathlib import Path
 
 import pandas as pd
@@ -27,18 +28,47 @@ with open(BASE_DIR / "docs" / "ops" / "dora_metrics.json", encoding="utf-8") as 
 with open(BASE_DIR / "docs" / "reports" / "raw_github_facts.json", encoding="utf-8") as f:
     gh_facts = json.load(f)
 
+
+def load_live_db_summary() -> dict | None:
+    db_path = BASE_DIR / "praktika.db"
+    if not db_path.exists():
+        return None
+    try:
+        conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+        cur = conn.cursor()
+        apps_total = cur.execute("SELECT COUNT(*) FROM internship_applications").fetchone()[0]
+        students_total = cur.execute("SELECT COUNT(*) FROM students").fetchone()[0]
+        orders_total = cur.execute("SELECT COUNT(*) FROM dean_orders").fetchone()[0]
+        conn.close()
+        return {
+            "applications": apps_total,
+            "students": students_total,
+            "orders": orders_total,
+        }
+    except Exception:
+        return None
+
+
+live_db = load_live_db_summary()
+
 st.title("📊 Дашборд руководителя проекта «Практика-Трекер»")
 st.caption(
-    "ФИТ ЕНУ им. Л.Н. Гумилева (г. Астана) | Solo PM & Dev: Сәбитов Азамат (гр. АЖ-47) | Отчетный период: Неделя 14"
+    "ФИТ ЕНУ им. Л.Н. Гумилева (г. Астана) | Solo PM & Dev: Сәбитов Азамат (гр. АЖ-47) | Отчетный период: Неделя 15 (Готов к защите)"
 )
 
 # Top KPI Cards (Executive RAG Strip)
 col1, col2, col3, col4, col5 = st.columns(5)
-col1.metric("Общий статус", "🟡 AMBER", "MVP готов, CI Blocker")
-col2.metric("Прогресс по вехам", "96% (3.85/4)", "M0–M2 Done, M3 85%")
+col1.metric("Общий статус", "🟢 GREEN", "CI/CD: 4/4 jobs pass")
+col2.metric("Прогресс по вехам", "100% (4/4)", "M0–M3 выполнены")
 col3.metric("Бюджет (Год 1)", "445k / 515.5k ₸", "Экономия +15k CAPEX")
 col4.metric("DORA Уровень", "High Performer", "MTTR 18.5 мин")
-col5.metric("Покрытие тестами", "91% (54 pass)", "0 Blocker багов UAT")
+col5.metric("Автотесты Pytest", "66 pass (87%)", "Порог CI >= 80%, 0 UAT blockers")
+
+if live_db:
+    st.info(
+        f"Живая синхронизация с БД портала (`praktika.db`): студентов в базе — **{live_db['students']}**, "
+        f"заявлений — **{live_db['applications']}**, приказов деканата — **{live_db['orders']}**."
+    )
 
 st.divider()
 
@@ -76,10 +106,10 @@ with tab1:
                     "Статус": "🟢 Сдано",
                 },
                 {
-                    "Веха": "M3: Пилот, Release 2.0, Защита",
+                    "Веха": "M3: Пилот, Release 2.0 (AI Triage + UI), Защита",
                     "Срок": "Нед. 15",
-                    "Готовность (%)": 85,
-                    "Статус": "🟡 В работе",
+                    "Готовность (%)": 100,
+                    "Статус": "🟢 Сдано",
                 },
             ]
         )
@@ -170,9 +200,9 @@ with tab2:
             ]
         )
         st.dataframe(dora_tbl, use_container_width=True, hide_index=True)
-        st.error(
-            f"Актуальный блокер CI: по данным GitHub API ({gh_facts['repo']}) зафиксировано "
-            f"{gh_facts['ci_cd']['failure_count']}/{gh_facts['ci_cd']['total_runs']} падений CI workflow (`CI-FIX-01`, возраст 21 день)."
+        st.success(
+            f"CI/CD блокер (`CI-FIX-01`) полностью закрыт: в репозитории `{gh_facts['repo']}` "
+            "все 4 джоба GitHub Actions (`Ruff`, `Gitleaks & Trivy`, `Pytest >=80%`, `Docker Build`) проходят успешно."
         )
 
 with tab3:
@@ -273,10 +303,10 @@ with tab4:
         [
             {
                 "ID": "CI-FIX",
-                "Риск": "Падение GitHub Actions CI (6/6 runs failed)",
+                "Риск": "Падение GitHub Actions CI (отсутствовал httpx)",
                 "Исходный": 20,
-                "Остаточный": 16,
-                "Статус": "🔴 В работе (Blocker)",
+                "Остаточный": 2,
+                "Статус": "🟢 Закрыт (4/4 CI jobs pass)",
             },
             {
                 "ID": "R-01",

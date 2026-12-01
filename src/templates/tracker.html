@@ -164,7 +164,10 @@
       <h2 class="panel-title" data-i18n="triage_title">Консультант по практике (RU / KZ)</h2>
       <p class="panel-sub" data-i18n="triage_sub">Классификация вопросов по договорам, БИН и сканам · автоматическое скрытие ИИН и телефонов (ADR-002)</p>
     </div>
-    <span class="font-mono text-ink-muted" style="font-size: 11.5px;">PII-Redactor</span>
+    <div class="segmented" role="group" aria-label="AI Engine Mode">
+      <button type="button" class="active" id="ai-mode-llm" onclick="setAiMode(true)" data-i18n="triage_mode_llm">Живой LLM API</button>
+      <button type="button" id="ai-mode-local" onclick="setAiMode(false)" data-i18n="triage_mode_local">Локальный Fallback</button>
+    </div>
   </div>
 
   <div class="panel-body">
@@ -325,12 +328,13 @@ function renderTrackerData(data) {
 
   const step = data.status_step;
   const isRejected = (data.status === "rejected");
+  const isCompleted = (data.status === "completed");
 
   for (let i = 1; i <= 5; i++) {
     const el = document.getElementById(`step-${i}`);
     el.classList.remove("completed", "active");
     if (!isRejected) {
-      if (i < step) {
+      if (isCompleted || i < step) {
         el.classList.add("completed");
         el.querySelector(".stepper-circle").textContent = "✓";
       } else if (i === step) {
@@ -404,6 +408,14 @@ async function handleScanUpload(e) {
   }
 }
 
+let aiUseLlm = true;
+
+function setAiMode(useLlm) {
+  aiUseLlm = useLlm;
+  document.getElementById("ai-mode-llm").classList.toggle("active", useLlm);
+  document.getElementById("ai-mode-local").classList.toggle("active", !useLlm);
+}
+
 async function handleAiTriage(e) {
   e.preventDefault();
   const input = document.getElementById("ai-question");
@@ -418,7 +430,7 @@ async function handleAiTriage(e) {
     const res = await fetch("/api/v1/support/triage", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: msg, use_llm: false }),
+      body: JSON.stringify({ message: msg, use_llm: aiUseLlm, lang: getLang() }),
     });
     if (res.ok) {
       const data = await res.json();
@@ -427,7 +439,10 @@ async function handleAiTriage(e) {
       catBadge.className = data.needs_human_coordinator
         ? "status-chip badge-status-rejected"
         : "status-chip badge-status-in_order";
-      document.getElementById("ai-engine-meta").textContent = data.engine_used;
+      const lat = data.latency_ms >= 1000
+        ? `${(data.latency_ms / 1000).toFixed(2)}s`
+        : `${data.latency_ms} ms`;
+      document.getElementById("ai-engine-meta").textContent = `${data.engine_used} · ${lat}`;
       document.getElementById("ai-category-title").textContent = data.category_title;
       document.getElementById("ai-reply-text").textContent = data.suggested_reply;
       document.getElementById("ai-action-link").href = data.action_url;
