@@ -11,6 +11,27 @@ from pydantic import BaseModel, Field
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
 
+def _load_dotenv(env_path: Path) -> None:
+    """Lightweight zero-dependency .env loader (does not overwrite existing OS env vars)."""
+    if not env_path.is_file():
+        return
+    try:
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, val = line.partition("=")
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key:
+                os.environ.setdefault(key, val)
+    except OSError:
+        pass
+
+
+_load_dotenv(BASE_DIR / ".env")
+
+
 class Settings(BaseModel):
     PROJECT_NAME: str = "«Практика-Трекер» ФИТ ЕНУ"
     VERSION: str = "1.0.0 (MVP)"

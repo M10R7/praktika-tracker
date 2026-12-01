@@ -62,7 +62,7 @@ col1.metric("Общий статус", "🟢 GREEN", "CI/CD: 4/4 jobs pass")
 col2.metric("Прогресс по вехам", "100% (4/4)", "M0–M3 выполнены")
 col3.metric("Бюджет (Год 1)", "445k / 515.5k ₸", "Экономия +15k CAPEX")
 col4.metric("DORA Уровень", "High Performer", "MTTR 18.5 мин")
-col5.metric("Автотесты Pytest", "66 pass (87%)", "Порог CI >= 80%, 0 UAT blockers")
+col5.metric("Автотесты Pytest", "72 pass (87%)", "Порог CI >= 80%, 0 UAT blockers")
 
 if live_db:
     st.info(
