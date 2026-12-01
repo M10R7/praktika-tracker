@@ -22,7 +22,7 @@ COMPANIES_SEED = [
         "name": "АО «Kaspi Bank»",
         "legal_form": "АО",
         "address": "г. Алматы, ул. Наурызбай батыра, 154",
-        "director_name": "Лоresource Михаил",
+        "director_name": "Ломтадзе Михаил",
         "contact_person": "Смагулов Берик (HR Tech)",
         "contact_phone": "+7 (727) 356-34-34",
         "contact_email": "tech-internship@kaspi.kz",
