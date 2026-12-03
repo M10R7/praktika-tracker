@@ -65,7 +65,7 @@ class InternshipApplication(Base):
     start_date = Column(String(20), default="2026-06-01")
     end_date = Column(String(20), default="2026-07-15")
     company_mentor_name = Column(String(255), nullable=False)
-    academic_supervisor_name = Column(String(255), default="Самбетбаева Мадина Аралбаевна")
+    academic_supervisor_name = Column(String(255), default="Нұрпейісов Ерлан Маратұлы")
     status = Column(String(50), default="under_review", index=True)
     rejection_reason = Column(Text, nullable=True)
     contract_file_path = Column(String(255), nullable=True)

@@ -231,7 +231,7 @@ def seed_database(db: Session):
             "company_bin": "081240012740",
             "mentor": "Смагулов Берик (Senior Python Architect)",
             "status": "approved",
-            "supervisor": "Самбетбаева Мадина Аралбаевна",
+            "supervisor": "Нұрпейісов Ерлан Маратұлы",
         },
         # Student 1: Dinara Smagulova -> Kolesa Group (Approved & Generated DOCX)
         {
@@ -239,7 +239,7 @@ def seed_database(db: Session):
             "company_bin": "091040006374",
             "mentor": "Сергеева Елена (Team Lead Data Engineering)",
             "status": "approved",
-            "supervisor": "Самбетбаева Мадина Аралбаевна",
+            "supervisor": "Нұрпейісов Ерлан Маратұлы",
         },
         # Student 2: Bakhtiyar Kassymov -> Казахтелеком (In Order)
         {
@@ -247,7 +247,7 @@ def seed_database(db: Session):
             "company_bin": "941240000193",
             "mentor": "Алиева Жанар (Ведущий инженер)",
             "status": "in_order",
-            "supervisor": "Шаяхметова А. К.",
+            "supervisor": "Байжанов Алмас Серикович",
         },
         # Student 3: Asel Omarova -> BTS Digital (In Order)
         {
@@ -255,7 +255,7 @@ def seed_database(db: Session):
             "company_bin": "180540018590",
             "mentor": "Кенесова Диана (Product Analyst)",
             "status": "in_order",
-            "supervisor": "Самбетбаева Мадина Аралбаевна",
+            "supervisor": "Нұрпейісов Ерлан Маратұлы",
         },
         # Student 4: Damir Akhmetov -> Halyk Bank (Approved)
         {
@@ -263,7 +263,7 @@ def seed_database(db: Session):
             "company_bin": "940140000385",
             "mentor": "Искаков Азат (Руководитель отдела ИБ)",
             "status": "approved",
-            "supervisor": "Самбетбаева Мадина Аралбаевна",
+            "supervisor": "Нұрпейісов Ерлан Маратұлы",
         },
         # Student 5: Nurlan Zholdasov -> Kaspi Bank (Under Review)
         {
@@ -271,7 +271,7 @@ def seed_database(db: Session):
             "company_bin": "081240012740",
             "mentor": "Турсунов Марат (Mobile Lead)",
             "status": "under_review",
-            "supervisor": "Самбетбаева Мадина Аралбаевна",
+            "supervisor": "Нұрпейісов Ерлан Маратұлы",
         },
         # Student 6: Zarina Ibragimova -> Национальный Банк РК (Under Review)
         {
@@ -279,7 +279,7 @@ def seed_database(db: Session):
             "company_bin": "931240001157",
             "mentor": "Байжанов Марат (Главный специалист)",
             "status": "under_review",
-            "supervisor": "Шаяхметова А. К.",
+            "supervisor": "Байжанов Алмас Серикович",
         },
         # Student 7: Ruslan Toktarov -> KazTech (Rejected with reason - US-06)
         {
@@ -288,7 +288,7 @@ def seed_database(db: Session):
             "mentor": "Касымов Арман",
             "status": "rejected",
             "rejection_reason": "Несоответствие профиля деятельности компании учебной программе специальности 6B06102",
-            "supervisor": "Самбетбаева Мадина Аралбаевна",
+            "supervisor": "Нұрпейісов Ерлан Маратұлы",
         },
     ]
 

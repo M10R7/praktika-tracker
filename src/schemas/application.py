@@ -34,7 +34,7 @@ class ApplicationSubmission(BaseModel):
         "Өндірістік практика / Производственная практика", description="Вид практики"
     )
     academic_supervisor: str = Field(
-        "Самбетбаева Мадина Аралбаевна", description="ФИО руководителя от кафедры"
+        "Нұрпейісов Ерлан Маратұлы", description="ФИО руководителя от кафедры"
     )
     start_date: str = Field("2026-06-01", description="Дата начала (ГГГГ-ММ-ДД)")
     end_date: str = Field("2026-07-15", description="Дата окончания (ГГГГ-ММ-ДД)")
